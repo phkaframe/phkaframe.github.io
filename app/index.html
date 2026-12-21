@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phka Frame</title><meta name="theme-color" content="#17391f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2317391f%22/%3E%3C/svg%3E">
 
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1131,7 +1131,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     document.body.classList.add('is-login');
     var tab = function (k) { return '<button type="button" class="btn btn-sm' + (mode === k ? ' btn-primary' : '') + '" data-login-tab="' + k + '">' + T(k) + '</button>'; };
     var body;
-    if (mode === 'email' && !sentTo) body = '<form data-login="send"><div class="field"><label for="lg-email">' + T('yourEmail') + '</label><input id="lg-email" name="email" type="email" autocomplete="email" required /></div>' +
+    if (mode === 'email' && !sentTo) body = '<form data-login="send"><div class="field"><label for="lg-email">' + T('yourEmail') + '</label><input id="lg-email" name="email" type="text" inputmode="email" autocapitalize="off" autocomplete="email" required /></div>' +
       '<button class="btn btn-primary" type="submit">' + T('send') + '</button></form>';
     else if (mode === 'email') body = '<form data-login="code"><p class="small muted">' + T('sent') + ' <b>' + esc(sentTo) + '</b>. ' + T('noAccess') + '</p>' +
       '<div class="field"><label for="lg-code">' + T('code') + '</label><input id="lg-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /></div>' +
@@ -2750,7 +2750,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     }).join('');
     return '<form class="edit-form person-form" data-act="person-save"' + (u.id ? ' data-id="' + esc(u.id) + '"' : '') + '>' +
       '<div class="fields">' + field(T('Name'), 'name', u.name, { idSuffix: s, placeholder: T('e.g. Dara (second shooter)') }) +
-      field(T('Email'), 'email', u.email, { type: 'email', idSuffix: s, placeholder: 'name@gmail.com', hint: T('They get a sign-in code by email.') }) +
+      field(T('Email'), 'email', u.email, { attrs: ' inputmode="email" autocapitalize="off"', idSuffix: s, placeholder: 'name@gmail.com', hint: T('They get a sign-in code by email.') }) +
       field(T('Phone number'), 'phone', u.phone, { type: 'tel', idSuffix: s, placeholder: '012 345 678' }) +
       field(u.has_pin ? T('New PIN (leave empty to keep)') : T('PIN for phone sign-in'), 'pin', '', { idSuffix: s, placeholder: '4–8 numbers', attrs: ' inputmode="numeric" maxlength="8" autocomplete="off"', hint: T('Tell them this PIN yourself. You cannot see it again later.') }) +
       '</div><fieldset class="role-pick"><legend>' + T('What can they do?') + '</legend>' + roles + '</fieldset>' +
