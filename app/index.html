@@ -1033,6 +1033,34 @@ body.role-view form[data-act], body.role-view [data-do], body.role-view [data-up
 /* clients: only their own shoots */
 body.role-client .mainnav, body.role-client .topsearch, body.role-client .top-settings, body.role-client .menu-toggle { display: none !important; }
 
+/* hub tabs (event page, Photos, Clients) */
+.hub-tabs { display: flex; gap: 6px; margin: 18px 0 22px; border-bottom: 1px solid var(--border, #e6ddd0); overflow-x: auto; scrollbar-width: none; }
+.hub-tabs a { padding: 10px 16px; border-radius: 12px 12px 0 0; text-decoration: none; color: var(--muted, #6b6259); font-weight: 600; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.hub-tabs a[aria-selected="true"] { color: var(--brand, #17391f); border-bottom-color: var(--brand, #17391f); }
+.hub-n { font-size: .75rem; background: var(--sand, #efe8dc); color: var(--charcoal, #2a2420); border-radius: 999px; padding: 1px 8px; }
+/* Today */
+.today { margin: 8px 0 34px; }
+.today-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.today-head h1 { margin: 0; font-family: var(--font-serif, serif); }
+.today-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.today-tile { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; background: var(--white, #fff); border: 1px solid var(--border, #e6ddd0); text-decoration: none; color: inherit; }
+.today-tile b { font-size: 1.8rem; font-family: var(--font-serif, serif); line-height: 1; }
+.today-tile span { font-size: .85rem; color: var(--muted, #6b6259); }
+.today-tile.is-warn b { color: #9a3b25; }
+@media (max-width: 720px) { .today-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* pose groups */
+.grp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 8px 0 22px; }
+.grp-tile { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; text-decoration: none; background: var(--sand, #efe8dc); }
+.grp-tile img, .grp-tile .grp-empty { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grp-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(20, 16, 12, .72)); }
+.grp-tile .grp-name, .grp-tile .grp-n { position: absolute; z-index: 1; color: #fff; left: 12px; }
+.grp-tile .grp-name { bottom: 30px; font-family: var(--font-serif, serif); font-size: 1.2rem; font-weight: 600; right: 10px; line-height: 1.15; }
+.grp-tile .grp-n { bottom: 10px; font-size: .8rem; opacity: .85; }
+.grp-tile.on { outline: 3px solid var(--brand, #17391f); outline-offset: 2px; }
+.grp-title { font-family: var(--font-serif, serif); margin: 18px 0 10px; }
+.add-row { margin: 0 0 12px; }
+@media (max-width: 480px) { .grp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* /phase3 */
 </style>
 </head>
@@ -1046,14 +1074,11 @@ body.role-client .mainnav, body.role-client .topsearch, body.role-client .top-se
       </button>
       <a class="brand" href="#/" target="_self" aria-label="Phka Frame, home"><span class="brand-logo" aria-hidden="true"></span><span class="brand-desc">Photography Field Manual</span></a>
       <nav class="mainnav" id="mainnav" aria-label="Main">
-        <a href="#/" target="_self" data-key="home" data-t="Home">Home</a>
+        <a href="#/" target="_self" data-key="home" data-t="Today">Today</a>
         <a href="#/events" target="_self" data-key="events" data-t="Events">Events</a>
         <a href="#/poses" target="_self" data-key="poses" data-t="Poses">Poses</a>
-        <a href="#/inspiration" target="_self" data-key="inspiration" data-t="Inspiration">Inspiration</a>
-        <a href="#/collections" target="_self" data-key="collections" data-t="Collections">Collections</a>
-        <a href="#/enquiries" target="_self" data-key="enquiries" data-t="Enquiries">Enquiries</a>
-        <a href="#/jobs" target="_self" data-key="jobs" data-t="Jobs">Jobs</a>
-        <a href="#/families" target="_self" data-key="families" data-t="Family playbooks">Family playbooks</a>
+        <a href="#/photos" target="_self" data-key="photos" data-t="Photos">Photos</a>
+        <a href="#/clients" target="_self" data-key="clients" data-t="Clients">Clients</a>
         <a href="#/search" target="_self" data-key="search" class="only-mobile" data-t="Search">Search</a>
         <a href="#/settings" target="_self" data-key="settings" class="only-mobile" data-t="Settings">Settings</a>
       </nav>
@@ -1396,6 +1421,12 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       if (ROLE() === 'client') { html = myShoots(); section = 'mine'; }
       else if (p[0] === 'people') { html = peoplePage(); section = 'settings'; }
       else if (!p.length) { html = home(); section = 'home'; }
+      else if (p[0] === 'photos') { html = photosPage(r.q); section = 'photos'; }
+      else if (p[0] === 'clients') { html = clientsPage(r.q); section = 'clients'; }
+      else if (p[0] === 'inspiration' && !r.q.pick) { html = photosPage(r.q); section = 'photos'; }
+      else if (p[0] === 'collections') { html = photosPage({ tab: 'sets' }); section = 'photos'; }
+      else if (p[0] === 'jobs' && !p[1]) { html = clientsPage(Object.assign({}, r.q, { tab: 'jobs' })); section = 'clients'; }
+      else if (p[0] === 'enquiries') { html = clientsPage(Object.assign({}, r.q, { tab: 'requests' })); section = 'clients'; }
       else if (p[0] === 'events' && !p[1]) { html = eventsList(r.q); section = 'events'; }
       else if (p[0] === 'events' && p[1] === 'new') { html = eventNew(r.q); section = 'events'; }
       else if (p[0] === 'e' && p[2] === 'shoot') { html = shoot(p[1], r.q); section = 'events'; }
@@ -1423,7 +1454,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       if (!featureOn(section)) html = featureOffPage(section);
     } catch (err) { html = '<div class="empty"><h3>Something went wrong</h3><p>' + esc(err.message) + '</p></div>'; }
     $main().innerHTML = html;
-    document.querySelectorAll('.mainnav a').forEach(function (a) { if (a.dataset.key === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var navKey = { inspiration: 'photos', collections: 'photos', enquiries: 'clients', jobs: 'clients', families: 'events', mine: 'home' }[section] || section;
+    document.querySelectorAll('.mainnav a').forEach(function (a) { if (a.dataset.key === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('shell').removeAttribute('data-nav-open');
     paintChrome();
     paintFeatures();
@@ -2831,6 +2863,303 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'Sign out': 'ចាកចេញ', 'My shoots': 'ការថតរបស់ខ្ញុំ', 'Your photoshoots with Phka Photography.': 'ការថតរូបរបស់អ្នកជាមួយ Phka Photography។',
     'No shoots yet.': 'មិនទាន់មានការថត។', 'When your shoot is booked, it shows here.': 'ពេលការថតរបស់អ្នកត្រូវបានកក់ វានឹងបង្ហាញនៅទីនេះ។',
     'Photos delivered': 'បានប្រគល់រូប', 'Photos ready by': 'រូបរួចរាល់មុន', 'Photoshoot': 'ការថតរូប'
+  });
+
+  // ======================================================================
+  // New flow (Dec 2026): Today · Events · Poses · Photos · Clients
+  // - every photo tagged "Pose: <name>" counts as that pose's reference photo
+  // - poses sorted into groups (Couple, Family, Hands & details...)
+  // - each event is a hub: Flow · Poses · Photos, and anything can be added to an event
+  // ======================================================================
+  Object.assign(KM, {
+    'Today': 'ថ្ងៃនេះ', 'Photos': 'រូបថត', 'Clients': 'អតិថិជន', 'Poses': 'ប៉ូស', 'Events': 'កម្មវិធី'
+  });
+  Object.assign(KM2, {
+    'Flow': 'ដំណើរការ', 'Library': 'បណ្ណាល័យ', 'Sets': 'សំណុំរូប', 'Requests': 'សំណើ', 'Jobs': 'ការងារ',
+    'Photos for this event': 'រូបសម្រាប់កម្មវិធីនេះ', 'Your board': 'ផ្ទាំងរបស់អ្នក', 'From this event\'s poses': 'ពីប៉ូសនៃកម្មវិធីនេះ',
+    'Upload to this event': 'ផ្ទុករូបចូលកម្មវិធីនេះ', 'Choose from my photos': 'ជ្រើសពីរូបរបស់ខ្ញុំ', 'No photos on this board yet.': 'មិនទាន់មានរូបក្នុងផ្ទាំងនេះ។',
+    'Add to an event': 'បន្ថែមទៅកម្មវិធី', 'Add': 'បន្ថែម', 'In events': 'នៅក្នុងកម្មវិធី', 'Pick an event': 'ជ្រើសកម្មវិធី',
+    'Pose group': 'ក្រុមប៉ូស', 'All poses': 'ប៉ូសទាំងអស់', 'Any event': 'គ្រប់កម្មវិធី', 'Not in an event yet': 'មិនទាន់នៅក្នុងកម្មវិធី',
+    'Needs a photo': 'ត្រូវការរូប', 'This week': 'សប្ដាហ៍នេះ', 'Shoots in the next 7 days': 'ការថតក្នុង ៧ ថ្ងៃខាងមុខ', 'New requests': 'សំណើថ្មី',
+    'Photos due': 'រូបត្រូវប្រគល់', 'Late': 'យឺត', 'Nothing booked this week.': 'មិនមានការថតសប្ដាហ៍នេះ។', 'Open Clients': 'បើកអតិថិជន',
+    'Unsorted': 'មិនទាន់ចាត់', 'Favourites': 'ចូលចិត្ត', 'All photos': 'រូបទាំងអស់', 'Search photos': 'ស្វែងរករូប',
+    'Tap photos to add or remove them.': 'ចុចលើរូបដើម្បីបន្ថែម ឬដកចេញ។', 'Done': 'រួចរាល់', 'Moment': 'ពេលវេលា', 'Any moment': 'គ្រប់ពេលវេលា',
+    'Added to': 'បានបន្ថែមទៅ', 'Use for a pose': 'ប្រើសម្រាប់ប៉ូស', 'moments': 'ពេលវេលា'
+  });
+  FEATURES.length = 0; FEATURES.push(['poses', 'Poses'], ['photos', 'Photos'], ['clients', 'Clients']);
+  SET_DEFAULT.nav_photos = '1'; SET_DEFAULT.nav_clients = '1';
+
+  // ---------- pose groups ----------
+  var GROUPS = [
+    ['hands', 'Hands & details', 'ដៃ និងលម្អិត', /hand|\bring|detail|close-?up|shoe|jewel|accessor|product|food|dish|building|vehicle|venue|decor|flat ?lay|object|no people|table setting|interior/],
+    ['couple', 'Couple', 'គូស្វាមីភរិយា', /couple|bride and groom|bride, groom|bride & groom|newlywed|partners|parents-to-be|two of them|lovers/],
+    ['family', 'Family', 'គ្រួសារ', /family|parent|mother|father|\bmom\b|\bdad\b|grand|sibling|relative|in-law/],
+    ['kids', 'Kids', 'កុមារ', /child|kid|baby|toddler|infant|newborn|boy|girl/],
+    ['bridal', 'Bride & groom solo', 'កូនក្រមុំ និងកូនកំលោះ', /bride|groom/],
+    ['group', 'Groups', 'ក្រុម', /group|guests|team|participants|friends|class|crowd|audience|players|bridesmaid|groomsm|party|students|staff|members|all /],
+    ['solo', 'Solo portraits', 'រូបបុគ្គល', /individual|\bone\b|\b1\b|model|executive|artist|graduate|student|speaker|client|creator|musician|soloist|person|portrait|elder|monk|athlete|performer|chef|leader/],
+    ['other', 'Other', 'ផ្សេងៗ', /.*/]
+  ];
+  var GROUP_BY = {}; GROUPS.forEach(function (g) { GROUP_BY[g[0]] = g; });
+  function groupName(k) { var g = GROUP_BY[k] || GROUP_BY.other; return km() ? g[2] : g[1]; }
+  function poseGroup(p, own) {
+    if (own && GROUP_BY[own]) return own;
+    var hay = lc((p.people || '') + ' ' + (p.name || ''));
+    // "who" decides first; the pose name only breaks ties
+    var who = lc(p.people || '');
+    for (var i = 0; i < GROUPS.length - 1; i++) if (GROUPS[i][0] === 'hands' ? GROUPS[i][3].test(hay) : who && GROUPS[i][3].test(who)) return GROUPS[i][0];
+    for (var j = 0; j < GROUPS.length - 1; j++) if (GROUPS[j][3].test(hay)) return GROUPS[j][0];
+    return 'other';
+  }
+
+  // ---------- data extras: tag-linked pose photos, event photo boards ----------
+  var indexBase = index;
+  index = function (raw) {
+    var d = indexBase(raw);
+    var norm = function (s) { return lc(s).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var poseByNorm = {}; d.poses.forEach(function (p) { (poseByNorm[norm(p.name)] = poseByNorm[norm(p.name)] || []).push(p); });
+    var evByNorm = {}; d.events.forEach(function (e) { evByNorm[norm(e.name)] = e; e.photos = []; });
+    d.images.forEach(function (im) {
+      if (im.status === 'archived') return;
+      im.events = [];
+      im.tags.forEach(function (tg) {
+        var g = lc(tg.group_name);
+        if (g === 'pose') (poseByNorm[norm(tg.name)] || []).forEach(function (p) { if (p.images.indexOf(im) < 0) { p.images.push(im); im.poses.push(p); } });
+        if (g === 'event') { var e = evByNorm[norm(tg.name)]; if (e && e.photos.indexOf(im) < 0) { e.photos.push(im); im.events.push(e); } }
+      });
+    });
+    var pg = {}; (d.settings || []).forEach(function (r) { if (/^pg:/.test(r.key)) pg[r.key.slice(3)] = String(r.value); });
+    d.poses.forEach(function (p) { p.cover = p.images[0] || null; p.group = poseGroup(p, pg[p.id]); });
+    return d;
+  };
+  function eventTag(e) {
+    return D.tags.filter(function (x) { return lc(x.group_name) === 'event' && lc(x.name) === lc(e.name); })[0] || null;
+  }
+  function addToEventOps(e, imageIds) {
+    var tg = eventTag(e), ops = [], tid = tg ? tg.id : uuid();
+    if (!tg) ops.push({ t: 'upsert', table: 'tags', row: { id: tid, name: e.name, slug: 'event-' + e.slug, group_name: 'Event', description: '' } });
+    imageIds.forEach(function (id) { if (!(e.photos || []).some(function (x) { return x.id === id; })) ops.push({ t: 'upsert', table: 'image_tags', row: { image_id: id, tag_id: tid } }); });
+    return ops;
+  }
+  function removeFromEventOps(e, imageId) { var tg = eventTag(e); return tg ? [{ t: 'delete', table: 'image_tags', where: { image_id: imageId, tag_id: tg.id } }] : []; }
+  function eventOptions(sel, emptyLabel) {
+    return '<option value="">' + esc(emptyLabel || T('Pick an event')) + '</option>' + D.families.map(function (f) {
+      return '<optgroup label="' + esc(famName(f)) + '">' + f.events.map(function (e) { return '<option value="' + esc(e.id) + '"' + (e.id === sel ? ' selected' : '') + '>' + esc(evName(e)) + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+  }
+  function photoGrid(list, opts) {
+    opts = opts || {};
+    return '<div class="insp-grid">' + list.map(function (i) {
+      return '<figure class="insp-card"><a href="' + href('/i/' + i.id) + '"><img src="' + thumb(i) + '" alt="' + esc(i.title || '') + '" loading="lazy" referrerpolicy="no-referrer" /></a>' +
+        (i.favourite ? '<span class="fav-mark">★</span>' : '') +
+        (opts.removeEv ? '<button type="button" class="pick-x" data-do="ev-unphoto" data-ev="' + esc(opts.removeEv) + '" data-id="' + esc(i.id) + '" aria-label="' + T('Remove') + '">×</button>' : '') + '</figure>';
+    }).join('') + '</div>';
+  }
+
+  // ---------- Today ----------
+  var homeBase = home;
+  home = function () {
+    var all = jobsAll(), now = today();
+    var soon = all.filter(function (j) { return j.status === 'booked' && isDate(j.shoot_date) && dayDiff(now, j.shoot_date) >= 0 && dayDiff(now, j.shoot_date) <= 7; })
+      .sort(function (a, b) { return a.shoot_date.localeCompare(b.shoot_date); });
+    var late = all.filter(jobLate).length, newReq = (D.enqs || []).filter(function (x) { return (x.status || 'new') === 'new'; }).length;
+    var due = all.filter(function (j) { return jobOpen(j) && isDate(j.delivery_due) && dayDiff(now, j.delivery_due) >= 0 && dayDiff(now, j.delivery_due) <= 7; }).length;
+    var tile = function (n, label, link, warn) { return '<a class="today-tile' + (warn && n ? ' is-warn' : '') + '" href="' + link + '"><b>' + n + '</b><span>' + esc(label) + '</span></a>'; };
+    var h = '<section class="today"><div class="today-head"><h1>' + T('Today') + '</h1><span class="muted">' + esc(new Date().toLocaleDateString(km() ? 'km-KH' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</span></div>' +
+      '<div class="today-tiles">' + tile(soon.length, T('Shoots in the next 7 days'), href('/clients', { tab: 'jobs' })) + tile(newReq, T('New requests'), href('/clients'), true) +
+      tile(due, T('Photos due'), href('/clients', { tab: 'jobs', view: 'deliver' })) + tile(late, T('Late'), href('/clients', { tab: 'jobs', view: 'late' }), true) + '</div>' +
+      (soon.length ? '<div class="job-list">' + soon.slice(0, 4).map(jobCard).join('') + '</div>' : '<p class="muted small">' + T('Nothing booked this week.') + '</p>') + '</section>';
+    return h + homeBase();
+  };
+
+  // ---------- Clients = Requests + Jobs ----------
+  function clientsPage(q) {
+    var tab = q.tab === 'jobs' ? 'jobs' : 'requests';
+    var tabs = '<div class="hub-tabs" role="tablist">' + [['requests', T('Requests'), (D.enqs || []).filter(function (x) { return (x.status || 'new') === 'new'; }).length], ['jobs', T('Jobs'), jobsAll().filter(jobOpen).length]].map(function (x) {
+      return '<a role="tab" href="' + href('/clients', { tab: x[0] }) + '"' + (tab === x[0] ? ' aria-selected="true"' : '') + '>' + esc(x[1]) + (x[2] ? ' <span class="hub-n">' + x[2] + '</span>' : '') + '</a>';
+    }).join('') + '</div>';
+    var body = tab === 'jobs' ? jobsPage(q) : enquiriesPage(q);
+    return tabs + body;
+  }
+
+  // ---------- Photos = Library + Sets ----------
+  function photosPage(q) {
+    var tab = q.tab === 'sets' ? 'sets' : 'library';
+    var tabs = '<div class="hub-tabs" role="tablist">' + [['library', T('Library')], ['sets', T('Sets')]].map(function (x) {
+      return '<a role="tab" href="' + href('/photos', { tab: x[0] }) + '"' + (tab === x[0] ? ' aria-selected="true"' : '') + '>' + esc(x[1]) + '</a>';
+    }).join('') + '</div>';
+    if (tab === 'sets') return tabs + collectionsList();
+    var text = lc(q.q || ''), view = q.view || '', ev = q.ev ? D.evById[q.ev] : null, grp = q.g || '', n = num(q.n) || 1;
+    var list = D.activeImages.filter(function (i) {
+      if (!i.large_file_id && !i.thumb_file_id) return false;
+      if (view === 'fav' && !i.favourite) return false;
+      if (view === 'unsorted' && ((i.events || []).length || i.poses.length)) return false;
+      if (ev && (i.events || []).indexOf(ev) < 0 && !i.poses.some(function (p) { return p.uses.some(function (u) { return u.event === ev; }); })) return false;
+      if (grp && !i.poses.some(function (p) { return p.group === grp; })) return false;
+      if (text && lc([i.title, i.notes, i.pose, i.mood].concat(i.tags.map(function (x) { return x.name; })).join(' ')).indexOf(text) < 0) return false;
+      return true;
+    });
+    var link = function (k, v) { var o = { view: q.view, q: q.q, ev: q.ev, g: q.g }; o[k] = v; return href('/photos', o); };
+    var shown = list.slice(0, n * 60);
+    var h = tabs + '<div class="page-head"><div><h1>' + T('Photos') + '</h1><p class="lede">' + list.length + ' ' + T('photos') + '</p></div><div class="btn-row">' + uploadButton('insp:') + '</div></div>' +
+      '<div class="chips">' + chip(T('All photos'), link('view', ''), !view) + chip('★ ' + T('Favourites'), link('view', 'fav'), view === 'fav') + chip(T('Unsorted'), link('view', 'unsorted'), view === 'unsorted') + '</div>' +
+      '<div class="chips">' + chip(T('All poses'), link('g', ''), !grp) + GROUPS.filter(function (g) { return g[0] !== 'other'; }).map(function (g) { return chip(groupName(g[0]), link('g', g[0]), grp === g[0]); }).join('') + '</div>' +
+      '<form class="filters" data-search="photos"><input type="hidden" name="view" value="' + esc(view) + '" /><input type="hidden" name="g" value="' + esc(grp) + '" />' +
+      '<div class="field field-q"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + T('Search photos') + '" /></div>' +
+      '<div class="field"><select name="ev" aria-label="' + T('Events') + '">' + eventOptions(q.ev || '', T('Any event')) + '</select></div><button class="btn" type="submit">' + t('Search') + '</button></form>';
+    if (!list.length) return h + '<div class="empty"><p>' + t('Try clearing some filters.') + '</p></div>';
+    h += photoGrid(shown);
+    if (list.length > shown.length) h += '<div class="btn-row" style="justify-content:center; margin-top: var(--s5)"><a class="btn" href="' + link('n', n + 1) + '">' + T('Show more') + ' (' + (list.length - shown.length) + ')</a></div>';
+    return h;
+  }
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f.dataset || f.dataset.search !== 'photos') return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var fd = new FormData(f), o = {}; fd.forEach(function (v, k) { if (v) o[k] = v; });
+    location.hash = href('/photos', o).slice(1);
+  }, true);
+  document.addEventListener('change', function (ev) { var el = ev.target; if (el.closest && el.closest('form[data-search="photos"]') && el.tagName === 'SELECT') el.form.requestSubmit(); });
+
+  // ---------- Poses: groups first ----------
+  posesList = function (q) {
+    var grp = q.g || '', ev = q.ev ? D.evById[q.ev] : null, show = q.show || '', text = lc(q.q || '');
+    var base = D.usedPoses;
+    var list = base.filter(function (p) {
+      if (grp && p.group !== grp) return false;
+      if (ev && !p.uses.some(function (u) { return u.event === ev; })) return false;
+      if (show === 'needs-photo' && p.images.length) return false;
+      if (text && lc([p.name, p.name_km, p.summary, p.people].join(' ')).indexOf(text) < 0) return false;
+      return true;
+    });
+    var link = function (k, v) { var o = { g: q.g, ev: q.ev, show: q.show, q: q.q }; o[k] = v; return href('/poses', o); };
+    var withPhoto = base.filter(function (p) { return p.images.length; }).length;
+    var tiles = GROUPS.map(function (g) {
+      var ps = base.filter(function (p) { return p.group === g[0]; }); if (!ps.length) return '';
+      var cover = (ps.filter(function (p) { return p.cover; })[0] || {}).cover;
+      return '<a class="grp-tile' + (grp === g[0] ? ' on' : '') + '" href="' + link('g', grp === g[0] ? '' : g[0]) + '">' + (cover ? '<img src="' + thumb(cover, 500) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<span class="grp-empty"></span>') +
+        '<span class="grp-name">' + esc(groupName(g[0])) + '</span><span class="grp-n">' + ps.length + '</span></a>';
+    }).join('');
+    return '<div class="page-head"><div><h1>' + t('Poses') + '</h1><p class="lede">' + base.length + ' ' + t('poses') + ' · ' + withPhoto + ' ' + (km() ? 'មានរូបគំរូ' : 'with a reference photo') + '</p></div></div>' +
+      '<div class="grp-grid">' + tiles + '</div>' +
+      '<form class="filters" data-search="poses2"><input type="hidden" name="g" value="' + esc(grp) + '" /><div class="field field-q"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + t('Search poses (e.g. seated, family, silhouette)') + '" /></div>' +
+      '<div class="field"><select name="ev" aria-label="' + T('Events') + '">' + eventOptions(q.ev || '', T('Any event')) + '</select></div><button class="btn" type="submit">' + t('Search') + '</button></form>' +
+      '<div class="chips">' + chip(t('All'), link('show', ''), !show) + chip(T('Needs a photo'), link('show', 'needs-photo'), show === 'needs-photo') + '</div>' +
+      (grp ? '<h2 class="grp-title">' + esc(groupName(grp)) + ' · ' + list.length + '</h2>' : '') +
+      (list.length ? '<div class="pose-grid">' + list.slice(0, 240).map(function (p) { return poseCard(p, { note: groupName(p.group) }); }).join('') + '</div>' : '<div class="empty"><p>' + t('No poses match.') + '</p></div>');
+  };
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f.dataset || f.dataset.search !== 'poses2') return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var fd = new FormData(f), o = {}; fd.forEach(function (v, k) { if (v) o[k] = v; });
+    location.hash = href('/poses', o).slice(1);
+  }, true);
+  document.addEventListener('change', function (ev) { var el = ev.target; if (el.closest && el.closest('form[data-search="poses2"]') && el.tagName === 'SELECT') el.form.requestSubmit(); });
+
+  // pose page: photos up top with one "Add photo" row, group + "add to event"
+  var posePageBase = posePage;
+  posePage = function (slug) {
+    var p = D.poseBySlug[slug]; if (!p) return notFound();
+    var h = posePageBase(slug);
+    var add = '<div class="btn-row add-row">' + (ROLE() === 'view' ? '' : uploadButton('pose:' + p.id, T('Take or choose photos')) + '<a class="btn" href="' + href('/inspiration', { pick: 'pose:' + p.id }) + '">' + T('Choose from my photos') + '</a>') + '</div>';
+    h = h.replace('<div class="sub"><h2>' + t('Reference photos') + '</h2></div>', '<div class="sub"><h2>' + t('Reference photos') + ' · ' + p.images.length + '</h2></div>' + add);
+    var side = '<div class="panel" style="margin-top: var(--s4)"><h2>' + T('Pose group') + '</h2><form data-act="pose-group" data-id="' + esc(p.id) + '" class="btn-row"><select name="g">' +
+      GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (p.group === g[0] ? ' selected' : '') + '>' + esc(groupName(g[0])) + '</option>'; }).join('') + '</select><button class="btn btn-sm">' + t('Save') + '</button></form></div>' +
+      '<div class="panel" style="margin-top: var(--s4)"><h2>' + T('Add to an event') + '</h2><form data-act="pose-to-event" data-id="' + esc(p.id) + '" class="edit-form"><select name="event_id" required>' + eventOptions('') + '</select>' +
+      '<div class="btn-row" style="margin-top: var(--s2)"><button class="btn btn-primary btn-sm">' + T('Add') + '</button></div></form></div>';
+    return h.replace(/<\/aside><\/div>$/, side + '</aside></div>');
+  };
+
+  // ---------- Event hub: Flow · Poses · Photos ----------
+  var eventPageBase = eventPage;
+  eventPage = function (slug, q) {
+    var e = D.evBySlug[slug]; if (!e) return notFound();
+    var view = q.view === 'photos' || q.view === 'poses' ? q.view : 'flow';
+    var full = eventPageBase(slug, q), cut = full.indexOf('</header>') + 9;
+    var poseCount = {}; e.poses.forEach(function (x) { poseCount[x.pose.id] = 1; });
+    var boardIds = {}; (e.photos || []).forEach(function (i) { boardIds[i.id] = 1; });
+    var fromPoses = []; e.poses.forEach(function (x) { x.pose.images.forEach(function (i) { if (!boardIds[i.id] && fromPoses.indexOf(i) < 0) fromPoses.push(i); }); });
+    var tabs = '<div class="hub-tabs" role="tablist">' + [['flow', T('Flow'), ''], ['poses', t('Poses'), Object.keys(poseCount).length], ['photos', T('Photos'), (e.photos || []).length + fromPoses.length]].map(function (x) {
+      return '<a role="tab" href="' + href('/e/' + e.slug, { view: x[0] === 'flow' ? '' : x[0], stage: x[0] === 'flow' ? q.stage : '' }) + '"' + (view === x[0] ? ' aria-selected="true"' : '') + '>' + esc(x[1]) + (x[2] ? ' <span class="hub-n">' + x[2] + '</span>' : '') + '</a>';
+    }).join('') + '</div>';
+    if (view === 'flow') return full.slice(0, cut) + tabs + full.slice(cut);
+    var head = full.slice(0, cut) + tabs, body = '';
+    if (view === 'poses') {
+      var groups = timeline(e), seen = {};
+      body += '<div class="btn-row" style="margin-bottom: var(--s4)">' + (e.blocks.length ? '<a class="btn btn-primary" href="' + href('/e/' + e.slug + '/shoot', { m: 0 }) + '">▶ ' + (km() ? 'ចាប់ផ្ដើមថត' : 'Start shoot mode') + '</a>' : '') +
+        (ROLE() === 'view' ? '' : '<a class="btn" href="' + href('/e/' + e.slug + '/timeline') + '">✎ ' + t('Edit timeline & poses') + '</a><a class="btn" href="' + href('/poses') + '">+ ' + t('Pose library') + '</a>') + '</div>';
+      groups.forEach(function (g) {
+        g.blocks.forEach(function (b) {
+          if (!b.poses.length) return;
+          b.poses.forEach(function (p) { seen[p.id] = 1; });
+          body += '<section class="block-section"><div class="sub-head"><h3>' + (b.start_time ? '<span class="muted">' + esc(b.start_time) + '</span> ' : '') + esc(P(b, 'title')) + (b.must_have ? ' <span class="must">' + t('Must-have') + '</span>' : '') + '</h3><span class="muted small">' + esc(P(g.day, 'title')) + '</span></div>' +
+            '<div class="pose-grid">' + b.poses.map(function (p) { return poseCard(p, { note: groupName(p.group) }); }).join('') + '</div></section>';
+        });
+      });
+      var loose = e.poses.filter(function (x) { if (seen[x.pose.id]) return false; seen[x.pose.id] = 1; return true; });
+      if (loose.length) body += '<section class="block-section"><div class="sub-head"><h3>' + T('Any moment') + '</h3></div><div class="pose-grid">' + loose.map(function (x) { return poseCard(x.pose, { must: x.must_have, note: groupName(x.pose.group) }); }).join('') + '</div></section>';
+      if (!e.poses.length) body += '<div class="empty"><p>' + t('No poses yet.') + '</p></div>';
+    } else {
+      body += '<section class="block-section"><div class="sub-head"><h3>' + T('Your board') + ' · ' + (e.photos || []).length + '</h3></div>' +
+        (ROLE() === 'view' ? '' : '<div class="btn-row" style="margin-bottom: var(--s3)">' + uploadButton('ev:' + e.id, T('Upload to this event')) + '<a class="btn" href="' + href('/inspiration', { pick: 'ev:' + e.id }) + '">' + T('Choose from my photos') + '</a></div>') +
+        ((e.photos || []).length ? photoGrid(e.photos, { removeEv: ROLE() === 'view' ? '' : e.id }) : '<p class="muted">' + T('No photos on this board yet.') + '</p>') + '</section>';
+      if (fromPoses.length) body += '<section class="block-section"><div class="sub-head"><h3>' + T('From this event\'s poses') + ' · ' + fromPoses.length + '</h3></div>' + photoGrid(fromPoses) + '</section>';
+    }
+    return head + body;
+  };
+
+  // photo page: show and add events
+  var imagePageBase = imagePage;
+  imagePage = function (id) {
+    var im = D.imgById[id]; if (!im) return notFound();
+    var h = imagePageBase(id).replace(t('Visual Inspiration'), T('Photos')).replace(href('/inspiration'), href('/photos'));
+    var sec = '<section class="section"><h2>' + T('In events') + '</h2>' + ((im.events || []).length ? '<div class="tags">' + im.events.map(function (e) {
+      return '<span class="tag"><a href="' + href('/e/' + e.slug, { view: 'photos' }) + '">' + esc(evName(e)) + '</a> <button type="button" class="tag-x" data-do="ev-unphoto" data-ev="' + esc(e.id) + '" data-id="' + esc(im.id) + '" aria-label="' + T('Remove') + '">×</button></span>';
+    }).join('') + '</div>' : '') +
+      '<form data-act="photo-to-event" data-id="' + esc(im.id) + '" class="btn-row" style="margin-top: var(--s3)"><select name="event_id" required style="flex:1 1 12rem; width:auto">' + eventOptions('') + '</select><button class="btn btn-sm btn-primary">' + T('Add to an event') + '</button></form></section>';
+    // put "In events" first, right under the photo
+    return h.replace('<form data-act="image"', sec + '<form data-act="image"');
+  };
+
+  // picking photos for an event board
+  var pickTargetBase = pickTarget;
+  pickTarget = function (pick) {
+    var m = /^ev:(.+)$/.exec(pick || '');
+    if (!m) return pickTargetBase(pick);
+    var e = D.evById[m[1]]; if (!e) return null;
+    return { label: T('Photos for this event') + ': ' + evName(e), back: href('/e/' + e.slug, { view: 'photos' }), has: function (id) { return (e.photos || []).some(function (x) { return x.id === id; }); } };
+  };
+  var pickBase = DO.pick;
+  DO.pick = function (el) {
+    var m = /^ev:(.+)$/.exec(el.dataset.pick); if (!m) return pickBase(el);
+    var e = D.evById[m[1]], keep = window.scrollY, on = el.classList.contains('on');
+    var p = save(on ? removeFromEventOps(e, el.dataset.id) : addToEventOps(e, [el.dataset.id]));
+    window.scrollTo(0, keep); return p;
+  };
+  DO['ev-unphoto'] = function (el) { var e = D.evById[el.dataset.ev]; return e ? save(removeFromEventOps(e, el.dataset.id)) : null; };
+  // the generic click handler asks "tap again" for names starting with unlink/uncollect/archive; ask here too
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-do="ev-unphoto"]'); if (!el) return;
+    if (!armed(el)) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('change', function (ev) {
+    var el = ev.target; if (!el.matches || !el.matches('input[data-upload^="ev:"]')) return;
+    ev.stopImmediatePropagation();
+    var e = D.evById[el.dataset.upload.slice(3)], files = el.files;
+    uploadFiles(files, { title: e ? e.name : '' }, function (id) { return e ? addToEventOps(e, [id]) : []; });
+    el.value = '';
+  }, true);
+
+  Object.assign(ACT, {
+    'pose-group': function (fd, f) { ensureSettings(); return save([{ t: 'upsert', table: 'settings', row: { key: 'pg:' + f.dataset.id, value: fv(fd, 'g') } }]); },
+    'pose-to-event': function (fd, f) {
+      var e = D.evById[fv(fd, 'event_id')], pid = f.dataset.id; if (!e) return;
+      if (e.poses.some(function (x) { return x.pose.id === pid; })) { status('✓ ' + T('Added to') + ' ' + evName(e), 'ok'); return; }
+      return save([{ t: 'upsert', table: 'event_poses', row: { id: uuid(), event_id: e.id, pose_id: pid, block_id: '', must_have: 0, note: '', sort: maxSort(e.poses) + 1 } }]).then(function () { status('✓ ' + T('Added to') + ' ' + evName(e), 'ok'); });
+    },
+    'photo-to-event': function (fd, f) {
+      var e = D.evById[fv(fd, 'event_id')]; if (!e) return;
+      return save(addToEventOps(e, [f.dataset.id])).then(function () { status('✓ ' + T('Added to') + ' ' + evName(e), 'ok'); });
+    }
   });
 
 
