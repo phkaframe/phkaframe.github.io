@@ -1546,6 +1546,70 @@ html[lang="km"] .req-new { letter-spacing: 0; font-size: 13px; }
 @media (max-width: 599.98px) { .next-shoot { flex-direction: row; } .next-shoot h3 { font-size: 1.25rem; } }
 html[lang="km"] .top-kicker { font-size: 13px !important; letter-spacing: 0 !important; }
 
+/* ---------- v4: Inbox, Sort, Pose list, Pose guide ---------- */
+.drop-zone { border: 1.5px dashed var(--g-line2); border-radius: 18px; padding: 20px; margin: 12px 0 16px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--g-surface); }
+.drop-zone h2 { margin: 0 0 4px; font-family: var(--font-serif); font-weight: 500; font-size: 1.4rem; }
+.drop-zone p { margin: 0 0 10px; }
+.drop-zone.is-over { border-color: var(--g-gold); background: var(--g-raised); }
+.sort-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.sort-head h1 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); flex: 1; }
+.sort-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.sort-photo { position: sticky; top: 12px; display: grid; gap: 10px; }
+.sort-photo img { width: 100%; max-height: 70vh; object-fit: contain; background: var(--g-side); border-radius: 14px; }
+.sort-side { background: var(--g-surface); border: 1px solid var(--g-line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+.sort-q, .plist-q, .sort-new input, .sort-ev select { width: 100%; box-sizing: border-box; background: var(--g-raised); color: var(--g-text); border: 1px solid var(--g-line2); border-radius: 10px; padding: 10px 12px; font: inherit; min-height: 44px; }
+.sort-g, .noscroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+.chips button.chip { font: inherit; cursor: pointer; background: transparent; color: var(--g-text); border: 1px solid var(--g-line2); border-radius: 999px; padding: 8px 14px; min-height: 40px; white-space: nowrap; }
+.chips button.chip.on { background: var(--g-gold); color: var(--g-on-gold); border-color: var(--g-gold); }
+.sort-list, .plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sort-list { max-height: 52vh; overflow-y: auto; }
+.sort-pose, .plist a { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; border: 1px solid transparent; background: var(--g-raised); color: var(--g-text); text-align: left; font: inherit; cursor: pointer; text-decoration: none; min-height: 56px; box-sizing: border-box; }
+.sort-pose:hover, .plist a:hover { border-color: var(--g-line2); }
+.sort-pose.on { border-color: var(--g-gold); }
+.sort-pose img, .plist img, .sp-none { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; }
+.sp-none { display: grid; place-items: center; background: var(--g-surface); color: var(--g-muted); font-family: var(--font-serif); font-size: 1.2rem; }
+.sp-t { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.sp-t b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-t small { color: var(--g-muted); font-size: 13px; }
+.sp-ok { color: var(--g-gold); font-weight: 700; }
+.sort-new { display: flex; gap: 8px; } .sort-new input { flex: 1; }
+.sort-ev { display: grid; gap: 4px; }
+.view-toggle { display: inline-flex; gap: 4px; background: var(--g-raised); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+.view-toggle a { padding: 10px 16px; border-radius: 999px; color: var(--g-muted); text-decoration: none; min-height: 44px; box-sizing: border-box; line-height: 24px; }
+.view-toggle a[aria-selected="true"] { background: var(--g-gold); color: var(--g-on-gold); }
+.plist-q { margin: 8px 0; max-width: 520px; }
+.pl-n { color: var(--g-muted); font-size: 13px; white-space: nowrap; } .pl-n.is-has { color: var(--g-gold); }
+.guide-btn { margin: 0 0 12px; }
+.guide-tools { display: grid; gap: 8px; margin-bottom: 16px; }
+.guide { background: #FBF8F3; color: #1f1712; border-radius: 8px; padding: clamp(18px, 4vw, 48px); max-width: 900px; }
+.g-head { text-align: center; margin-bottom: 24px; }
+.g-brand { letter-spacing: .2em; text-transform: uppercase; font-size: 12px; color: #A9844F; }
+.g-head h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.8rem, 1.4rem + 2vw, 2.8rem); margin: 6px 0; color: #1f1712; }
+.g-head p { margin: 0; color: #6B5E52; }
+.g-moment { break-inside: avoid; margin-bottom: 22px; }
+.g-moment h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; border-bottom: 1px solid rgba(31,23,18,.14); padding-bottom: 6px; color: #1f1712; }
+.g-moment h3 span { color: #A9844F; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.g-pose { margin: 0; break-inside: avoid; }
+.g-pose img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; display: block; }
+.g-nophoto { display: grid; place-items: center; aspect-ratio: 4 / 5; background: #F3EDE3; color: #6B5E52; border-radius: 6px; font-size: 13px; }
+.g-pose figcaption { display: grid; gap: 2px; margin-top: 6px; font-size: 14px; }
+.g-pose figcaption span { color: #6B5E52; font-size: 13px; }
+.g-foot { margin-top: 24px; text-align: center; color: #6B5E52; font-size: 13px; }
+.g-empty { color: #6B5E52; text-align: center; }
+@media (max-width: 899.98px) { .sort-grid { grid-template-columns: 1fr; } .sort-photo { position: static; } .sort-photo img { max-height: 55vh; } .sort-list { max-height: none; } }
+@media print {
+  body.is-guide * { visibility: hidden !important; }
+  body.is-guide .guide, body.is-guide .guide * { visibility: visible !important; }
+  body.is-guide .guide { position: absolute; left: 0; top: 0; width: 100%; max-width: none; padding: 0; border-radius: 0; }
+  body.is-guide { background: #fff !important; }
+}
+.sort-photo img { min-height: 300px; }
+.sort .chips button.chip.on, .sort-g button.chip.on { background: var(--g-gold) !important; color: var(--g-on-gold) !important; border-color: var(--g-gold) !important; opacity: 1 !important; }
+.sort .chips button.chip { opacity: 1 !important; color: var(--g-text) !important; }
+.g-note { font-size: 12px; color: #6B5E52; margin-top: 4px !important; }
+
 /* /phase3 */
 </style>
 </head>
@@ -4664,6 +4728,213 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'Telegram did not accept the message. Connect again.': 'Telegram មិនទទួលសារ។ សូមភ្ជាប់ម្តងទៀត។', 'Sent. Check Telegram.': 'បានផ្ញើ។ ពិនិត្យ Telegram។',
     'That key does not look right. Copy it again from BotFather.': 'កូនសោនេះមើលទៅមិនត្រឹមត្រូវ។ ចម្លងម្តងទៀតពី BotFather។', 'Connecting…': 'កំពុងភ្ជាប់…',
     'Telegram did not accept this key.': 'Telegram មិនទទួលកូនសោនេះ។', 'Send any message to your bot first, then press Connect again.': 'ផ្ញើសារទៅ bot របស់អ្នកជាមុនសិន រួចចុច ភ្ជាប់ ម្តងទៀត។'
+  });
+
+  // ---------- v4: collect poses first — Inbox, Sort, pose list, pose guide for clients ----------
+  // three separate places: pose library (references, team only) · client photos (per job) · portfolio (your own work)
+  function isLibrary(i) { return !i.job_id && !isOwn(i); }
+  function withLibrary(fn) { var all = D.activeImages; D.activeImages = all.filter(isLibrary); try { return fn(); } finally { D.activeImages = all; } }
+  function inboxList() { return D.activeImages.filter(isLibrary).filter(function (i) { return (i.large_file_id || i.thumb_file_id) && !(i.events || []).length && !i.poses.length; }); }
+  function allPosesSorted() { return D.poses.slice().sort(function (a, b) { return String(P(a, 'name')).localeCompare(String(P(b, 'name'))); }); }
+  function poseOwnPhoto(p) { return (p.images || []).filter(isOwn)[0] || null; }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+
+  // ---------- Photos: Inbox drop zone + Sort ----------
+  var photosPageV3 = photosPage;
+  photosPage = function (q) {
+    if (q.view === 'sort') return sortPage(q);
+    var h = withLibrary(function () { return photosPageV3(q); });
+    if (q.tab === 'sets') return h;
+    var n = inboxList().length;
+    h = h.split('>' + T('Unsorted') + '<').join('>' + T('Inbox') + ' · ' + n + '<');
+    h = h.replace(/<label class="btn btn-primary upload-btn">[^<]*<input type="file" accept="image\/\*" multiple data-upload="insp:[^"]*" hidden \/><\/label>/, '');
+    var drop = '<section class="drop-zone" data-drop="1"><div><h2>' + T('Drop all your photos here') + '</h2><p class="muted">' + T('They go to your Inbox. Sort them into poses when you have time.') + '</p>' +
+      '</div>' +
+      '<div class="btn-row"><label class="btn btn-primary upload-btn">＋ ' + T('Choose photos') + '<input type="file" accept="image/*" multiple data-inbox="1" hidden /></label>' +
+      (n ? '<a class="btn" href="' + href('/photos', { view: 'sort' }) + '">' + T('Sort Inbox') + ' · ' + n + ' →</a>' : '') + '</div></section>';
+    var cut = h.indexOf('<div class="chips">');
+    return cut > 0 ? h.slice(0, cut) + drop + h.slice(cut) : drop + h;
+  };
+  function inboxUpload(files) {
+    uploadFiles(files, { source_name: 'Pose reference', is_own: '' }).then(function () { route(); });
+  }
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (el.matches && el.matches('input[data-inbox]')) { inboxUpload(el.files); el.value = ''; }
+  });
+  ['dragover', 'dragenter'].forEach(function (t) { document.addEventListener(t, function (ev) { var z = ev.target.closest && ev.target.closest('[data-drop]'); if (!z) return; ev.preventDefault(); z.classList.add('is-over'); }); });
+  document.addEventListener('dragleave', function (ev) { var z = ev.target.closest && ev.target.closest('[data-drop]'); if (z && !z.contains(ev.relatedTarget)) z.classList.remove('is-over'); });
+  document.addEventListener('drop', function (ev) {
+    var z = ev.target.closest && ev.target.closest('[data-drop]'); if (!z) return;
+    ev.preventDefault(); z.classList.remove('is-over');
+    if (ev.dataTransfer && ev.dataTransfer.files.length) inboxUpload(ev.dataTransfer.files);
+  });
+
+  function sortPage(q) {
+    var inbox = inboxList(), id = q.i, im = id && D.imgById[id];
+    if (!im) im = inbox[0];
+    var back = href('/photos', { view: 'unsorted' });
+    if (!im) return '<div class="page-head"><div><h1>' + T('Sort photos') + '</h1></div></div>' + emptyCard(T('Your Inbox is empty. Every photo has a pose.'), href('/photos'), T('Back to photos'));
+    var pos = inbox.indexOf(im), prev = pos > 0 ? inbox[pos - 1] : null, next = pos >= 0 ? inbox[pos + 1] : inbox[0];
+    var auto = lsGet('phka_sort_auto', '1') === '1', insp = isInsp(im);
+    var picked = im.poses.map(function (p) { return '<button type="button" class="chip on" data-sort-unpose="' + esc(p.id) + '">' + esc(P(p, 'name')) + ' ×</button>'; }).join('');
+    var gchips = '<button type="button" class="chip on" data-sort-g="">' + T('All') + '</button>' + GROUPS.map(function (g) { return '<button type="button" class="chip" data-sort-g="' + g[0] + '">' + esc(groupName(g[0])) + '</button>'; }).join('');
+    var rows = allPosesSorted().map(function (p) {
+      var c = poseOwnPhoto(p) || p.cover, on = im.poses.indexOf(p) >= 0;
+      return '<li data-g="' + esc(p.group) + '" data-name="' + esc(lc(P(p, 'name') + ' ' + (p.name || '') + ' ' + (p.name_km || ''))) + '"><button type="button" class="sort-pose' + (on ? ' on' : '') + '" data-sort-pose="' + esc(p.id) + '">' +
+        (c ? '<img src="' + thumb(c, 120) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<span class="sp-none">' + esc(String(P(p, 'name')).charAt(0)) + '</span>') +
+        '<span class="sp-t"><b>' + esc(P(p, 'name')) + '</b><small>' + esc(groupName(p.group)) + ' · ' + p.images.length + ' ' + (p.images.length === 1 ? T('photo') : T('photos')) + '</small></span>' + (on ? '<span class="sp-ok">✓</span>' : '') + '</button></li>';
+    }).join('');
+    return '<div class="sort" data-img="' + esc(im.id) + '" data-next="' + esc(next ? next.id : '') + '">' +
+      '<div class="sort-head"><a class="back-link" href="' + back + '">← ' + T('Inbox') + '</a><h1>' + T('Which pose is this?') + '</h1><span class="muted">' + (pos >= 0 ? (pos + 1) + ' / ' + inbox.length : T('Already sorted')) + '</span></div>' +
+      '<div class="sort-grid"><div class="sort-photo"><img src="' + img(im.large_file_id || im.thumb_file_id, 1600) + '" alt="' + esc(im.title || '') + '" referrerpolicy="no-referrer" />' +
+      '<div class="btn-row sort-nav">' + (prev ? '<a class="btn" data-sort-prev="1" href="' + href('/photos', { view: 'sort', i: prev.id }) + '">‹ ' + T('Previous') + '</a>' : '') +
+      (next ? '<a class="btn" data-sort-skip="1" href="' + href('/photos', { view: 'sort', i: next.id }) + '">' + T('Skip') + ' ›</a>' : '') +
+      '<a class="btn btn-ghost" href="' + href('/i/' + im.id) + '">' + T('Photo details') + '</a></div>' + '</div>' +
+      '<aside class="sort-side">' + (picked ? '<div class="chips sort-picked">' + picked + '</div>' : '') +
+      '<input type="search" class="sort-q" data-sort-q="1" placeholder="' + esc(T('Find a pose…')) + '" aria-label="' + esc(T('Find a pose…')) + '" />' +
+      '<div class="chips noscroll sort-g">' + gchips + '</div>' +
+      '<ul class="sort-list">' + rows + '</ul>' +
+      '<div class="sort-new"><input type="text" data-sort-newname="1" placeholder="' + esc(T('Not in the list? Type a new pose name')) + '" aria-label="' + esc(T('New pose name')) + '" /><button type="button" class="btn btn-sm" data-sort-newpose="1">+ ' + T('Add pose') + '</button></div>' +
+      '<div class="sort-ev"><label class="small muted" for="sort-ev">' + T('Also add to an event (optional)') + '</label><select id="sort-ev" data-sort-ev="1">' + eventOptions('', T('No event')) + '</select></div>' +
+      '<label class="check"><input type="checkbox" data-sort-auto="1"' + (auto ? ' checked' : '') + ' /> ' + T('Go to the next photo after I pick a pose') + '</label></aside></div></div>';
+  }
+  function sortFilter(root) {
+    var q = lc((root.querySelector('[data-sort-q]') || {}).value || ''), g = (root.querySelector('[data-sort-g].on') || {}).dataset;
+    g = g ? g.sortG : '';
+    root.querySelectorAll('.sort-list li').forEach(function (li) { li.hidden = !!(q && li.dataset.name.indexOf(q) < 0) || !!(g && li.dataset.g !== g); });
+  }
+  document.addEventListener('input', function (ev) { if (ev.target.matches && ev.target.matches('[data-sort-q]')) sortFilter(ev.target.closest('.sort')); });
+  document.addEventListener('click', function (ev) {
+    var root = ev.target.closest && ev.target.closest('.sort'); if (!root) return;
+    var id = root.dataset.img, nextId = root.dataset.next, b;
+    var go = function () { return lsGet('phka_sort_auto', '1') === '1' && nextId ? href('/photos', { view: 'sort', i: nextId }) : href('/photos', { view: 'sort', i: id }); };
+    var evOps = function () { var s = root.querySelector('[data-sort-ev]'), e = s && s.value ? D.evById[s.value] : null; return e ? addToEventOps(e, [id]) : []; };
+    if ((b = ev.target.closest('[data-sort-g]'))) { root.querySelectorAll('[data-sort-g]').forEach(function (x) { x.classList.toggle('on', x === b); }); sortFilter(root); return; }
+    if ((b = ev.target.closest('[data-sort-pose]'))) {
+      var p = D.poseById[b.dataset.sortPose]; if (!p) return;
+      if (p.images.some(function (x) { return x.id === id; })) return save([{ t: 'delete', table: 'pose_images', where: { pose_id: p.id, image_id: id } }]);
+      return save(poseImageOps(p.id, [id]).concat(evOps()), go());
+    }
+    if ((b = ev.target.closest('[data-sort-unpose]'))) return save([{ t: 'delete', table: 'pose_images', where: { pose_id: b.dataset.sortUnpose, image_id: id } }]);
+    if (ev.target.closest('[data-sort-newpose]')) {
+      var inp = root.querySelector('[data-sort-newname]'), name = String(inp && inp.value || '').trim(); if (!name) { inp && inp.focus(); return; }
+      var g = (root.querySelector('[data-sort-g].on') || {}).dataset, pid = uuid();
+      var row = { id: pid, name: name, slug: uniqueSlug(name, function (s) { return !!D.poseBySlug[s]; }), group: g && g.sortG ? g.sortG : '' };
+      var ops = [{ t: 'upsert', table: 'poses', row: row }, { t: 'upsert', table: 'pose_images', row: { pose_id: pid, image_id: id, sort: 1 } }];
+      if (row.group) { ensureSettings(); ops.push({ t: 'upsert', table: 'settings', row: { key: 'pg:' + pid, value: row.group } }); }
+      return save(ops.concat(evOps()), go());
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target, root = el.closest && el.closest('.sort'); if (!root) return;
+    if (el.matches('[data-sort-auto]')) lsSet('phka_sort_auto', el.checked ? '1' : '0');
+  });
+  document.addEventListener('keydown', function (ev) {
+    var root = document.querySelector('.sort'); if (!root || ev.target.closest('input, textarea, select')) return;
+    var a = root.querySelector(ev.key === 'ArrowRight' ? '[data-sort-skip]' : ev.key === 'ArrowLeft' ? '[data-sort-prev]' : '[data-none]');
+    if (a) location.hash = a.getAttribute('href').slice(1);
+  });
+
+  // "Choose from my photos" for a pose or an event shows the pose library only
+  var inspirationV3 = inspiration;
+  inspiration = function (q) { return /^(pose|ev):/.test(q.pick || '') ? withLibrary(function () { return inspirationV3(q); }) : inspirationV3(q); };
+
+  // ---------- Poses: tiles | list (all poses, which ones have your photo) ----------
+  var posesListV3 = posesList;
+  posesList = function (q) {
+    var list = q.view === 'list';
+    var toggle = '<div class="view-toggle" role="tablist"><a role="tab" href="' + href('/poses', { g: q.g }) + '"' + (!list ? ' aria-selected="true"' : '') + '>' + T('Groups') + '</a>' +
+      '<a role="tab" href="' + href('/poses', { view: 'list', g: q.g }) + '"' + (list ? ' aria-selected="true"' : '') + '>' + T('Pose list') + '</a></div>';
+    if (!list) return toggle + posesListV3(q);
+    var all = D.poses, show = q.show || '', grp = q.g || '';
+    var has = function (p) { return p.images.length > 0; };
+    var rows = allPosesSorted().filter(function (p) {
+      if (grp && p.group !== grp) return false;
+      if (show === 'has' && !has(p)) return false;
+      if (show === 'needs' && has(p)) return false;
+      if (show === 'mine' && !poseOwnPhoto(p)) return false;
+      if (show === 'events' && !p.uses.length) return false;
+      return true;
+    });
+    var link = function (k, v) { var o = { view: 'list', g: q.g, show: q.show }; o[k] = v; return href('/poses', o); };
+    var nHas = all.filter(has).length, nMine = all.filter(poseOwnPhoto).length;
+    var evCount = function (p) { var s = {}; p.uses.forEach(function (u) { s[u.event.id] = 1; }); return Object.keys(s).length; };
+    return toggle + '<div class="page-head"><div><h1>' + T('Pose list') + '</h1><p class="lede">' + all.length + ' ' + T('poses') + ' · ' + nHas + ' ' + T('with a photo') + ' · ' + (all.length - nHas) + ' ' + T('still need a photo') + '</p></div>' +
+      (ROLE() === 'view' ? '' : '<a class="btn btn-primary" href="' + href('/photos', { view: 'sort' }) + '">' + T('Sort Inbox') + ' · ' + inboxList().length + '</a>') + '</div>' +
+      '<div class="chips">' + chip(T('All'), link('show', ''), !show) + chip(T('Has a photo'), link('show', 'has'), show === 'has') + chip(T('Needs a photo'), link('show', 'needs'), show === 'needs') +
+      chip(T('Used in my events'), link('show', 'events'), show === 'events') + '</div>' +
+      '<div class="chips noscroll">' + chip(T('All groups'), link('g', ''), !grp) + GROUPS.map(function (g) { return chip(groupName(g[0]), link('g', g[0]), grp === g[0]); }).join('') + '</div>' +
+      '<input type="search" class="plist-q" data-plist-q="1" placeholder="' + esc(T('Find a pose…')) + '" aria-label="' + esc(T('Find a pose…')) + '" />' +
+      '<p class="small muted">' + rows.length + ' ' + T('poses') + '</p>' +
+      '<ul class="plist">' + rows.map(function (p) {
+        var c = poseOwnPhoto(p) || p.cover, ne = evCount(p);
+        return '<li data-name="' + esc(lc(P(p, 'name') + ' ' + (p.name || '') + ' ' + (p.name_km || ''))) + '"><a href="' + href('/p/' + p.slug) + '">' +
+          (c ? '<img src="' + thumb(c, 120) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<span class="sp-none">' + esc(String(P(p, 'name')).charAt(0)) + '</span>') +
+          '<span class="sp-t"><b>' + esc(P(p, 'name')) + '</b><small>' + esc(groupName(p.group)) + (ne ? ' · ' + ne + ' ' + T('events') : '') + '</small></span>' +
+          '<span class="pl-n' + (p.images.length ? ' is-has' : '') + '">' + (p.images.length ? '✓ ' + p.images.length : T('needs a photo')) + '</span></a></li>';
+      }).join('') + '</ul>';
+  };
+  document.addEventListener('input', function (ev) {
+    if (!ev.target.matches || !ev.target.matches('[data-plist-q]')) return;
+    var q = lc(ev.target.value); document.querySelectorAll('.plist li').forEach(function (li) { li.hidden = !!(q && li.dataset.name.indexOf(q) < 0); });
+  });
+
+  // ---------- Event: pose guide to send to a client (print / save as PDF) ----------
+  var eventPageV3 = eventPage;
+  eventPage = function (slug, q) {
+    var e = D.evBySlug[slug]; if (!e) return notFound();
+    if (q.view === 'guide') return guidePage(e, q);
+    var h = eventPageV3(slug, q);
+    var btn = '<a class="btn btn-sm guide-btn" href="' + href('/e/' + e.slug, { view: 'guide' }) + '">' + T('Pose guide for client') + ' →</a>';
+    return h.replace('<div class="hub-tabs"', btn + '<div class="hub-tabs"');
+  };
+  function guidePage(e, q) {
+    var onlyMine = q.all !== '1', biz = getSet('business_name') || 'PHKA Photography', groups = timeline(e), seen = {}, n = 0;
+    var card = function (p) {
+      var ph = poseOwnPhoto(p) || p.cover; if (onlyMine && !ph) return '';
+      n++;
+      return '<figure class="g-pose">' + (ph ? '<img src="' + img(ph.large_file_id || ph.thumb_file_id, 900) + '" alt="" referrerpolicy="no-referrer" />' : '<span class="g-nophoto">' + T('Photo coming soon') + '</span>') +
+        '<figcaption><b>' + esc(P(p, 'name')) + '</b>' + (P(p, 'what_to_say') ? '<span>' + esc(P(p, 'what_to_say')) + '</span>' : '') + '</figcaption></figure>';
+    };
+    var body = '';
+    groups.forEach(function (g) {
+      g.blocks.forEach(function (b) {
+        var cards = b.poses.map(function (p) { seen[p.id] = 1; return card(p); }).join(''); if (!cards) return;
+        body += '<section class="g-moment"><h3>' + (b.start_time ? '<span>' + esc(b.start_time) + '</span> ' : '') + esc(P(b, 'title')) + '</h3><div class="g-grid">' + cards + '</div></section>';
+      });
+    });
+    var loose = e.poses.filter(function (x) { if (seen[x.pose.id]) return false; seen[x.pose.id] = 1; return true; }).map(function (x) { return card(x.pose); }).join('');
+    if (loose) body += '<section class="g-moment"><h3>' + T('More poses') + '</h3><div class="g-grid">' + loose + '</div></section>';
+    var tools = '<div class="guide-tools"><a class="back-link" href="' + href('/e/' + e.slug) + '">← ' + esc(evName(e)) + '</a>' +
+      '<div class="btn-row"><a class="btn btn-sm" href="' + href('/e/' + e.slug, { view: 'guide', all: onlyMine ? '1' : '' }) + '">' + (onlyMine ? T('Also show poses without a photo') : T('Only poses with a photo')) + '</a>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-guide-print="1">' + T('Save as PDF / Print') + '</button></div>' +
+      '<p class="small muted">' + T('Send the PDF to your client on Telegram. It says the photos are pose ideas, so clients know they are references.') + '</p></div>';
+    var paper = '<article class="guide"><header class="g-head"><span class="g-brand">' + esc(biz) + '</span><h1>' + esc(evName(e)) + '</h1><p>' + T('Pose ideas for your day') + '</p><p class="g-note">' + T('Reference photos to show the poses') + '</p></header>' +
+      (n ? body : '<p class="g-empty">' + T('No poses with a photo yet. Sort your Inbox first, or show poses without a photo.') + '</p>') +
+      '<footer class="g-foot">' + esc(biz) + (getSet('telegram') ? ' · Telegram ' + esc(getSet('telegram')) : '') + (getSet('phone') ? ' · ' + esc(getSet('phone')) : '') + '</footer></article>';
+    return tools + paper;
+  }
+  document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-guide-print]')) { ev.preventDefault(); window.print(); } });
+  function guideClass() { document.body.classList.toggle('is-guide', /view=guide/.test(location.hash)); }
+  window.addEventListener('hashchange', guideClass); guideClass();
+
+  Object.assign(KM2, {
+    'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលប៉ូសពេលអ្នកទំនេរ។',
+    'My own photos': 'រូបផ្ទាល់ខ្លួន', 'Ideas from others': 'គំនិតពីអ្នកដទៃ', 'Choose photos': 'ជ្រើសរូប', 'Sort Inbox': 'ចាត់រូបក្នុងប្រអប់', 'Sort photos': 'ចាត់រូប',
+    'Your Inbox is empty. Every photo has a pose.': 'ប្រអប់ទទួលទទេ។ រូបទាំងអស់មានប៉ូសហើយ។', 'Back to photos': 'ត្រឡប់ទៅរូបថត', 'Which pose is this?': 'រូបនេះជាប៉ូសណា?',
+    'Already sorted': 'បានចាត់រួច', 'Previous': 'មុន', 'Skip': 'រំលង', 'Photo details': 'ព័ត៌មានរូប', 'This is my own photo': 'នេះជារូបផ្ទាល់ខ្លួនខ្ញុំ', 'Find a pose…': 'ស្វែងរកប៉ូស…',
+    'Not in the list? Type a new pose name': 'មិនមានក្នុងបញ្ជី? វាយឈ្មោះប៉ូសថ្មី', 'New pose name': 'ឈ្មោះប៉ូសថ្មី', 'Add pose': 'បន្ថែមប៉ូស', 'Also add to an event (optional)': 'បន្ថែមទៅកម្មវិធីផងដែរ (ស្រេចចិត្ត)',
+    'No event': 'គ្មានកម្មវិធី', 'Go to the next photo after I pick a pose': 'ទៅរូបបន្ទាប់ ក្រោយពេលខ្ញុំជ្រើសប៉ូស', 'Groups': 'ក្រុម', 'Pose list': 'បញ្ជីប៉ូស',
+    'with a photo': 'មានរូប', 'with your own photo': 'មានរូបផ្ទាល់ខ្លួន', 'still need a photo': 'នៅត្រូវការរូប', 'Has a photo': 'មានរូប', 'Needs a photo': 'ត្រូវការរូប',
+    'My own photo': 'រូបផ្ទាល់ខ្លួន', 'Used in my events': 'ប្រើក្នុងកម្មវិធីរបស់ខ្ញុំ', 'All groups': 'គ្រប់ក្រុម', 'events': 'កម្មវិធី', 'needs a photo': 'ត្រូវការរូប',
+    'Pose guide for client': 'ការណែនាំប៉ូសសម្រាប់អតិថិជន', 'Photo coming soon': 'រូបនឹងមកដល់ឆាប់ៗ', 'More poses': 'ប៉ូសបន្ថែម', 'Also show poses without my photo': 'បង្ហាញប៉ូសដែលគ្មានរូបខ្ញុំផងដែរ',
+    'Only poses with a photo': 'តែប៉ូសដែលមានរូប', 'Also show poses without a photo': 'បង្ហាញប៉ូសដែលគ្មានរូបផងដែរ', 'Pose ideas for your day': 'គំនិតប៉ូសសម្រាប់ថ្ងៃរបស់អ្នក', 'Reference photos to show the poses': 'រូបគំរូសម្រាប់បង្ហាញប៉ូស',
+    'Send the PDF to your client on Telegram. It says the photos are pose ideas, so clients know they are references.': 'ផ្ញើ PDF ទៅអតិថិជនតាម Telegram។ វាបញ្ជាក់ថារូបទាំងនេះជាគំនិតប៉ូស ដើម្បីឲ្យអតិថិជនដឹងថាជារូបគំរូ។',
+    'No poses with a photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានប៉ូសដែលមានរូប។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញប៉ូសដែលគ្មានរូប។', 'Save as PDF / Print': 'រក្សាជា PDF / បោះពុម្ព', 'Pose guide': 'ការណែនាំប៉ូស',
+    'Send the PDF to your client on Telegram. Only your own photos are shown; ideas from others never appear here.': 'ផ្ញើ PDF ទៅអតិថិជនតាម Telegram។ បង្ហាញតែរូបផ្ទាល់ខ្លួន គំនិតពីអ្នកដទៃមិនបង្ហាញនៅទីនេះទេ។',
+    'No poses with your own photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានប៉ូសដែលមានរូបផ្ទាល់ខ្លួន។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញប៉ូសដែលគ្មានរូប។'
   });
 
 
