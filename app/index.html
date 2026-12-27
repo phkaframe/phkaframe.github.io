@@ -1609,6 +1609,18 @@ html[lang="km"] .top-kicker { font-size: 13px !important; letter-spacing: 0 !imp
 .sort .chips button.chip.on, .sort-g button.chip.on { background: var(--g-gold) !important; color: var(--g-on-gold) !important; border-color: var(--g-gold) !important; opacity: 1 !important; }
 .sort .chips button.chip { opacity: 1 !important; color: var(--g-text) !important; }
 .g-note { font-size: 12px; color: #6B5E52; margin-top: 4px !important; }
+/* v4b: see many photos at once; back to the event */
+.density { display: flex; gap: 6px; margin: 6px 0 10px; }
+.density .chip { font: inherit; cursor: pointer; background: transparent; color: var(--g-text); border: 1px solid var(--g-line2); border-radius: 999px; padding: 6px 14px; min-height: 36px; }
+.density .chip.on { background: var(--g-gold); color: var(--g-on-gold); border-color: var(--g-gold); }
+html[data-tiles="s"] .insp-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important; gap: 4px !important; }
+html[data-tiles="m"] .insp-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; gap: 8px !important; }
+html[data-tiles="l"] .insp-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important; gap: 12px !important; }
+.insp-grid > * { content-visibility: auto; contain-intrinsic-size: 160px 160px; }
+.insp-grid img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; height: auto; background: var(--g-raised); }
+.ctx-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--g-gold); text-decoration: none; font-weight: 600; margin-bottom: 6px; }
+.density .chip.on { background: var(--g-gold) !important; color: var(--g-on-gold) !important; border-color: var(--g-gold) !important; }
+.density .chip { color: var(--g-text) !important; }
 
 /* /phase3 */
 </style>
@@ -2486,16 +2498,31 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       im.src = url;
     });
   }
+  // the photo exactly as taken (JPEG under 40 MB); other files are converted at full size, top quality
+  function original(file) {
+    if (!/jpe?g$/i.test(file.type || file.name) || file.size > 40e6) return resize(file, 12000, 0.95);
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth, h = im.naturalHeight; URL.revokeObjectURL(url);
+        var r = new FileReader(); r.onload = function () { res({ b64: String(r.result).split(',')[1], w: w, h: h }); }; r.onerror = function () { rej(new Error('Could not read the photo.')); }; r.readAsDataURL(file);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('This file is not a photo the browser can read.')); };
+      im.src = url;
+    });
+  }
   // uploads each photo, then saves the image row plus whatever extra rows `more(imageId)` returns
   function uploadFiles(files, meta, more) {
     files = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(f.name); });
     if (!files.length) return Promise.resolve();
+    var opt = meta || {}; meta = {}; Object.keys(opt).forEach(function (k) { if (k.indexOf('__') !== 0) meta[k] = opt[k]; });
     var i = 0, done = 0;
     var next = function () {
       if (i >= files.length) { status('✓ ' + done + ' ' + T('photos'), 'ok'); setTimeout(function () { if (!saveCount) status(''); }, 3000); return Promise.resolve(); }
       var f = files[i++], id = uuid(), large;
       status(T('Uploading') + ' ' + i + ' / ' + files.length + '…');
-      return resize(f, 2000, 0.85).then(function (l) { large = l; return resize(f, 600, 0.8); })
+      // size by place: pose library small and fast, portfolio web size, client photos full quality
+      return (opt.__orig ? original(f) : resize(f, opt.__large || 2000, opt.__q || 0.85)).then(function (l) { large = l; return resize(f, opt.__thumb || 600, 0.8); })
         .then(function (th) { return call('uploadPhoto', { id: id, large: large.b64, thumb: th.b64 }); })
         .then(function (ids) {
           var row = Object.assign({ id: id, title: (f.name || '').replace(/\.[^.]+$/, ''), file_ext: 'jpg', width: large.w, height: large.h,
@@ -3222,7 +3249,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       var m = /^(insp|pose|col):(.*)$/.exec(el.dataset.upload), files = el.files;
       if (!m) return;
       if (m[1] === 'insp') uploadFiles(files, { category_id: m[2] && m[2] !== 'none' ? m[2] : '' });
-      else if (m[1] === 'pose') { var p = D.poseById[m[2]]; uploadFiles(files, { title: p ? p.name : '' }, function (id) { return poseImageOps(m[2], [id]); }); }
+      else if (m[1] === 'pose') { var p = D.poseById[m[2]]; uploadFiles(files, { title: p ? p.name : '', source_name: 'Pose reference', __large: 1600, __q: 0.8, __thumb: 480 }, function (id) { return poseImageOps(m[2], [id]); }); }
       else uploadFiles(files, {}, function (id) { return collectOps(m[2], [id]); });
       el.value = '';
     }
@@ -3829,7 +3856,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var el = ev.target; if (!el.matches || !el.matches('input[data-upload^="ev:"]')) return;
     ev.stopImmediatePropagation();
     var e = D.evById[el.dataset.upload.slice(3)], files = el.files;
-    uploadFiles(files, { title: e ? e.name : '' }, function (id) { return e ? addToEventOps(e, [id]) : []; });
+    uploadFiles(files, { title: e ? e.name : '', source_name: 'Pose reference', __large: 1600, __q: 0.8, __thumb: 480 }, function (id) { return e ? addToEventOps(e, [id]) : []; });
     el.value = '';
   }, true);
 
@@ -4412,7 +4439,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   document.addEventListener('change', function (ev) {
     var el = ev.target; if (!el.matches || !el.matches('input[data-upload^="job:"]')) return;
     var m = /^job:([^:]+):(sneak|full)$/.exec(el.dataset.upload), files = el.files; if (!m) return;
-    uploadFiles(files, { is_own: '1', job_id: m[1], delivery_stage: m[2] }); el.value = '';
+    uploadFiles(files, { is_own: '1', job_id: m[1], delivery_stage: m[2], __orig: true }); el.value = '';
   });
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-dl-del]'); if (!b) return;
@@ -4744,7 +4771,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   var photosPageV3 = photosPage;
   photosPage = function (q) {
     if (q.view === 'sort') return sortPage(q);
-    var h = withLibrary(function () { return photosPageV3(q); });
+    var h = withLibrary(function () { return photosPageV3(Object.assign({}, q, { n: 9999 })); });
+    h = h.replace('<div class="insp-grid">', densityBar() + '<div class="insp-grid">');
     if (q.tab === 'sets') return h;
     var n = inboxList().length;
     h = h.split('>' + T('Unsorted') + '<').join('>' + T('Inbox') + ' · ' + n + '<');
@@ -4757,7 +4785,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     return cut > 0 ? h.slice(0, cut) + drop + h.slice(cut) : drop + h;
   };
   function inboxUpload(files) {
-    uploadFiles(files, { source_name: 'Pose reference', is_own: '' }).then(function () { route(); });
+    uploadFiles(files, { source_name: 'Pose reference', is_own: '', __large: 1600, __q: 0.8, __thumb: 480 }).then(function () { route(); });
   }
   document.addEventListener('change', function (ev) {
     var el = ev.target;
@@ -4839,7 +4867,49 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
 
   // "Choose from my photos" for a pose or an event shows the pose library only
   var inspirationV3 = inspiration;
-  inspiration = function (q) { return /^(pose|ev):/.test(q.pick || '') ? withLibrary(function () { return inspirationV3(q); }) : inspirationV3(q); };
+  inspiration = function (q) {
+    q = Object.assign({}, q, { n: 9999 });
+    var h = /^(pose|ev):/.test(q.pick || '') ? withLibrary(function () { return inspirationV3(q); }) : inspirationV3(q);
+    h = h.replace('<div class="insp-grid">', densityBar() + '<div class="insp-grid">');
+    var c = ctx(); if (c && q.pick) h = h.replace(/(<div class="pick-bar">[\s\S]*?<a class="btn btn-primary btn-sm" href=")[^"]*(">)[^<]*(<\/a>)/, '$1' + c.hash + '$2' + T('Done') + ' · ← ' + esc(c.name) + '$3');
+    return h;
+  };
+  // photo size in grids: small (see many at once) · medium · large
+  function densityBar() {
+    var d = lsGet('phka_tiles', 's');
+    return '<div class="density" role="group" aria-label="' + esc(T('Photo size')) + '">' + [['s', T('Small')], ['m', T('Medium')], ['l', T('Large')]].map(function (x) {
+      return '<button type="button" class="chip' + (d === x[0] ? ' on' : '') + '" data-tiles="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  }
+  function paintTiles() { document.documentElement.setAttribute('data-tiles', lsGet('phka_tiles', 's')); }
+  paintTiles();
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-tiles]'); if (!b) return;
+    lsSet('phka_tiles', b.dataset.tiles); paintTiles();
+    document.querySelectorAll('[data-tiles]').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+
+  // ---------- going back to the event you came from ----------
+  function ctx() { try { return JSON.parse(sessionStorage.getItem('phka_ctx') || 'null'); } catch (e) { return null; } }
+  function setCtx(v) { try { if (v) sessionStorage.setItem('phka_ctx', JSON.stringify(v)); else sessionStorage.removeItem('phka_ctx'); } catch (e) { } }
+  window.addEventListener('hashchange', function () {
+    var h = location.hash || '#/';
+    if (/^#\/e\/[^/?]+(\?|$)/.test(h) && !/view=guide/.test(h)) { var e = D && D.evBySlug[h.split('/')[2].split('?')[0]]; if (e) setCtx({ hash: h, name: evName(e) }); }
+    else if (/^#\/(\?|$)|^#\/(events|clients|share|settings|poses)(\?|$)|^#\/photos(\?(?!.*view=sort)|$)/.test(h)) setCtx(null);
+  });
+  function backBar() { var c = ctx(); return c ? '<a class="ctx-back" href="' + c.hash + '">← ' + T('Back to') + ' ' + esc(c.name) + '</a>' : ''; }
+  var posePageV4 = posePage;
+  posePage = function (slug) { return backBar() + posePageV4(slug); };
+  var imagePageV4 = imagePage;
+  imagePage = function (id) { return backBar() + imagePageV4(id); };
+  // picking a reference photo for a pose: save it and go straight back to the event (or the pose)
+  var pickV4 = DO.pick;
+  DO.pick = function (el) {
+    var m = /^pose:(.+)$/.exec(el.dataset.pick || ''), on = el.classList.contains('on');
+    if (!m || on) return pickV4(el);
+    var p = D.poseById[m[1]], c = ctx();
+    toast('✓ ' + T('Added to') + ' ' + (p ? P(p, 'name') : ''));
+    return save(poseImageOps(m[1], [el.dataset.id]), c ? c.hash : p ? href('/p/' + p.slug) : '');
+  };
 
   // ---------- Poses: tiles | list (all poses, which ones have your photo) ----------
   var posesListV3 = posesList;
@@ -4886,6 +4956,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   eventPage = function (slug, q) {
     var e = D.evBySlug[slug]; if (!e) return notFound();
     if (q.view === 'guide') return guidePage(e, q);
+    setCtx({ hash: '#' + href('/e/' + e.slug, { view: q.view }).replace(/^#/, ''), name: evName(e) });
     var h = eventPageV3(slug, q);
     var btn = '<a class="btn btn-sm guide-btn" href="' + href('/e/' + e.slug, { view: 'guide' }) + '">' + T('Pose guide for client') + ' →</a>';
     return h.replace('<div class="hub-tabs"', btn + '<div class="hub-tabs"');
@@ -4921,7 +4992,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   window.addEventListener('hashchange', guideClass); guideClass();
 
   Object.assign(KM2, {
-    'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលប៉ូសពេលអ្នកទំនេរ។',
+    'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Photo size': 'ទំហំរូប', 'Small': 'តូច', 'Medium': 'មធ្យម', 'Large': 'ធំ', 'Back to': 'ត្រឡប់ទៅ', 'Added to': 'បានបន្ថែមទៅ', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលប៉ូសពេលអ្នកទំនេរ។',
     'My own photos': 'រូបផ្ទាល់ខ្លួន', 'Ideas from others': 'គំនិតពីអ្នកដទៃ', 'Choose photos': 'ជ្រើសរូប', 'Sort Inbox': 'ចាត់រូបក្នុងប្រអប់', 'Sort photos': 'ចាត់រូប',
     'Your Inbox is empty. Every photo has a pose.': 'ប្រអប់ទទួលទទេ។ រូបទាំងអស់មានប៉ូសហើយ។', 'Back to photos': 'ត្រឡប់ទៅរូបថត', 'Which pose is this?': 'រូបនេះជាប៉ូសណា?',
     'Already sorted': 'បានចាត់រួច', 'Previous': 'មុន', 'Skip': 'រំលង', 'Photo details': 'ព័ត៌មានរូប', 'This is my own photo': 'នេះជារូបផ្ទាល់ខ្លួនខ្ញុំ', 'Find a pose…': 'ស្វែងរកប៉ូស…',
