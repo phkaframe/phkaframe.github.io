@@ -1061,6 +1061,437 @@ body.role-client .mainnav, body.role-client .topsearch, body.role-client .top-se
 .add-row { margin: 0 0 12px; }
 @media (max-width: 480px) { .grp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ===== Phka Frame v2 — deep green + gold app theme (Dec 2026) ===== */
+:root {
+  --g-bg: #13241D; --g-surface: #1B3028; --g-raised: #243B31; --g-side: #0F1E18;
+  --g-text: #EFE9DC; --g-muted: #A9B5A7; --g-line: rgba(239, 233, 220, .10); --g-line2: rgba(239, 233, 220, .18);
+  --g-gold: #CDAA6E; --g-gold-hover: #D8B97F; --g-on-gold: #13241D; --g-warm: #E39B76;
+  --ivory: var(--g-bg); --sand: var(--g-raised); --white: var(--g-surface); --charcoal: var(--g-text); --muted: var(--g-muted);
+  --border: var(--g-line); --taupe: var(--g-line2); --champagne: var(--g-line2);
+  --sage: #8FA894; --sage-deep: var(--g-gold); --sage-wash: rgba(205, 170, 110, .14);
+  --danger: var(--g-warm); --danger-wash: rgba(227, 155, 118, .14); --ok-wash: rgba(143, 168, 148, .16);
+  --amber: var(--g-gold); --amber-wash: rgba(205, 170, 110, .14);
+  --brand: var(--g-gold); --brand-hover: var(--g-gold-hover);
+  --logo-ink: var(--g-text);
+  --shadow-soft: none;
+  --focus: 0 0 0 2px var(--g-bg), 0 0 0 4px var(--g-gold);
+  --font-serif: 'Cormorant Garamond', 'Kantumruy Pro', Georgia, serif;
+  color-scheme: dark;
+}
+html, body { background: var(--g-bg); color: var(--g-text); }
+a { color: inherit; }
+::selection { background: rgba(205, 170, 110, .35); }
+
+/* Khmer: never spaced out or in capitals, never tiny */
+.km, html[lang="km"] body { letter-spacing: 0; }
+.km { text-transform: none !important; letter-spacing: 0 !important; font-size: max(13px, 1em); }
+
+/* Cards, panels, fields: no white, hairlines instead of shadows */
+.card, .panel, .top-card, .cat-tile, .stat, .job-card, .tile, .box, .enq, .modal, dialog { background: var(--g-surface) !important; border-color: var(--g-line) !important; box-shadow: none !important; color: var(--g-text); }
+.top-card.is-dark, .top-card:first-child { background: var(--g-surface) !important; }
+input, select, textarea { background: var(--g-raised) !important; color: var(--g-text) !important; border-color: var(--g-line) !important; }
+input::placeholder, textarea::placeholder { color: rgba(169, 181, 167, .7); }
+option { background: var(--g-surface); color: var(--g-text); }
+.chip, .pill { background: var(--g-raised) !important; border-color: transparent !important; color: var(--g-text); }
+.chip[aria-current='true'], .pill[aria-pressed='true'], .chip[aria-pressed='true'] { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+
+/* Buttons: gold primary with dark text; secondary raised green */
+.btn { background: var(--g-raised); border-color: transparent; color: var(--g-text); }
+.btn:hover { background: #2C4639; }
+.btn-primary, .btn.primary, button[type="submit"].btn-primary { background: var(--g-gold) !important; border-color: var(--g-gold) !important; color: var(--g-on-gold) !important; font-weight: 600; }
+.btn-primary:hover { background: var(--g-gold-hover) !important; }
+.btn-ghost { background: transparent; }
+.btn-danger, .danger { color: var(--g-warm); }
+
+/* Headings: serif, ivory */
+h1, h2, h3 { color: var(--g-text); }
+.lede, .muted, small { color: var(--g-muted); }
+.footer { display: none; }
+img { background: var(--g-raised); }
+
+/* ---------- Layout: sidebar (desktop), icon rail (tablet), bottom bar (phone) ---------- */
+.nav-ic { flex: none; }
+.side-share { display: none; }
+.topbar { background: var(--g-side) !important; border-color: var(--g-line) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.mainnav a { color: var(--g-muted); }
+.mainnav a:hover { background: rgba(239, 233, 220, .06) !important; color: var(--g-text); }
+.mainnav a[aria-current='page'] { background: var(--g-gold) !important; color: var(--g-on-gold) !important; font-weight: 600; }
+.lang-switch { border-color: var(--g-line2) !important; color: var(--g-muted); }
+.lang-switch span[aria-current='true'] { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+.topsearch input { background: var(--g-raised) !important; }
+
+@media (min-width: 1100px) {
+  .shell { padding-left: 240px; }
+  .topbar { position: fixed !important; top: 0; left: 0; bottom: 0; width: 240px; height: auto !important; border-bottom: 0 !important; border-right: 1px solid var(--g-line) !important; z-index: 30; }
+  .topbar-inner { flex-direction: column; align-items: stretch; height: 100%; max-width: none !important; padding: 26px 16px 20px !important; gap: 0 !important; }
+  .brand { padding: 0 10px; margin-bottom: 26px; }
+  .brand-desc { display: none; }
+  .mainnav { flex-direction: column; align-items: stretch; margin: 0 !important; gap: 4px !important; display: flex !important; }
+  .mainnav a { display: flex !important; align-items: center; gap: 12px; padding: 0 14px !important; min-height: 44px; border-radius: 12px !important; font-size: 15px; }
+  .mainnav a.only-mobile { display: none !important; }
+  .side-share { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding: 14px; border-radius: 14px; background: var(--g-surface); text-decoration: none; }
+  .side-share b { font-size: 14px; } .side-share span { font-size: 12px; color: var(--g-muted); }
+  .topbar-tools { margin: 14px 0 0 !important; flex: none !important; display: flex; flex-direction: row-reverse; justify-content: space-between !important; align-items: center; gap: 8px; }
+  .topsearch { display: none !important; }
+  .btn.menu-toggle { display: none !important; }
+  main#main { min-height: 100vh; }
+}
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .shell { padding-left: 92px; }
+  .topbar { position: fixed !important; top: 0; left: 0; bottom: 0; width: 92px; height: auto !important; border-bottom: 0 !important; border-right: 1px solid var(--g-line) !important; z-index: 30; }
+  .topbar-inner { flex-direction: column; align-items: center; height: 100%; padding: 22px 8px 18px !important; gap: 0 !important; }
+  .brand { width: 44px; overflow: hidden; margin-bottom: 24px; }
+  .brand-logo { height: 26px !important; }
+  .brand-desc { display: none; }
+  .mainnav { flex-direction: column; margin: 0 !important; gap: 6px !important; display: flex !important; position: static !important; background: none !important; padding: 0 !important; box-shadow: none !important; border: 0 !important; width: auto !important; }
+  .mainnav a { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 72px; min-height: 60px; padding: 6px 4px !important; border-radius: 14px !important; font-size: 11.5px !important; text-align: center; }
+  .mainnav a.only-mobile { display: none !important; }
+  .topbar-tools { margin-top: auto !important; flex-direction: column; gap: 10px; flex: none !important; }
+  .topsearch { display: none !important; }
+  .btn.menu-toggle { display: none !important; }
+  html[lang="km"] .mainnav { display: flex !important; }
+}
+@media (max-width: 767.98px) {
+  .shell { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .topbar { position: sticky; top: 0; }
+  .btn.menu-toggle { display: none !important; }
+  .topsearch { display: none !important; }
+  .mainnav { position: fixed !important; left: 0; right: 0; bottom: 0; top: auto !important; z-index: 40; display: flex !important; flex-direction: row !important; justify-content: space-around; align-items: stretch;
+    margin: 0 !important; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important; gap: 0 !important; background: var(--g-side) !important; border-top: 1px solid var(--g-line) !important; box-shadow: none !important; width: auto !important; height: auto !important; }
+  .mainnav a { flex: 1; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; padding: 4px 2px !important; border-radius: 12px !important; font-size: 11px !important; background: none !important; }
+  .mainnav a[aria-current='page'] { background: none !important; color: var(--g-gold) !important; }
+  .mainnav a.only-mobile { display: none !important; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+/* Signed-out and client views keep no app navigation */
+body.is-login .shell, body.role-client .shell { padding-left: 0 !important; padding-bottom: 0 !important; }
+body.is-login .topbar, body.role-client .topbar { position: sticky !important; width: auto !important; bottom: auto !important; border-right: 0 !important; }
+body.is-login .topbar-inner, body.role-client .topbar-inner { flex-direction: row !important; height: auto !important; }
+body.is-login .side-share, body.role-client .side-share { display: none !important; }
+/* featured top event: gold edge instead of dark block */
+.top-card.dark { background: var(--g-surface) !important; color: var(--g-text) !important; border-color: rgba(205, 170, 110, .55) !important; }
+.top-card.dark * { color: inherit; }
+.top-card.dark .muted, .top-card.dark .top-meta { color: var(--g-muted) !important; }
+/* numbers: lining figures (Cormorant's old-style 1 and 0 read as I and O) */
+body, h1, h2, h3, .stat, .num { font-variant-numeric: lining-nums; }
+/* settings gear always reachable (signed-in staff) */
+@media (max-width: 1099.98px) { .top-settings { display: inline-grid !important; width: 44px; height: 44px; } }
+.top-settings[aria-current] { background: var(--g-raised) !important; color: var(--g-gold) !important; }
+/* tablet rail: show only the flower mark */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .brand { width: auto; }
+  .brand-logo { width: 34px !important; aspect-ratio: auto !important; height: 34px !important; -webkit-mask-position: left center !important; mask-position: left center !important; -webkit-mask-size: auto 100% !important; mask-size: auto 100% !important; }
+}
+@media (max-width: 767.98px) { .topbar-tools { display: flex !important; align-items: center; gap: 6px; } }
+body.is-login .top-settings, body.role-client .top-settings { display: none !important; }
+.enq-tile { background: var(--g-surface) !important; }
+.enq-tile[aria-current] { background: var(--g-gold) !important; border-color: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+.enq-tile[aria-current] b, .enq-tile[aria-current] span { color: var(--g-on-gold) !important; }
+/* Khmer never below 13px: small labels use .8rem, so lift the base a touch */
+html[lang="km"] { font-size: 16.25px; }
+html[lang="km"] .enq-tile span, html[lang="km"] .eyebrow, html[lang="km"] dt { font-size: max(13px, .8rem) !important; }
+html[lang="km"] .mainnav .nav-t { font-size: 13px !important; }
+.stage-rail a[aria-current] { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+.stage-rail a { background: transparent; }
+html[lang="km"] :is(.pose-meta, .d, .must, .pose-must, .prio, .badge, .tag, .chip, .pill, small, .eyebrow, label, th) { font-size: max(13px, 1em) !important; letter-spacing: 0 !important; text-transform: none !important; }
+/* old "dark pill" pieces: gold on green now */
+.must, .pose-must, .prio-1, .blk .must, .edit-lang b, .pickable.on .pick-mark, .save-status { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+.toast { background: var(--g-raised) !important; color: var(--g-text) !important; border: 1px solid var(--g-line2); }
+body.is-login .topbar-inner, body.role-client .topbar-inner { justify-content: space-between !important; align-items: center !important; padding: 12px 20px !important; max-width: none !important; }
+body.is-login .brand, body.role-client .brand { margin: 0 !important; }
+body.is-login .topbar-tools, body.role-client .topbar-tools { margin: 0 !important; flex-direction: row !important; }
+body.is-login .topbar, body.role-client .topbar { height: auto !important; }
+body.is-login .topbar, body.role-client .topbar { position: static !important; width: 100% !important; box-sizing: border-box; }
+body.is-login .topbar-tools, body.role-client .topbar-tools { flex: none !important; justify-content: flex-end !important; }
+/* ---------- 1 Sign in ---------- */
+.login-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 140px); padding: 0; gap: 0; place-items: stretch; border: 1px solid var(--g-line); border-radius: 22px; overflow: hidden; }
+.login-side { background: var(--g-side); display: flex; flex-direction: column; gap: 22px; padding: 36px; }
+.login-side .login-logo { display: block; height: 30px; }
+.login-photo { flex: 1; min-height: 240px; width: 100%; object-fit: cover; border-radius: 16px; }
+.login-photo-empty { background: radial-gradient(120% 90% at 30% 20%, #2A4537 0%, #1B3028 55%, #13241D 100%); border: 1px solid var(--g-line); }
+.login-tag { font-family: var(--font-serif); font-style: italic; font-size: 1.6rem; margin: 0; color: var(--g-text); }
+.login-split .login-card { max-width: 440px; width: 100%; margin: auto; padding: 40px 32px; background: transparent !important; border: 0 !important; }
+.login-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 2rem + 1vw, 2.8rem) !important; margin: 6px 0 4px !important; }
+.login-title em { font-style: italic; color: var(--g-gold); }
+.login-tabs { display: grid !important; grid-template-columns: 1fr 1fr; background: var(--g-raised); border-radius: 999px; padding: 4px; gap: 4px; margin: 22px 0 18px; }
+.login-tabs .btn { justify-content: center; min-height: 40px; background: transparent; }
+.login-card .only-phone { display: none; }
+#lg-code { letter-spacing: .5em; font-size: 1.3rem; text-align: center; }
+.login-foot { font-size: .85rem; color: var(--g-muted); margin: 22px 0 0; line-height: 1.55; }
+.login-card .btn-primary { min-height: 48px; }
+@media (min-width: 1100px) { body.is-login .topbar .brand { visibility: hidden; } }
+@media (max-width: 1099.98px) {
+  .login-split { grid-template-columns: 1fr; min-height: 0; }
+  .login-side { padding: 22px; } .login-side .login-logo { display: none; }
+  .login-photo { min-height: 180px; max-height: 240px; }
+  .login-tag { font-size: 1.3rem; }
+}
+@media (max-width: 767.98px) {
+  .login-split { border: 0; border-radius: 0; }
+  .login-side { display: none; }
+  .login-split .login-card { padding: 24px 4px; }
+}
+body.is-login .topbar .mainnav, body.role-client .topbar .mainnav, body.is-login .topbar .side-share, body.role-client .topbar .side-share { display: none !important; }
+.login-side .login-logo { width: 150px; -webkit-mask-position: left center; mask-position: left center; }
+html[lang="km"] .login-tag { font-style: normal; font-family: 'Kantumruy Pro', sans-serif; font-size: 1.2rem; }
+@media (min-width: 768px) and (max-width: 1099.98px) { body.is-login .brand-logo, body.role-client .topbar .brand-logo { width: 120px !important; height: 26px !important; } }
+/* ---------- 11 Settings ---------- */
+.set-form .panel { margin-bottom: 16px; }
+.set-on { color: var(--g-gold); font-weight: 600; font-size: .9rem; }
+.set-num { width: 90px !important; text-align: center; }
+.set-save { position: sticky; bottom: 12px; z-index: 5; background: var(--g-bg); padding: 10px 0; }
+@media (max-width: 767.98px) { .set-save { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+.switch i { background: var(--g-raised) !important; }
+.switch input:checked + i { background: var(--g-gold) !important; }
+/* ---------- 2/3 Today ---------- */
+.today-head { display: block !important; margin-bottom: 18px; }
+.today-date { color: var(--g-gold) !important; margin: 0 0 4px; }
+.today-hello { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.1rem, 1.8rem + 1.4vw, 3rem); margin: 0; line-height: 1.1; }
+.today-hello em { color: var(--g-gold); font-style: italic; }
+.today-tile.is-gold { background: var(--g-gold) !important; border-color: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+.today-tile.is-gold b, .today-tile.is-gold span { color: var(--g-on-gold) !important; }
+.today-tile.is-warn b { color: var(--g-warm) !important; }
+.today-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.today-side { display: grid; gap: 16px; }
+@media (max-width: 899.98px) { .today-grid { grid-template-columns: 1fr; } }
+.share-card { background: var(--g-gold); color: var(--g-on-gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
+.share-card .eyebrow { color: var(--g-on-gold) !important; opacity: .75; margin: 0; }
+.share-url { font-family: var(--font-serif); font-size: 1.5rem; margin: 2px 0 0; word-break: break-all; }
+.share-card .btn { background: rgba(19, 36, 29, .12) !important; color: var(--g-on-gold) !important; }
+.share-card .btn:hover { background: rgba(19, 36, 29, .2) !important; }
+.req-card { display: grid; gap: 4px; text-decoration: none; padding: 18px !important; }
+.req-card .eyebrow { margin: 0; color: var(--g-gold) !important; }
+.req-go { color: var(--g-gold); font-weight: 600; margin-top: 6px; font-size: .92rem; }
+.empty-card { border: 1px dashed var(--g-line2); border-radius: 16px; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.empty-card p { margin: 0; color: var(--g-muted); }
+.empty-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.setup { margin-top: 20px; padding: 22px !important; }
+.setup-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.setup-head h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; }
+.setup-bar { height: 6px; border-radius: 99px; background: var(--g-raised); margin: 14px 0 6px; overflow: hidden; }
+.setup-bar i { display: block; height: 100%; background: var(--g-gold); border-radius: 99px; }
+.setup-list { list-style: none; margin: 0; padding: 0; }
+.setup-list li { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--g-line); }
+.setup-list li:first-child { border-top: 0; }
+.setup-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--g-line2); font-size: .85rem; color: var(--g-muted); }
+.setup-list li.is-done .setup-n { background: var(--g-gold); border-color: var(--g-gold); color: var(--g-on-gold); }
+.setup-list li.is-done b { color: var(--g-muted); text-decoration: line-through; }
+.setup-t { flex: 1; display: grid; gap: 2px; min-width: 0; } .setup-t span { color: var(--g-muted); font-size: .9rem; }
+.today-first .today-hello { margin-bottom: 8px; }
+/* ---------- 9 Share ---------- */
+.share-book { display: flex !important; gap: 24px; align-items: flex-start; flex-wrap: wrap; padding: 22px !important; }
+.share-qr { width: 168px; height: 168px; border-radius: 14px; background: #EFE9DC; padding: 0; flex: none; }
+.share-book-text { flex: 1; min-width: 240px; display: grid; gap: 10px; }
+.share-book-text .eyebrow { color: var(--g-gold) !important; margin: 0; }
+.set-one .set-row { padding: 10px 0 0; border-top: 1px solid var(--g-line); }
+.share-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.today-main .job-list { grid-template-columns: 1fr !important; display: grid; gap: 12px; }
+@media (max-width: 599.98px) { .setup-list li { flex-wrap: wrap; } .setup-t { flex-basis: calc(100% - 44px); } .setup-list li .btn { margin-left: 44px; } }
+.today-first > .eyebrow { color: var(--g-gold) !important; }
+/* ---------- 4 Event hub ---------- */
+.breadcrumbs, .breadcrumbs a { color: var(--g-gold) !important; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+html[lang="km"] .breadcrumbs, html[lang="km"] .breadcrumbs a { letter-spacing: 0; text-transform: none; font-size: 13px; }
+.ev-head h1 { font-family: var(--font-serif); font-weight: 400; }
+.ev-khmer { color: var(--g-muted); }
+.fact { background: transparent !important; border: 1px solid var(--g-line2) !important; }
+.hub-tabs { border-bottom: 1px solid var(--g-line) !important; }
+.hub-tabs a[aria-selected="true"] { color: var(--g-gold) !important; border-color: var(--g-gold) !important; }
+.hub-n { background: var(--g-raised) !important; color: var(--g-text) !important; }
+/* ---------- 5 Event packages ---------- */
+.pk-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin: 6px 0 14px; }
+.pk-title { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; margin: 0; }
+.pk-copy { display: flex; gap: 8px; align-items: center; }
+.pk-copy select { max-width: 240px; min-height: 36px; }
+.pk-svc { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pk-svc a { display: grid; gap: 2px; padding: 10px 16px; border-radius: 14px; background: var(--g-surface); border: 1px solid var(--g-line); text-decoration: none; min-width: 130px; }
+.pk-svc a span { font-size: .85rem; color: var(--g-muted); }
+.pk-svc a[aria-selected="true"] { background: var(--g-gold); border-color: var(--g-gold); color: var(--g-on-gold); }
+.pk-svc a[aria-selected="true"] span { color: var(--g-on-gold); opacity: .8; }
+.pk-note { background: var(--g-surface); border: 1px dashed var(--g-line2); border-radius: 12px; padding: 10px 14px; color: var(--g-muted); }
+.pk-note a { color: var(--g-gold); }
+.pk-in { width: 100%; background: transparent !important; border: 1px solid transparent !important; border-radius: 8px; padding: 6px 8px; color: var(--g-text) !important; font: inherit; min-height: 36px; box-sizing: border-box; resize: vertical; }
+.pk-in:hover { border-color: var(--g-line2) !important; }
+.pk-in:focus { border-color: var(--g-gold) !important; background: var(--g-raised) !important; outline: none; }
+.pk-in::placeholder { color: rgba(169, 181, 167, .55); }
+.pk-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pk-table th, .pk-table td { border-bottom: 1px solid var(--g-line); padding: 6px; vertical-align: top; text-align: left; }
+.pk-table thead th { vertical-align: bottom; }
+.pk-table th:first-child { width: 26%; }
+.pk-corner b { display: block; font-size: 1rem; } .pk-corner span { font-size: .82rem; color: var(--g-muted); font-weight: 400; }
+.pk-head { background: var(--g-surface); border: 1px solid var(--g-line); border-radius: 16px; padding: 12px; display: grid; gap: 4px; }
+.pk-head.is-rec { border-color: var(--g-gold); }
+.pk-top { display: flex; align-items: center; gap: 8px; }
+.pk-num { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--g-raised); font-size: .82rem; flex: none; }
+.pk-rec { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--g-muted); cursor: pointer; }
+.pk-head.is-rec .pk-rec { color: var(--g-gold); }
+.pk-rec input { accent-color: var(--g-gold); }
+html[lang="km"] .pk-rec { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.pk-menu { margin-left: auto; position: relative; }
+.pk-menu summary { list-style: none; cursor: pointer; padding: 2px 10px; border-radius: 8px; color: var(--g-muted); }
+.pk-menu summary::-webkit-details-marker { display: none; }
+.pk-menu-list { position: absolute; right: 0; top: 30px; z-index: 10; background: var(--g-raised); border: 1px solid var(--g-line2); border-radius: 12px; padding: 6px; display: grid; min-width: 170px; }
+.pk-menu-list .btn { justify-content: flex-start; }
+.pk-name { font-family: var(--font-serif); font-size: 1.5rem !important; }
+.pk-price { display: flex; align-items: center; gap: 2px; font-weight: 600; } .pk-price span { color: var(--g-gold); }
+.pk-sw { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--g-muted); cursor: pointer; }
+.pk-feat { display: grid; gap: 2px; }
+.pk-feat .pk-in:first-child { font-weight: 600; }
+.pk-feat-tools { display: flex; align-items: center; gap: 8px; padding-left: 8px; font-size: .8rem; color: var(--g-muted); }
+.pk-key input { accent-color: var(--g-gold); }
+.pk-x { margin-left: auto; background: none; border: 0; color: var(--g-muted); font-size: 1.2rem; cursor: pointer; min-width: 32px; min-height: 32px; border-radius: 8px; }
+.pk-x:hover, .pk-x.is-armed { color: var(--g-warm); }
+.pk-actions { margin: 12px 0; align-items: center; }
+.pk-narrow { display: none; }
+.pk-card { background: var(--g-surface); border: 1px solid var(--g-line); border-radius: 16px; margin-bottom: 10px; }
+.pk-card > summary { display: flex; align-items: center; gap: 10px; padding: 14px; cursor: pointer; list-style: none; min-height: 48px; }
+.pk-card > summary::-webkit-details-marker { display: none; }
+.pk-card > summary b { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; }
+.pk-sum-price { margin-left: auto; color: var(--g-gold); font-weight: 600; }
+.pk-card > .pk-head { border: 0; border-radius: 0; background: transparent; border-top: 1px solid var(--g-line); }
+.pk-card > textarea { margin: 0 12px; width: calc(100% - 24px); }
+.pk-rows { margin: 8px 12px 14px; }
+.pk-rows > div { display: grid; grid-template-columns: 42% 1fr; gap: 6px; align-items: center; border-top: 1px solid var(--g-line); padding: 4px 0; }
+.pk-rows dt { color: var(--g-muted); font-size: .9rem; }
+.pk-rows dd { margin: 0; }
+@media (max-width: 767.98px) { .pk-wide { display: none; } .pk-narrow { display: block; } }
+.pk-addons, .pk-tips { margin-top: 18px; }
+.pk-addon { display: grid; grid-template-columns: 1.4fr 1.2fr 140px 36px; gap: 6px; align-items: center; border-top: 1px solid var(--g-line); padding: 4px 0; }
+@media (max-width: 599.98px) { .pk-addon { grid-template-columns: 1fr 110px 36px; } .pk-addon .km { grid-column: 1 / 2; grid-row: 2; } }
+.pk-tips ul { margin: 8px 0 0; padding-left: 18px; color: var(--g-muted); line-height: 1.7; }
+.pk-empty { flex-direction: column; align-items: flex-start; padding: 22px; }
+/* read-only package cards (event flow) */
+.pk-sum-h { font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; margin: 16px 0 8px; }
+.pk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pk-c { background: var(--g-surface); border: 1px solid var(--g-line); border-radius: 16px; padding: 16px; display: grid; gap: 4px; align-content: start; position: relative; }
+.pk-c.is-rec { border-color: var(--g-gold); }
+.pk-c.is-hidden { opacity: .6; }
+.pk-badge { position: absolute; top: -10px; left: 14px; background: var(--g-gold); color: var(--g-on-gold); font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; letter-spacing: .06em; text-transform: uppercase; }
+html[lang="km"] .pk-badge { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.pk-c-name { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; }
+.pk-c-price { color: var(--g-gold); font-weight: 600; }
+.pk-c ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.pk-c li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--g-line); font-size: .9rem; }
+.pk-c li span { color: var(--g-muted); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pk-card > .pk-head .pk-num { display: none; }
+.hub-tabs { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap !important; }
+.hub-tabs a { white-space: nowrap; }
+@media (max-width: 767.98px) { .pk-bar .btn-row { width: 100%; } .pk-copy { flex: 1; } .pk-copy select { flex: 1; max-width: none; } }
+@media (max-width: 767.98px) { .save-status { bottom: calc(80px + env(safe-area-inset-bottom)) !important; } }
+.pk-table th { background: transparent !important; }
+.pk-table tbody th { padding-right: 10px; }
+.enq-poses { border-top: 1px solid var(--g-line); padding-top: 10px; display: grid; gap: 6px; font-size: .92rem; }
+.enq-pose-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.enq-pose-list a { padding: 4px 10px; border-radius: 99px; background: var(--g-raised); text-decoration: none; font-size: .85rem; }
+/* ---------- 8/9 Photo website switches, booking photo, looks, portfolio order ---------- */
+.web-panel .set-row.is-off { opacity: .55; }
+.share-on, .share-pf { margin-top: 18px; padding: 22px !important; }
+.share-on-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 22px; margin-top: 12px; }
+@media (max-width: 767.98px) { .share-on-grid { grid-template-columns: 1fr; } }
+.slot { position: relative; display: grid; gap: 6px; text-decoration: none; color: var(--g-text); }
+.slot img, .slot > span:first-child { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: var(--g-raised); }
+.slot.big img, .slot.big > span:first-child { aspect-ratio: 4 / 3; }
+.slot.empty > span:first-child { display: grid; place-items: center; border: 1px dashed var(--g-line2); color: var(--g-gold); }
+.slot b { font-size: .9rem; font-weight: 500; }
+.slot-c { position: absolute; top: 8px; right: 8px; background: rgba(15, 30, 24, .8); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--g-gold); }
+.looks-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 599.98px) { .looks-grid { grid-template-columns: repeat(2, 1fr); } }
+.pf-order { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.pf-order li { position: relative; border-radius: 12px; overflow: hidden; background: var(--g-raised); cursor: grab; }
+.pf-order li.is-drag { opacity: .4; }
+.pf-order img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.pf-n { position: absolute; top: 6px; left: 6px; background: rgba(15, 30, 24, .8); border-radius: 99px; padding: 0 8px; font-size: .78rem; }
+.pf-tools { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 4px; background: linear-gradient(transparent, rgba(15, 30, 24, .85)); }
+.pf-tools button { min-width: 36px; min-height: 36px; border-radius: 10px; border: 0; background: rgba(239, 233, 220, .14); color: var(--g-text); cursor: pointer; font-size: 1.1rem; }
+.pf-tools button[data-pfout] { margin-left: auto; } .pf-tools button.is-armed { background: var(--g-warm); color: var(--g-on-gold); font-size: .7rem; }
+.pick-bar .btn-row { gap: 8px; }
+/* ---------- 13 Delivery ---------- */
+.back-link { color: var(--g-gold); text-decoration: none; font-size: .9rem; }
+.dl-head h1 em { font-style: italic; color: var(--g-gold); }
+.dl-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1023.98px) { .dl-cols { grid-template-columns: 1fr; } }
+.dl-step, .dl-share, .dl-set { padding: 20px !important; margin-bottom: 16px; }
+.dl-step-h { display: flex; gap: 12px; align-items: flex-start; }
+.dl-step-h h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.45rem; }
+.dl-step-h p { margin: 2px 0 0; }
+.dl-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--g-gold); color: var(--g-on-gold); font-weight: 700; font-size: .85rem; }
+.dl-count { margin-left: auto; color: var(--g-gold); font-weight: 600; white-space: nowrap; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 12px 0; }
+.dl-grid figure { position: relative; margin: 0; } .dl-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.dl-grid .pk-x { position: absolute; top: 2px; right: 2px; background: rgba(15, 30, 24, .75); }
+.dl-fav { position: absolute; left: 6px; bottom: 6px; color: var(--g-warm); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.dl-add { display: grid; place-items: center; aspect-ratio: 1; border: 1px dashed var(--g-line2); border-radius: 10px; color: var(--g-gold); cursor: pointer; font-weight: 600; }
+.dl-link { display: flex; gap: 8px; margin-top: 10px; } .dl-link input { flex: 1; }
+.dl-note { margin: 4px 0 14px; }
+.dl-facts { margin: 12px 0; } .dl-facts > div { padding: 8px 0; border-top: 1px solid var(--g-line); }
+.dl-facts dt { font-size: .8rem; color: var(--g-muted); } .dl-facts dd { margin: 2px 0 0; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.dl-url { word-break: break-all; font-size: .9rem; } .warn { color: var(--g-warm); }
+.dl-msg { background: var(--g-raised); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+.dl-set input[type=date], .dl-set input[name=zip_link] { max-width: 220px; }
+.area-pick { border: 0; padding: 0; margin: 14px 0; } .area-pick legend { font-weight: 600; margin-bottom: 4px; }
+.person-areas { display: block; }
+.lang-switch span { font-size: max(13px, .8rem) !important; letter-spacing: 0 !important; }
+.role-badge { background: var(--g-raised) !important; color: var(--g-text) !important; border-color: transparent !important; }
+.role-badge.is-owner, .role-badge.is-full { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+/* ---------- 6 Shoot mode ---------- */
+body.is-shoot { background: var(--g-side); }
+body.is-shoot .shell { padding-left: 0 !important; padding-bottom: 0 !important; }
+body.is-shoot .topbar, body.is-shoot .mainnav, body.is-shoot .side-share { display: none !important; }
+.shoot.v2 { min-height: 100vh; display: flex; flex-direction: column; background: var(--g-side); color: var(--g-text); }
+.shoot.v2 .s-top { display: flex; align-items: center; gap: 16px; padding: 12px clamp(14px, 3vw, 28px); border-bottom: 1px solid var(--g-line); background: var(--g-side); position: sticky; top: 0; z-index: 5; }
+.shoot.v2 .s-exit { color: var(--g-text); text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.shoot.v2 .s-event { color: var(--g-muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shoot.v2 .s-count { color: var(--g-gold); font-weight: 600; white-space: nowrap; }
+.s-wrap { flex: 1; display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+@media (max-width: 899.98px) { .s-wrap { grid-template-columns: 1fr; } .s-list { display: none; } }
+.s-list { border-right: 1px solid var(--g-line); padding: 18px 12px; overflow-y: auto; max-height: calc(100vh - 70px); position: sticky; top: 70px; }
+.s-list ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.s-list a { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; align-items: center; padding: 10px; border-radius: 12px; text-decoration: none; color: var(--g-muted); min-height: 44px; }
+.s-list li.cur a { background: var(--g-gold); color: var(--g-on-gold); font-weight: 600; }
+.s-list li.done:not(.cur) a { color: var(--g-text); } .s-list .ok { color: var(--g-gold); } .s-list li.cur .ok { color: var(--g-on-gold); }
+.s-label { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--g-muted); margin: 0; }
+html[lang="km"] .s-label { letter-spacing: 0; text-transform: none; font-size: 13px; }
+.shoot.v2 .s-body { padding: clamp(16px, 3vw, 32px); max-width: 900px; width: 100%; margin: 0 auto; display: block; }
+.s-now { color: var(--g-gold); font-weight: 600; margin: 0; letter-spacing: .06em; }
+.shoot.v2 h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem); margin: 4px 0; line-height: 1.05; }
+html[lang="km"] .shoot.v2 h1 { font-family: 'Kantumruy Pro', sans-serif; font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 2vw, 2.6rem); }
+.s-left { color: var(--g-muted); margin: 0 0 8px; }
+.shoot.v2 .s-bar { height: 6px; background: var(--g-raised); border-radius: 99px; overflow: hidden; margin: 6px 0 18px; }
+.shoot.v2 .s-bar div { height: 100%; background: var(--g-gold); border-radius: 99px; }
+.s-must { background: var(--g-warm); color: var(--g-on-gold); border-radius: 99px; padding: 1px 10px; font-size: .78rem; margin-left: 6px; }
+.s-hero { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: var(--g-surface); display: grid; place-items: center; min-height: 240px; }
+.s-hero img { width: 100%; max-height: 58vh; object-fit: contain; display: block; }
+.s-noimg { color: var(--g-muted); padding: 60px 0; }
+.s-chip { position: absolute; left: 12px; top: 12px; background: rgba(15, 30, 24, .82); color: var(--g-text); padding: 4px 12px; border-radius: 99px; font-size: .85rem; }
+.s-pose-t h2 { margin: 14px 0 2px; font-size: 1.4rem; } .s-pose-t h2 a { color: var(--g-text); text-decoration: none; }
+.s-pose-t p { margin: 0; color: var(--g-muted); }
+.s-ctl { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; margin: 16px 0 12px; }
+.shoot.v2 .s-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; background: var(--g-raised); color: var(--g-text); text-decoration: none; font-weight: 600; padding: 0 14px; border: 0; }
+.shoot.v2 .s-btn.is-off { opacity: .35; }
+.s-got { min-height: 52px; border-radius: 14px; border: 0; background: var(--g-gold); color: var(--g-on-gold); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.s-got.on { background: var(--g-surface); color: var(--g-gold); box-shadow: inset 0 0 0 2px var(--g-gold); }
+.s-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; }
+.s-strip a { position: relative; flex: 0 0 64px; height: 80px; border-radius: 10px; overflow: hidden; background: var(--g-surface); display: grid; place-items: center; color: var(--g-muted); text-decoration: none; outline: 2px solid transparent; outline-offset: 2px; }
+.s-strip a.cur { outline-color: var(--g-gold); } .s-strip img { width: 100%; height: 100%; object-fit: cover; }
+.s-strip i { position: absolute; right: 4px; bottom: 4px; background: var(--g-gold); color: var(--g-on-gold); border-radius: 50%; width: 20px; height: 20px; display: grid; place-items: center; font-style: normal; font-size: .75rem; }
+.shoot.v2 .s-shots { border: 1px solid var(--g-line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; display: grid; gap: 8px; }
+.shoot.v2 .s-shots label { display: flex; gap: 10px; align-items: center; min-height: 40px; } .shoot.v2 .s-shots input { width: 22px; height: 22px; accent-color: var(--g-gold); }
+.shoot.v2 .s-tip, .shoot.v2 .s-desc { color: var(--g-muted); }
+.s-mdone { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 30px; }
+.shoot.v2 .s-done { min-height: 52px; border-radius: 14px; border: 1px solid var(--g-line2); background: transparent; color: var(--g-text); padding: 0 18px; font-weight: 600; cursor: pointer; }
+.shoot.v2 .s-done.on { background: var(--g-gold); color: var(--g-on-gold); border-color: var(--g-gold); }
+.shoot.v2 .s-btn { font-size: 1rem !important; }
+html[lang="km"] .s-now { letter-spacing: 0; } html[lang="km"] .s-must { font-size: 13px; }
+.s-ctl > * { width: 100%; }
+.shoot.v2 .s-btn::before, .shoot.v2 .s-btn::after { content: none !important; display: none !important; }
+.s-mdone > * { flex: 1 1 220px; }
+.shoot.v2 .s-btn { white-space: normal; text-align: center; overflow: visible; }
+.shoot.v2 .s-btn { max-width: none !important; width: 100% !important; padding: 0 12px !important; }
+.job-owed, .job-owed b { color: var(--g-warm) !important; background: transparent !important; }
+.job-paid { color: var(--g-gold) !important; background: transparent !important; }
+html[lang="km"] .job-card span, html[lang="km"] .job-meta span, html[lang="km"] .job-status { font-size: max(13px, 1em); letter-spacing: 0; text-transform: none; }
+html[lang="km"] .job-date span { font-size: 13px !important; letter-spacing: 0; }
+
 /* /phase3 */
 </style>
 </head>
@@ -1074,14 +1505,15 @@ body.role-client .mainnav, body.role-client .topsearch, body.role-client .top-se
       </button>
       <a class="brand" href="#/" target="_self" aria-label="Phka Frame, home"><span class="brand-logo" aria-hidden="true"></span><span class="brand-desc">Photography Field Manual</span></a>
       <nav class="mainnav" id="mainnav" aria-label="Main">
-        <a href="#/" target="_self" data-key="home" data-t="Today">Today</a>
-        <a href="#/events" target="_self" data-key="events" data-t="Events">Events</a>
-        <a href="#/poses" target="_self" data-key="poses" data-t="Poses">Poses</a>
-        <a href="#/photos" target="_self" data-key="photos" data-t="Photos">Photos</a>
-        <a href="#/clients" target="_self" data-key="clients" data-t="Clients">Clients</a>
-        <a href="#/search" target="_self" data-key="search" class="only-mobile" data-t="Search">Search</a>
-        <a href="#/settings" target="_self" data-key="settings" class="only-mobile" data-t="Settings">Settings</a>
+        <a href="#/" target="_self" data-key="home"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="nav-t" data-t="Today">Today</span></a>
+        <a href="#/events" target="_self" data-key="events"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span class="nav-t" data-t="Events">Events</span></a>
+        <a href="#/poses" target="_self" data-key="poses"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8.1 5 2.4 5 5.5"/></svg><span class="nav-t" data-t="Poses">Poses</span></a>
+        <a href="#/photos" target="_self" data-key="photos"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="nav-t" data-t="Photos">Photos</span></a>
+        <a href="#/clients" target="_self" data-key="clients"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 3 3.5 6"/></svg><span class="nav-t" data-t="Clients">Clients</span></a>
+        <a href="#/search" target="_self" data-key="search" class="only-mobile"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="nav-t" data-t="Search">Search</span></a>
+        <a href="#/settings" target="_self" data-key="settings" class="only-mobile"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="nav-t" data-t="Settings">Settings</span></a>
       </nav>
+      <a class="side-share" href="#/share" target="_self"><b data-t="Share &amp; portfolio">Share &amp; portfolio</b><span>phkaframe.github.io</span></a>
       <div class="topbar-tools">
         <form class="topsearch" data-search="search" role="search"><input id="top-q" type="search" name="q" placeholder="Search events, poses…" /></form>
         <a class="top-settings" id="top-settings" href="#/settings" target="_self" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
@@ -1112,12 +1544,14 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   var Api = window.PhkaApi = { me: null };
   function lang() { return localStorage.getItem('phka_lang') === 'km' ? 'km' : 'en'; }
   var L = {
-    en: { title: 'Sign in', lede: 'Phka Frame is private. Sign in with the email or phone number the owner added for you.',
-      email: 'Email', phone: 'Phone', yourEmail: 'Your email', send: 'Send me a code', code: '6-digit code from your email', signin: 'Sign in',
+    en: { title: 'Welcome <em>back</em>', lede: 'Sign in to your studio', tag: 'Your playbook for every shoot.',
+      foot: 'Only people you add in People & access can sign in. Team and family can use phone + PIN.',
+      email: 'Email code', phone: 'Phone + PIN', yourEmail: 'Your email', send: 'Send me a code', code: '6-digit code from your email', signin: 'Sign in',
       sent: 'We sent a code to', other: 'Use another email', yourPhone: 'Your phone number', pin: 'PIN', wait: 'Please wait…',
       noAccess: 'If this email is on the list, the code arrives in a minute. Check Spam too.', conn: 'Connection problem. Please try again.' },
-    km: { title: 'ចូលប្រើ', lede: 'Phka Frame ជាកន្លែងឯកជន។ ចូលដោយអ៊ីមែល ឬលេខទូរស័ព្ទដែលម្ចាស់បានបន្ថែមឲ្យអ្នក។',
-      email: 'អ៊ីមែល', phone: 'ទូរស័ព្ទ', yourEmail: 'អ៊ីមែលរបស់អ្នក', send: 'ផ្ញើកូដមកខ្ញុំ', code: 'លេខកូដ ៦ ខ្ទង់ពីអ៊ីមែល', signin: 'ចូល',
+    km: { title: 'សូមស្វាគមន៍', lede: 'ចូលទៅស្ទូឌីយោរបស់អ្នក', tag: 'មគ្គុទ្ទេសក៍សម្រាប់គ្រប់ការថត។',
+      foot: 'មានតែអ្នកដែលអ្នកបន្ថែមក្នុង People & access ទេដែលអាចចូលបាន។ ក្រុម និងគ្រួសារ អាចប្រើលេខទូរស័ព្ទ + PIN។',
+      email: 'កូដតាមអ៊ីមែល', phone: 'ទូរស័ព្ទ + PIN', yourEmail: 'អ៊ីមែលរបស់អ្នក', send: 'ផ្ញើកូដមកខ្ញុំ', code: 'លេខកូដ ៦ ខ្ទង់ពីអ៊ីមែល', signin: 'ចូល',
       sent: 'យើងបានផ្ញើកូដទៅ', other: 'ប្រើអ៊ីមែលផ្សេង', yourPhone: 'លេខទូរស័ព្ទរបស់អ្នក', pin: 'លេខ PIN', wait: 'សូមរង់ចាំ…',
       noAccess: 'ប្រសិនបើអ៊ីមែលនេះមានក្នុងបញ្ជី កូដនឹងមកដល់ក្នុងមួយនាទី។ សូមពិនិត្យ Spam ផង។', conn: 'មានបញ្ហាការតភ្ជាប់។ សូមព្យាយាមម្ដងទៀត។' }
   };
@@ -1164,9 +1598,12 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     else body = '<form data-login="pin"><div class="field"><label for="lg-phone">' + T('yourPhone') + '</label><input id="lg-phone" name="phone" type="tel" autocomplete="tel" placeholder="012 345 678" required /></div>' +
       '<div class="field"><label for="lg-pin">' + T('pin') + '</label><input id="lg-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" required /></div>' +
       '<button class="btn btn-primary" type="submit">' + T('signin') + '</button></form>';
-    main().innerHTML = '<div class="login-wrap"><section class="panel login-card"><span class="login-logo brand-logo" aria-hidden="true"></span><h1>' + T('title') + '</h1><p class="muted">' + T('lede') + '</p>' +
+    var shot = ''; try { shot = localStorage.getItem('phka_signin_img') || ''; } catch (e) { }
+    main().innerHTML = '<div class="login-wrap login-split"><aside class="login-side' + (shot ? ' has-photo' : '') + '"><span class="login-logo brand-logo" aria-hidden="true"></span>' +
+      (shot ? '<img class="login-photo" alt="" src="' + esc(shot) + '">' : '<div class="login-photo login-photo-empty" aria-hidden="true"></div>') +
+      '<p class="login-tag">' + T('tag') + '</p></aside><section class="login-card"><span class="login-logo brand-logo only-phone" aria-hidden="true"></span><h1 class="login-title">' + T('title') + '</h1><p class="muted">' + (lang() === 'en' ? '<span class="km">សូមស្វាគមន៍</span> · ' : '') + T('lede') + '</p>' +
       '<div class="login-tabs" role="tablist">' + tab('email') + tab('phone') + '</div>' +
-      (msg ? '<p class="login-msg' + (err ? ' is-err' : '') + '" role="status">' + esc(msg) + '</p>' : '') + body + '</section></div>';
+      (msg ? '<p class="login-msg' + (err ? ' is-err' : '') + '" role="status">' + esc(msg) + '</p>' : '') + body + '<p class="login-foot">' + T('foot') + '</p></section></div>';
     var first = main().querySelector('input'); if (first) first.focus();
   }
   function busy(f, on) { var b = f.querySelector('button[type="submit"]'); if (b) { b.disabled = on; if (on) { b.dataset.t = b.textContent; b.textContent = T('wait'); } else if (b.dataset.t) b.textContent = b.dataset.t; } }
@@ -1441,6 +1878,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       else if (p[0] === 'c') { html = collectionPage(p[1]); section = 'collections'; }
       else if (p[0] === 'jobs' && p[1] === 'new') { html = jobEdit('', r.q); section = 'jobs'; }
       else if (p[0] === 'jobs') { html = jobsPage(r.q); section = 'jobs'; }
+      else if (p[0] === 'j' && p[1] && p[2] === 'delivery') { html = deliveryPage(p[1]); section = 'jobs'; }
       else if (p[0] === 'j' && p[1]) { html = jobEdit(p[1], r.q); section = 'jobs'; }
       else if (p[0] === 'enquiries') { html = enquiriesPage(r.q); section = 'enquiries'; }
       else if (p[0] === 'e') { html = eventPage(p[1], r.q); section = 'events'; }
@@ -1450,15 +1888,22 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       else if (p[0] === 'f') { html = familyPage(p[1], r.q); section = 'families'; }
       else if (p[0] === 'search') { html = searchPage(r.q); section = 'search'; }
       else if (p[0] === 'settings') { html = settingsPage(); section = 'settings'; }
+      else if (p[0] === 'share') { html = sharePage(); section = 'share'; }
       else html = notFound();
       if (!featureOn(section)) html = featureOffPage(section);
+      var areaOf = { home: 'today', mine: 'today', events: 'events', families: 'events', poses: 'poses', photos: 'photos', inspiration: 'photos', collections: 'photos', clients: 'clients', enquiries: 'clients', jobs: 'clients', share: 'share' }[section];
+      if (areaOf && !canSee(areaOf)) html = '<div class="empty"><h3>' + (km() ? 'អ្នកមិនមានសិទ្ធិមើលផ្នែកនេះទេ។' : 'You don\'t have access to this part.') + '</h3><p class="muted">' + (km() ? 'សុំម្ចាស់ឲ្យបើកវាសម្រាប់អ្នក។' : 'Ask the owner to turn it on for you.') + '</p></div>';
+      if (section === 'events' && r.q && r.q.view === 'packages' && !canSee('packages')) html = '<div class="empty"><h3>' + (km() ? 'អ្នកមិនមានសិទ្ធិមើលកញ្ចប់ទេ។' : 'You don\'t have access to packages.') + '</h3></div>';
     } catch (err) { html = '<div class="empty"><h3>Something went wrong</h3><p>' + esc(err.message) + '</p></div>'; }
     $main().innerHTML = html;
-    var navKey = { inspiration: 'photos', collections: 'photos', enquiries: 'clients', jobs: 'clients', families: 'events', mine: 'home' }[section] || section;
+    var navKey = { share: 'settings', inspiration: 'photos', collections: 'photos', enquiries: 'clients', jobs: 'clients', families: 'events', mine: 'home' }[section] || section;
     document.querySelectorAll('.mainnav a').forEach(function (a) { if (a.dataset.key === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('shell').removeAttribute('data-nav-open');
     paintChrome();
     paintFeatures();
+    var navArea = { home: 'today', events: 'events', poses: 'poses', photos: 'photos', clients: 'clients' };
+    document.querySelectorAll('.mainnav a').forEach(function (a) { var ar = navArea[a.dataset.key]; if (ar && !canSee(ar)) a.hidden = true; });
+    var ss = document.querySelector('.side-share'); if (ss) ss.hidden = !canSee('share') || ROLE() === 'view';
     afterRender();
     if (!document.body.classList.contains('is-shoot')) window.scrollTo(0, 0);
   }
@@ -1562,13 +2007,14 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       [['duration', 'Duration'], ['team_size', 'Team'], ['typical_photos', 'Photos delivered'], ['book_ahead', 'Book ahead']].map(function (k) {
         return e[k[0]] ? '<span class="fact"><b>' + esc(T(k[1])) + ':</b> ' + esc(P(e, k[0])) + '</span>' : '';
       }).join('') +
-      (prices.length ? '<span class="fact">' + t('From') + ' ' + usd(prices[0]) + '</span>' : '') + '<a class="btn btn-sm" href="' + href(base + '/edit') + '">✎ ' + t('Edit details') + '</a></div></header>';
+      (prices.length ? '<span class="fact">' + t('From') + ' ' + usd(prices[0]) + '</span>' : '') + '<a class="btn btn-sm" href="' + href(base + '/edit') + '">✎ ' + t('Edit details') + '</a>' +
+      (e.blocks.length ? '<a class="btn btn-sm btn-primary ev-shoot" href="' + href(base + '/shoot', { m: 0 }) + '">▶ ' + (km() ? 'ម៉ូដថត' : 'Shoot mode') + '</a>' : '') + '</div></header>';
     h += '<div class="ev-body"><nav class="stage-rail"><ol>' + STAGES.map(function (s, i) {
       return '<li><a href="' + href(base, { stage: s.key }) + '"' + (s.key === stage.key ? ' aria-current="step"' : '') + (s.key === POSING ? ' class="posing"' : '') + '><span class="n">' + (i + 1) + '</span><span>' + esc(sl(s, 'short')) + '</span></a></li>';
     }).join('') + '</ol></nav><article class="stage-pane"><div class="stage-head"><div><p class="eyebrow" style="margin:0">' + t('Stage') + ' ' + (idx + 1) + ' ' + t('of') + ' ' + STAGES.length + '</p><h2>' + esc(sl(stage, 'label')) + '</h2></div>' +
-      '<div class="btn-row">' + (stage.key === POSING && e.blocks.length ? '<a class="btn btn-sm btn-primary" href="' + href(base + '/shoot', { m: 0 }) + '">▶ ' + (km() ? 'ចាប់ផ្ដើមថត' : 'Start shoot mode') + '</a>' : '') +
+      '<div class="btn-row">' +
       (stage.key === POSING ? '<a class="btn btn-sm" href="' + href(base + '/timeline') + '">✎ ' + t('Edit timeline & poses') + '</a>' : '') +
-      (stage.key === 'pricing' ? '<a class="btn btn-sm" href="' + href(base + '/edit') + '#packages">✎ ' + t('Edit packages') + '</a>' : '') +
+      (stage.key === 'pricing' && ROLE() !== 'view' ? '<a class="btn btn-sm" href="' + href(base, { view: 'packages' }) + '">✎ ' + t('Edit packages') + '</a>' : '') +
       '<a class="btn btn-sm btn-ghost" href="' + href(base + '/notes/' + stage.key) + '">✎ ' + t('Edit notes') + '</a></div></div>';
 
     if (stage.key === POSING) {
@@ -1603,10 +2049,9 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
         }).join('') + '</section>';
     }
     if (stage.key === 'pricing') {
+      var pkSum = packagesSummary(e);
       h += '<section class="block-section"><div class="sub-head"><h3>' + t('Packages for') + ' ' + esc(evName(e)) + '</h3><span class="muted small">' + t('Prices in USD') + '</span></div>' +
-        (e.packages.length ? '<div class="table-wrap"><table><thead><tr><th>' + t('Package') + '</th><th>' + t('Coverage') + '</th><th>' + t('Delivers') + '</th><th style="text-align:right">' + t('Price') + '</th></tr></thead><tbody>' +
-          e.packages.map(function (p) { return '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.coverage) + '</td><td>' + esc(p.deliverables) + '</td><td style="text-align:right">' + usd(p.price_usd) + '</td></tr>'; }).join('') + '</tbody></table></div>'
-          : '<p class="muted">' + (km() ? 'មិនទាន់មានកញ្ចប់សម្រាប់កម្មវិធីនេះ។' : 'No packages for this event yet.') + '</p>') + '</section>';
+        (pkSum || '<p class="muted">' + (km() ? 'មិនទាន់មានកញ្ចប់សម្រាប់កម្មវិធីនេះ។ អតិថិជននឹងស្នើសុំតម្លៃផ្ទាល់ខ្លួន។' : 'No packages for this event yet. Clients will ask for a custom quote.') + '</p>') + '</section>';
     }
     var missingKm = km() && ((text.own && !text.own_km) || (text.base && !text.base_km));
     if (missingKm) h += '<p class="muted small">' + t('Khmer text not written yet; showing English.') + '</p>';
@@ -1974,13 +2419,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       '<div class="btn-row"><button class="btn btn-primary">' + t('Save') + '</button><a class="btn btn-ghost" href="' + href(base) + '">' + t('Back to event') + '</a></div></form>';
     h += '<section class="section"><div class="section-head"><h2>' + t('Also edit') + '</h2></div><div class="btn-row"><a class="btn" href="' + href(base + '/timeline') + '">' + t('Timeline & poses') + '</a></div>' +
       '<p class="muted small" style="margin-top: var(--s3)">' + t('Edit notes') + ':</p><div class="chips">' + STAGES.map(function (s) { return '<a class="chip" href="' + href(base + '/notes/' + s.key) + '">' + esc(sl(s, 'short')) + '</a>'; }).join('') + '</div></section>';
-    h += '<section class="section" id="packages"><div class="section-head"><h2>' + t('Packages & prices (USD)') + '</h2></div>' +
-      (e.packages.length ? '<ul class="list">' + e.packages.map(function (p) {
-        return '<li><details class="grow"><summary><strong>' + esc(p.name) + '</strong> · ' + (p.price_usd != null ? '$' + p.price_usd.toLocaleString('en-US') : '—') + ' <span class="muted small">' + esc(p.coverage) + '</span></summary>' +
-          '<form data-act="package" data-event="' + esc(e.id) + '" data-id="' + esc(p.id) + '" class="sub-form">' + pkgFields(p) +
-          '<div class="btn-row"><button class="btn btn-sm btn-primary" value="save">' + t('Save') + '</button><button class="btn btn-sm btn-ghost btn-danger" value="delete" data-confirm="Remove this package?">' + t('Remove') + '</button></div></form></details></li>';
-      }).join('') + '</ul>' : '') +
-      '<form data-act="package" data-event="' + esc(e.id) + '" class="panel sub-form"><h3>' + t('Add a package') + '</h3>' + pkgFields(null) + '<button class="btn">' + t('Add package') + '</button></form></section>';
+    h += '<section class="section" id="packages"><div class="section-head"><h2>' + t('Packages & prices (USD)') + '</h2></div><p class="muted">' + (km() ? 'កញ្ចប់ត្រូវបានកែនៅលើផ្ទាំង កញ្ចប់ របស់កម្មវិធី។' : 'Packages are edited on the event\'s Packages tab.') + '</p><a class="btn" href="' + href('/e/' + e.slug, { view: 'packages' }) + '">' + t('Edit packages') + ' ›</a></section>';
     h += '<section class="section"><div class="section-head"><h2>' + t('Delete') + '</h2></div><form data-act="event-delete" data-id="' + esc(e.id) + '"><button class="btn btn-danger" data-confirm="' + esc('Delete “' + e.name + '” with its timeline, notes and packages? Poses stay in the pose library. Choose Archived status instead if you might need it.') + '">' + t('Delete event') + '</button></form></section>';
     return h;
   }
@@ -2106,9 +2545,10 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
 
   // ---------- Inspiration ----------
   function inspiration(q) {
-    var view = q.view || '', text = lc(q.q || ''), cat = q.cat || '', tag = q.tag || '', n = num(q.n) || 1, pick = q.pick || '';
+    var view = q.view || '', text = lc(q.q || ''), cat = q.cat || '', tag = q.tag || '', n = num(q.n) || 1, pick = q.pick || '', target0 = pickTarget(pick);
     var list = (view === 'archived' ? D.images.filter(function (i) { return i.status === 'archived'; }) : D.activeImages).filter(function (i) {
       if (!i.large_file_id && !i.thumb_file_id) return false;
+      if (target0 && target0.own && !isOwn(i)) return false;
       if (view === 'fav' && !i.favourite) return false;
       if (cat === 'none' ? i.category_id : cat && i.category_id !== cat) return false;
       if (tag && !i.tags.some(function (x) { return x.id === tag; })) return false;
@@ -2118,7 +2558,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var link = function (k, v) { var o = { view: q.view, q: q.q, cat: q.cat, tag: q.tag, pick: q.pick }; o[k] = v; return href('/inspiration', o); };
     var shown = list.slice(0, n * 60), target = pickTarget(pick), h = '';
     if (target) {
-      h += '<div class="pick-bar"><div><b>' + esc(target.label) + '</b><span class="muted small"> · ' + T('Tap photos to add or remove them.') + '</span></div><a class="btn btn-primary btn-sm" href="' + target.back + '">' + T('Done') + '</a></div>';
+      h += '<div class="pick-bar"><div><b>' + esc(target.label) + '</b><span class="muted small"> · ' + esc(target.hint || T('Tap photos to add or remove them.')) + '</span></div><div class="btn-row">' + (target.own ? uploadButton('own:' + pick, T('Upload my photos')) : '') + '<a class="btn btn-primary btn-sm" href="' + target.back + '">' + T('Done') + '</a></div></div>';
     } else {
       h += '<div class="page-head"><div><h1>' + t('Visual Inspiration') + '</h1><p class="lede">' + t('Your reference library for poses, light, composition and mood.') + '</p></div><div class="btn-row">' +
         uploadButton('insp:' + cat) + '<a class="btn" href="' + href('/collections') + '">' + t('Collections') + '</a></div></div>';
@@ -2318,8 +2758,15 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
         (user || isTel ? '<a class="btn btn-sm" href="https://t.me/' + esc(user || intl) + '" target="_blank" rel="noopener">Telegram</a>' : '') +
         '<button type="button" class="btn btn-sm btn-ghost" data-do="copy" data-url="' + esc(raw) + '">' + T('Copy') + '</button>';
       var fact = function (k, v) { return v ? '<div class="enq-fact"><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
-      var facts = fact(T('Date'), x.shoot_date) + fact(T('Place'), x.place) + fact(T('Guests'), x.guests) + fact(T('Budget'), x.budget);
-      var longs = [[t('Must-have'), x.must_have], [T('Notes'), x.notes], [T('Found us via'), x.found_via]].filter(function (r) { return r[1]; });
+      var pk = (D.packages || []).filter(function (p) { return p.id === x.package_id; })[0];
+      var pkTxt = pk ? (pkName(pk) + ' · ' + svcLabel(pk.service) + ' · ' + priceText(pk)) : x.package_id === 'help' ? T('Help me choose') : x.needs || x.duration ? T('Custom quote') : '';
+      var poseList = String(x.pose_ids || '').split(',').map(function (id) { return D.poseById[id]; }).filter(Boolean);
+      var ups = String(x.own_uploads || '').split(',').filter(Boolean);
+      var facts = fact(T('Date'), [x.shoot_date, x.start_time].filter(Boolean).join(' · ') + (num(x.date_not_fixed) ? ' (' + T('not fixed yet') + ')' : '')) + fact(T('Place'), x.place) + fact(T('Guests'), x.guests) + fact(T('Budget'), x.budget) +
+        fact(T('Package'), pkTxt) + fact(T('How long'), x.duration) + fact(T('Look'), x.look ? T(LOOK_NAMES[x.look] || x.look) : '') + fact(T('Posing style'), x.posing_styles);
+      var longs = [[T('What matters most'), x.needs], [t('Must-have'), x.must_have], [T('Feeling'), x.feeling], [T('Their links'), x.own_pose_links], [T('Payment question'), x.payment_q], [T('Notes'), x.notes], [T('Found us via'), x.found_via]].filter(function (r) { return r[1]; });
+      var posesHtml = poseList.length || ups.length ? '<div class="enq-poses"><b>' + T('Poses they picked') + ' · ' + poseList.length + '</b><div class="enq-pose-list">' + poseList.map(function (p) { return '<a href="' + href('/p/' + p.slug) + '">' + esc(P(p, 'name')) + '</a>'; }).join('') +
+        ups.map(function (id, i) { return '<a href="https://drive.google.com/open?id=' + encodeURIComponent(id) + '" target="_blank" rel="noopener">' + T('Their photo') + ' ' + (i + 1) + ' ↗</a>'; }).join('') + '</div></div>' : '';
       var evLine = ev ? '<a href="' + href('/e/' + ev.slug, { stage: 'first-talk' }) + '">' + esc(evName(ev)) + '</a>' : esc(x.event_name || T('Event not chosen'));
       var initial = String(x.name || '?').trim().charAt(0).toUpperCase();
       return '<article class="enq-card is-' + esc(s0) + '">' +
@@ -2329,11 +2776,17 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
         Object.keys(ENQ_STATUS).map(function (k) { return '<option value="' + k + '"' + (s0 === k ? ' selected' : '') + '>' + esc(enqLabel(k)) + '</option>'; }).join('') + '</select></form></header>' +
         '<div class="enq-contact"><span class="enq-num">' + esc(raw) + '</span><div class="enq-actions">' + links + '</div></div>' +
         (facts ? '<dl class="enq-facts">' + facts + '</dl>' : '') +
-        (longs.length ? '<div class="enq-notes">' + longs.map(function (r) { return '<p><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>'; }).join('') + '</div>' : '') +
-        '<div class="enq-job">' + (jobFor(x.id) ? '<a class="btn btn-sm" href="#/j/' + esc(jobFor(x.id).id) + '">' + T('Open job') + '</a>' : '<a class="btn btn-sm" href="' + href('/jobs/new', { from: x.id }) + '">+ ' + T('Make a job') + '</a>') + '</div>' +
+        posesHtml + (longs.length ? '<div class="enq-notes">' + longs.map(function (r) { return '<p><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>'; }).join('') + '</div>' : '') +
+        '<div class="enq-job">' + (jobFor(x.id) ? '<a class="btn btn-sm" href="#/j/' + esc(jobFor(x.id).id) + '">' + T('Open job') + '</a><a class="btn btn-sm btn-primary" href="#/j/' + esc(jobFor(x.id).id) + '/delivery">' + T('Photos & delivery') + ' →</a>' : '<a class="btn btn-sm" href="' + href('/jobs/new', { from: x.id }) + '">+ ' + T('Make a job') + '</a>') + '</div>' +
         '</article>';
     }).join('') + '</div>';
   }
+  var LOOK_NAMES = { clean: 'Clean & bright', natural: 'Natural', film: 'Film', golden: 'Golden' };
+  Object.assign(KM2, {
+    'not fixed yet': 'មិនទាន់កំណត់', 'How long': 'រយៈពេល', 'Look': 'ពណ៌រូបថត', 'Posing style': 'រចនាប័ទ្មតាំងខ្លួន', 'What matters most': 'អ្វីសំខាន់បំផុត', 'Feeling': 'អារម្មណ៍',
+    'Their links': 'តំណរបស់គេ', 'Payment question': 'សំណួរបង់ប្រាក់', 'Poses they picked': 'ប៉ូសដែលគេជ្រើស', 'Their photo': 'រូបរបស់គេ', 'Help me choose': 'ជួយខ្ញុំជ្រើស', 'Custom quote': 'តម្លៃផ្ទាល់ខ្លួន',
+    'Clean & bright': 'ភ្លឺស្អាត', 'Natural': 'ធម្មជាតិ', 'Film': 'បែបហ្វីល', 'Golden': 'ពណ៌មាស'
+  });
   Object.assign(KM2, {
     'Client requests': 'សំណើអតិថិជន', 'Search name, phone, event or place': 'ស្វែងរកឈ្មោះ លេខទូរស័ព្ទ កម្មវិធី ឬទីកន្លែង',
     'Share your booking link and new requests will appear here.': 'ចែករំលែកតំណកក់ការថតរបស់អ្នក ហើយសំណើថ្មីនឹងបង្ហាញនៅទីនេះ។',
@@ -2350,7 +2803,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
 
   // ---------- Settings: on/off switches and booking page text ----------
   var FEATURES = [['poses', 'Poses'], ['inspiration', 'Inspiration'], ['collections', 'Collections'], ['enquiries', 'Enquiries'], ['families', 'Family playbooks']];
-  var SET_DEFAULT = { booking_on: '1', picks_on: '1', portfolio_on: '1', email_alerts: '1', reminders_on: '1', nav_poses: '1', nav_inspiration: '1', nav_collections: '1', nav_enquiries: '1', nav_families: '1' };
+  var SET_DEFAULT = { booking_on: '1', picks_on: '1', portfolio_on: '1', email_alerts: '1', reminders_on: '0', video_on: '0', nav_poses: '1', nav_inspiration: '1', nav_collections: '1', nav_enquiries: '1', nav_families: '1' };
   var BOOK_TEXT = [
     ['book_eyebrow', 'Small line above the title', 'Weddings & events', 'អាពាហ៍ពិពាហ៍ និងកម្មវិធី', 0],
     ['book_title', 'Page title', 'Book a photoshoot', 'កក់ការថតរូប', 0],
@@ -2358,13 +2811,15 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     ['book_promises', 'Promise list (one per line, up to 3)', 'A reply within 24 hours\nIdeas and prices made for your event\nYour details stay private', 'ឆ្លើយតបក្នុង ២៤ ម៉ោង\nគំនិត និងតម្លៃសម្រាប់កម្មវិធីរបស់អ្នក\nព័ត៌មានរបស់អ្នករក្សាជាការសម្ងាត់', 3],
     ['closed_msg', 'Message when the booking form is off', 'We are not taking new bookings right now. Please check back soon.', 'បច្ចុប្បន្នយើងមិនទទួលការកក់ថ្មីទេ។ សូមត្រឡប់មកវិញពេលក្រោយ។', 3]
   ];
+  var BIZ = [['business_name', 'Business name', 'PHKA Photography'], ['telegram', 'Telegram', '@yourname'], ['phone', 'Phone', '012 345 678'], ['facebook', 'Facebook page', 'facebook.com/…'], ['instagram', 'Instagram', '@yourname']];
+  var SHEET_ID = '1fnbkcGmZL0ERZ5XXrzl1F5GhTbFsifK8esUKE5HDwTE';
   function ensureSettings() { if (RAW && !RAW.settings) { RAW.settings = { cols: ['key', 'value'], rows: [] }; D.settings = []; } }
   function getSet(k) {
     var rows = (D && D.settings) || [];
     for (var i = 0; i < rows.length; i++) if (rows[i].key === k) return String(rows[i].value);
     return SET_DEFAULT[k] != null ? SET_DEFAULT[k] : '';
   }
-  function featureOn(section) { return !SET_DEFAULT['nav_' + section] || getSet('nav_' + section) !== '0'; }
+  function featureOn(section) { return !FEATURES.some(function (f) { return f[0] === section; }) || getSet('nav_' + section) !== '0'; }
   function featureOffPage(section) {
     var name = (FEATURES.filter(function (f) { return f[0] === section; })[0] || [0, section])[1];
     return '<div class="off-note"><h1>' + esc(t(name)) + '</h1><p class="muted">' + T('This section is turned off.') + '</p><div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="#/settings">' + T('Open Settings') + '</a></div></div>';
@@ -2380,24 +2835,59 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function settingsPage() {
     ensureSettings();
     var k = km(), sfx = k ? '_km' : '';
-    var text = BOOK_TEXT.map(function (b) {
+    var text = BOOK_TEXT.filter(function (b) { return b[0] !== 'closed_msg'; }).map(function (b) {
       var name = b[0] + sfx, v = getSet(name), ph = k ? b[3] : b[2];
       return field(T(b[1]), name, v, { placeholder: ph, type: b[4] ? 'textarea' : 'text', rows: b[4] });
     }).join('');
+    var cm = BOOK_TEXT.filter(function (b) { return b[0] === 'closed_msg'; })[0];
+    var rh = getSet('reply_hours') || '24';
+    var langBtn = function (l, label) { return '<button type="button" class="btn btn-sm' + ((k ? 'km' : 'en') === l ? ' btn-primary' : '') + '" data-set-lang="' + l + '">' + label + '</button>'; };
+    var linkRow = function (title, sub, url, label) { return '<div class="set-row"><span class="set-text"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span><a class="btn btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ›</a></div>'; };
     return '<div class="page-head"><div><h1>' + T('Settings') + '</h1><p class="lede">' + T('Turn parts of Phka Frame on or off, and change the words on your booking page.') + '</p></div></div>' +
       '<form class="edit-form set-form" data-act="settings">' +
+      '<section class="panel"><h2 class="set-h">' + T('What you offer') + '</h2><div class="set-group">' +
+      '<div class="set-row"><span class="set-text"><b>' + T('Photography') + '</b><span>' + T('Always on.') + '</span></span><span class="set-on">' + T('On') + '</span></div>' +
+      switchRow('video_on', T('Video'), T('Off for now. Turn on to show your Video and Photo + Video packages on the booking page, and a Video step in delivery.')) +
+      '</div></section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Language') + '</h2><div class="set-group"><div class="set-row"><span class="set-text"><b>' + T('App language') + '</b><span>' + T('Clients choose their own on your website.') + '</span></span><span class="btn-row">' + langBtn('en', 'English') + langBtn('km', '<span class="km">ខ្មែរ</span>') + '</span></div></div></section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Your business') + '</h2><p class="small muted">' + T('Used in client messages and on your public pages. Leave a box empty to hide it.') + '</p>' +
+      BIZ.map(function (b) { return field(T(b[1]), b[0], getSet(b[0]), { placeholder: b[2] }); }).join('') + '</section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Bookings') + '</h2><div class="set-group">' +
+      switchRow('booking_on', T('Taking new bookings'), T('When off, the Book a photoshoot page shows your message below instead of the form.')) +
+      '<div class="set-row"><label class="set-text" for="f-reply_hours-"><b>' + T('Reply time shown to clients') + '</b><span>' + T('Hours. Used in the booking page words.') + '</span></label><input class="set-num" id="f-reply_hours-" name="reply_hours" type="number" min="1" max="168" inputmode="numeric" value="' + esc(rh) + '" /></div>' +
+      '</div>' + field(T('Message when the booking form is off'), 'closed_msg' + sfx, getSet('closed_msg' + sfx), { placeholder: k ? cm[3] : cm[2], type: 'textarea', rows: 2 }) +
+      '<a class="small" href="' + esc(CLIENT_URL) + '?preview=paused" target="_blank" rel="noopener">' + T('Preview the paused page') + ' ›</a></section>' +
       '<section class="panel"><h2 class="set-h">' + T('Your client pages') + '</h2><div class="set-group">' +
-      switchRow('booking_on', T('Booking form is open'), T('When off, the Book a photoshoot page shows your message below instead of the form.')) +
       switchRow('picks_on', T('Client photo-choice links work'), T('When off, every link you shared with clients stops working until you turn it back on.')) +
-      switchRow('portfolio_on', T('Portfolio page is public'), T('Shows your photos from Drive folder Phka Frame App/portfolio. When off, the page and its menu link are hidden.')) +
+      switchRow('portfolio_on', T('Portfolio page is public'), T('When off, the portfolio page and its menu link are hidden.')) +
       switchRow('email_alerts', T('Email me about new requests'), T('An email for each booking request and each set of client choices.')) +
       switchRow('reminders_on', T('Morning job reminders'), T('An email at 7 AM when a shoot is within 2 days or photos are due within 3 days or late.')) +
       '</div></section>' +
       '<section class="panel"><h2 class="set-h">' + T('Menu sections') + '</h2><p class="small muted">' + T('Turned-off sections are hidden from the menu. Nothing is deleted.') + '</p><div class="set-group">' +
       FEATURES.map(function (f) { return switchRow('nav_' + f[0], t(f[1])); }).join('') + '</div></section>' +
       '<section class="panel"><h2 class="set-h">' + T('Booking page words') + '</h2>' + langNote() + '<p class="small muted">' + T('Leave a box empty to use the standard words shown in grey.') + '</p>' + text + '</section>' +
-      '<div class="btn-row"><button class="btn btn-primary" type="submit">' + t('Save') + '</button><a class="btn" href="' + esc(CLIENT_URL) + '" target="_blank" rel="noopener">' + T('Open booking page') + '</a></div></form>';
+      '<section class="panel"><h2 class="set-h">' + T('Your data') + '</h2><div class="set-group">' +
+      linkRow(T('Where it is kept'), T('Your own Google Sheet and Drive · free'), 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit', T('Open')) +
+      linkRow(T('Download everything'), T('A copy of events, poses, clients and packages'), 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=xlsx', T('Download')) +
+      '</div></section>' +
+      '<div class="btn-row set-save"><button class="btn btn-primary" type="submit">' + t('Save') + '</button><a class="btn" href="' + esc(CLIENT_URL) + '" target="_blank" rel="noopener">' + T('Open booking page') + '</a></div></form>';
   }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-set-lang]'); if (!b) return;
+    var sw = document.querySelector('#lang-switch'); var cur = km() ? 'km' : 'en';
+    if (b.dataset.setLang !== cur && sw) sw.click();
+  });
+  Object.assign(KM2, {
+    'What you offer': 'អ្វីដែលអ្នកផ្ដល់', 'Photography': 'ការថតរូប', 'Always on.': 'បើកជានិច្ច។', 'On': 'បើក', 'Video': 'វីដេអូ',
+    'Off for now. Turn on to show your Video and Photo + Video packages on the booking page, and a Video step in delivery.': 'បិទសិន។ បើកដើម្បីបង្ហាញកញ្ចប់វីដេអូ និងរូបថត + វីដេអូ នៅលើទំព័រកក់ និងជំហានវីដេអូក្នុងការប្រគល់។',
+    'Language': 'ភាសា', 'App language': 'ភាសាកម្មវិធី', 'Clients choose their own on your website.': 'អតិថិជនជ្រើសភាសាខ្លួនឯងនៅលើគេហទំព័រ។',
+    'Your business': 'អាជីវកម្មរបស់អ្នក', 'Used in client messages and on your public pages. Leave a box empty to hide it.': 'ប្រើក្នុងសារទៅអតិថិជន និងនៅលើទំព័រសាធារណៈ។ ទុកប្រអប់ទទេ ដើម្បីលាក់។',
+    'Business name': 'ឈ្មោះអាជីវកម្ម', 'Phone': 'ទូរស័ព្ទ', 'Facebook page': 'ទំព័រ Facebook',
+    'Bookings': 'ការកក់', 'Taking new bookings': 'កំពុងទទួលការកក់ថ្មី', 'Reply time shown to clients': 'ពេលឆ្លើយតបដែលបង្ហាញអតិថិជន', 'Hours. Used in the booking page words.': 'ម៉ោង។ ប្រើក្នុងពាក្យនៅលើទំព័រកក់។',
+    'Preview the paused page': 'មើលទំព័រផ្អាក', 'When off, the portfolio page and its menu link are hidden.': 'ពេលបិទ ទំព័រស្នាដៃ និងតំណម៉ឺនុយត្រូវលាក់។',
+    'Your data': 'ទិន្នន័យរបស់អ្នក', 'Where it is kept': 'កន្លែងរក្សាទុក', 'Your own Google Sheet and Drive · free': 'Google Sheet និង Drive ផ្ទាល់ខ្លួន · ឥតគិតថ្លៃ',
+    'Download everything': 'ទាញយកទាំងអស់', 'A copy of events, poses, clients and packages': 'ច្បាប់ចម្លងកម្មវិធី ប៉ូស អតិថិជន និងកញ្ចប់', 'Open': 'បើក', 'Download': 'ទាញយក'
+  });
   Object.assign(KM2, {
     'Settings': 'ការកំណត់', 'Turn parts of Phka Frame on or off, and change the words on your booking page.': 'បើក ឬបិទផ្នែកនានារបស់ Phka Frame និងប្ដូរពាក្យនៅលើទំព័រកក់ការថត។',
     'Your client pages': 'ទំព័រសម្រាប់អតិថិជន', 'Booking form is open': 'ទម្រង់កក់ការថតកំពុងបើក',
@@ -2415,12 +2905,14 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
 
   // ---------- form actions ----------
   var ACT = {
-    settings: function (fd) {
+    settings: function (fd, f) {
       ensureSettings();
       var ops = [], put = function (k, v) { if (String(v) !== getSet(k)) ops.push({ t: 'upsert', table: 'settings', row: { key: k, value: v } }); };
-      Object.keys(SET_DEFAULT).forEach(function (k) { put(k, fd.get(k) === '1' ? '1' : '0'); });
+      Object.keys(SET_DEFAULT).forEach(function (k) { if (f.querySelector('[name="' + k + '"]')) put(k, fd.get(k) === '1' ? '1' : '0'); });
       var sfx = km() ? '_km' : '';
-      BOOK_TEXT.forEach(function (b) { put(b[0] + sfx, (fd.get(b[0] + sfx) || '').trim()); });
+      BOOK_TEXT.forEach(function (b) { if (fd.has(b[0] + sfx)) put(b[0] + sfx, (fd.get(b[0] + sfx) || '').trim()); });
+      BIZ.forEach(function (b) { if (fd.has(b[0])) put(b[0], (fd.get(b[0]) || '').trim()); });
+      if (fd.has('reply_hours')) { var rh = Math.round(Number(fd.get('reply_hours'))); put('reply_hours', rh >= 1 && rh <= 168 ? String(rh) : '24'); }
       if (!ops.length) { status('✓ ' + T('Saved'), 'ok'); setTimeout(function () { if (!saveCount) status(''); }, 2000); return; }
       return save(ops);
     },
@@ -2642,8 +3134,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function dayDiff(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); }
   function isDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
   function usd(n) { n = Number(n) || 0; return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US'); }
-  function num(x) { return Number(String(x == null ? '' : x).replace(/[^\d.]/g, '')) || 0; }
-  function jobMoney(j) { var p = num(j.price), paid = num(j.paid); return { price: p, paid: paid, owed: Math.max(0, p - paid) }; }
+  function jnum(x) { return Number(String(x == null ? '' : x).replace(/[^\d.]/g, '')) || 0; }
+  function jobMoney(j) { var p = jnum(j.price), paid = jnum(j.paid); return { price: p, paid: paid, owed: Math.max(0, p - paid) }; }
   function jobOpen(j) { return j.status !== 'delivered' && j.status !== 'cancelled'; }
   function jobLate(j) { return jobOpen(j) && isDate(j.delivery_due) && j.delivery_due < today(); }
   function jobsAll() { ensureJobs(); return (D.jobs || []).map(function (j) { j.status = j.status || 'booked'; return j; }); }
@@ -2675,7 +3167,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       '<form data-act="job-status" data-id="' + esc(j.id) + '" class="enq-status job-status"><label class="sr-only" for="js-' + esc(j.id) + '">' + esc(T('Status')) + '</label><select id="js-' + esc(j.id) + '" name="status" class="is-' + esc(s0) + '">' +
       Object.keys(JOB_STATUS).map(function (k) { return '<option value="' + k + '"' + (s0 === k ? ' selected' : '') + '>' + esc(jobLabel(k)) + '</option>'; }).join('') + '</select></form></div>' +
       money + (due ? '<div class="job-due">' + due + '</div>' : '') +
-      '<div class="job-actions">' + (j.contact ? '<span class="job-contact">' + esc(j.contact) + '</span>' : '') + '<a class="btn btn-sm" href="#/j/' + esc(j.id) + '">' + T('Edit') + '</a></div></div></article>';
+      '<div class="job-actions">' + (j.contact ? '<span class="job-contact">' + esc(j.contact) + '</span>' : '') + '<a class="btn btn-sm" href="#/j/' + esc(j.id) + '">' + T('Edit') + '</a><a class="btn btn-sm btn-primary" href="#/j/' + esc(j.id) + '/delivery">' + T('Photos & delivery') + ' →</a></div></div></article>';
   }
   function jobsPage(q) {
     var all = jobsAll(), now = today(), view = q.view || '';
@@ -2701,17 +3193,22 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var all = jobsAll(), j = id ? all.filter(function (x) { return x.id === id; })[0] : null;
     if (id && !j) return '<h1>' + T('Job not found') + '</h1><p><a class="btn" href="#/jobs">' + T('Back to jobs') + '</a></p>';
     var enq = !j && q.from ? (D.enqs || []).filter(function (x) { return x.id === q.from; })[0] : null;
-    var v = j || (enq ? { client_name: enq.name, contact: enq.contact, event_id: enq.event_id, event_name: enq.event_name, shoot_date: isDate(enq.shoot_date) ? enq.shoot_date : '', place: enq.place, notes: [enq.must_have, enq.notes].filter(Boolean).join('\n'), enquiry_id: enq.id, status: 'booked' } : { status: 'booked' });
+    var epk = enq && (D.packages || []).filter(function (p) { return p.id === enq.package_id; })[0];
+    var v = j || (enq ? { client_name: enq.name, contact: enq.contact, phone: enq.phone || enq.contact, event_id: enq.event_id, event_name: enq.event_name, shoot_date: isDate(enq.shoot_date) ? enq.shoot_date : '', start_time: /^\d{1,2}:\d{2}$/.test(enq.start_time || '') ? enq.start_time : '', place: enq.place,
+      package_id: epk ? epk.id : '', price: epk && epk.price_usd != null ? String(epk.price_usd) : '', notes: [enq.must_have, enq.notes, enq.payment_q ? 'Payment question: ' + enq.payment_q : ''].filter(Boolean).join('\n'), enquiry_id: enq.id, status: 'booked' } : { status: 'booked' });
+    var pkOpts = [['', T('No package (custom)')]].concat((function () { var mine = (D.packages || []).filter(function (p) { return p.event_id === v.event_id; }), list = mine.length ? mine : (D.packages || []); if (v.package_id && list.every(function (p) { return p.id !== v.package_id; })) list = list.concat((D.packages || []).filter(function (p) { return p.id === v.package_id; }));
+      return list.map(function (p) { var e2 = D.evById[p.event_id]; return [p.id, pkName(p) + ' · ' + svcLabel(p.service) + (mine.length && p.event_id === v.event_id ? '' : ' · ' + (e2 ? evName(e2) : '')) + ' · ' + priceText(p)]; }); })());
     var evOpts = [['', T('Other / not in the list')]].concat(D.events.map(function (e) { return [e.id, evName(e)]; }));
     var h = crumbs([[T('Jobs'), '#/jobs'], [j ? (j.client_name || T('Job')) : T('New job')]]) +
       '<h1>' + (j ? esc(j.client_name || T('Job')) : T('New job')) + '</h1>' + (enq ? '<p class="lede">' + T('Filled in from the booking request. Check and add the price.') + '</p>' : '') +
       '<form data-act="job" data-id="' + esc(j ? j.id : '') + '" data-enq="' + esc(v.enquiry_id || '') + '" class="edit-form job-form">' +
       '<div class="panel"><h2 class="set-h">' + T('Client') + '</h2><div class="fields">' +
-      field(T('Client name'), 'client_name', v.client_name, { required: true }) + field(T('Phone or Telegram'), 'contact', v.contact, { attrs: ' autocomplete="off"' }) + '</div></div>' +
+      field(T('Client name'), 'client_name', v.client_name, { required: true }) + field(T('Phone or Telegram'), 'contact', v.contact, { attrs: ' autocomplete="off"' }) +
+      field(T('Phone for their photos'), 'phone', v.phone || '', { attrs: ' inputmode="tel" autocomplete="off"', hint: T('They open their photos with this number.') }) + '</div></div>' +
       '<div class="panel"><h2 class="set-h">' + T('Shoot') + '</h2><div class="fields">' +
       field(T('Event'), 'event_id', v.event_id, { type: 'select', options: evOpts }) + field(T('Event name (if not in the list)'), 'event_name', v.event_id ? '' : v.event_name) +
       field(T('Shoot date'), 'shoot_date', v.shoot_date, { type: 'date' }) + field(T('Start time'), 'start_time', v.start_time, { type: 'time' }) +
-      field(T('Place'), 'place', v.place, { wide: true }) + '</div></div>' +
+      field(T('Place'), 'place', v.place, { wide: true }) + field(T('Package'), 'package_id', v.package_id || '', { type: 'select', options: pkOpts, wide: true, hint: T('Delivery steps and due dates come from the package.') }) + '</div></div>' +
       '<div class="panel"><h2 class="set-h">' + T('Money (USD)') + '</h2><div class="fields">' +
       field(T('Price'), 'price', v.price, { type: 'number', attrs: ' min="0" step="any" inputmode="decimal"' }) +
       field(T('Paid so far (deposit + payments)'), 'paid', v.paid, { type: 'number', attrs: ' min="0" step="any" inputmode="decimal"' }) + '</div></div>' +
@@ -2732,6 +3229,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       var row = { id: id, client_name: fv(fd, 'client_name'), contact: fv(fd, 'contact'), event_id: evId, event_name: ev ? ev.name : fv(fd, 'event_name'),
         shoot_date: date, start_time: fv(fd, 'start_time'), place: fv(fd, 'place'), price: fv(fd, 'price'), paid: fv(fd, 'paid'), status: fv(fd, 'status') || 'booked',
         delivery_due: due, notes: fv(fd, 'notes'), enquiry_id: f.dataset.enq || '', updated_at: new Date().toISOString() };
+      var old = (D.jobs || []).filter(function (x) { return x.id === id; })[0];
+      Object.assign(row, deliveryFields(old, fv(fd, 'package_id'), fv(fd, 'phone') || row.contact, date, fv(fd, 'delivery_due')));
       var ops = [{ t: 'upsert', table: 'jobs', row: row }];
       if (row.enquiry_id && !f.dataset.id) ops.push({ t: 'upsert', table: 'enquiries', row: { id: row.enquiry_id, status: 'booked' } });
       return save(ops, '#/jobs');
@@ -2764,6 +3263,9 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   // ---------- People: who can open Phka Frame (owner only) ----------
   function ROLE() { return window.PhkaApi && PhkaApi.me ? PhkaApi.me.role : 'owner'; }
   var PEOPLE = null, PEOPLE_ERR = '';
+  var AREA_LIST = [['today', 'Today'], ['events', 'Events and flow'], ['poses', 'Poses'], ['photos', 'Photos'], ['clients', 'Clients and requests', 'Names, phone numbers, money.'], ['packages', 'Packages and prices'], ['share', 'Share and portfolio']];
+  function myAreas() { var me = window.PhkaApi && PhkaApi.me; if (!me || me.role === 'owner' || !me.areas) return null; return me.areas; }
+  function canSee(area) { var a = myAreas(); return !a || a.indexOf(area) >= 0; }
   var ROLE_INFO = {
     full: ['Full access', 'Can see and change everything, except this People page.'],
     view: ['View only', 'Can look at everything but cannot change anything.'],
@@ -2786,6 +3288,9 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       field(T('Phone number'), 'phone', u.phone, { type: 'tel', idSuffix: s, placeholder: '012 345 678' }) +
       field(u.has_pin ? T('New PIN (leave empty to keep)') : T('PIN for phone sign-in'), 'pin', '', { idSuffix: s, placeholder: '4–8 numbers', attrs: ' inputmode="numeric" maxlength="8" autocomplete="off"', hint: T('Tell them this PIN yourself. You cannot see it again later.') }) +
       '</div><fieldset class="role-pick"><legend>' + T('What can they do?') + '</legend>' + roles + '</fieldset>' +
+      '<fieldset class="area-pick"><legend>' + T('What they can see') + '</legend><p class="small muted">' + T('For full access and view only. Clients always see only their own photos.') + '</p><div class="set-group">' +
+      AREA_LIST.map(function (a) { var on = String(u.areas == null ? 'today,events,poses,photos' : u.areas).split(',').indexOf(a[0]) >= 0;
+        return '<div class="set-row"><label class="set-text" for="ar-' + a[0] + '-' + s + '"><b>' + T(a[1]) + '</b>' + (a[2] ? '<span>' + T(a[2]) + '</span>' : '') + '</label><span class="switch"><input type="checkbox" role="switch" id="ar-' + a[0] + '-' + s + '" name="area" value="' + a[0] + '"' + (on ? ' checked' : '') + ' /><i aria-hidden="true"></i></span></div>'; }).join('') + '</div></fieldset>' +
       field(T('Note (only you see this)'), 'note', u.note, { idSuffix: s }) +
       (u.id ? '<label class="check"><input type="checkbox" name="off" value="1"' + (u.status === 'off' ? ' checked' : '') + ' /> ' + T('Turn off access for now') + '</label>' : '') +
       '<div class="btn-row"><button class="btn btn-primary" type="submit">' + (u.id ? T('Save') : T('Add person')) + '</button>' +
@@ -2801,7 +3306,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       var how = [u.email, u.phone && (u.phone + (u.has_pin ? '' : ' · ' + T('no PIN')))].filter(Boolean).join(' · ');
       return '<details class="panel person' + (u.status === 'off' ? ' is-off' : '') + '"><summary><span class="enq-avatar" aria-hidden="true">' + esc(String(u.name || u.email || u.phone || '?').trim().charAt(0).toUpperCase()) + '</span>' +
         '<span class="person-who"><b>' + esc(u.name || u.email || u.phone) + '</b><small>' + esc(how) + '</small></span>' +
-        '<span class="role-badge is-' + esc(u.role) + '">' + esc(roleLabel(u.role)) + '</span>' + (u.status === 'off' ? '<span class="role-badge is-off">' + T('Off') + '</span>' : '') +
+        '<span class="role-badge is-' + esc(u.role) + '">' + esc(roleLabel(u.role)) + '</span>' + (u.role !== 'client' && u.areas ? '<small class="muted person-areas">' + T('sees') + ' ' + esc(String(u.areas).split(',').map(function (k) { var a = AREA_LIST.filter(function (x) { return x[0] === k; })[0]; return a ? T(a[1]) : k; }).join(', ')) + '</small>' : '') + (u.status === 'off' ? '<span class="role-badge is-off">' + T('Off') + '</span>' : '') +
         '<small class="muted person-last">' + (u.last_login ? T('Last sign-in') + ' ' + esc(String(u.last_login).slice(0, 10)) : T('Never signed in')) + '</small></summary>' + personForm(u) + '</details>';
     };
     return head + (PEOPLE_ERR ? '<p class="login-msg is-err">' + esc(PEOPLE_ERR) + '</p>' : '') +
@@ -2809,6 +3314,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       (list.length ? list.map(card).join('') : '<p class="muted">' + T('No one else yet. Add your first person below.') + '</p>') +
       '<section class="panel"><h2 class="set-h">' + T('Add a person') + '</h2>' + personForm(null) + '</section>';
   }
+  Object.assign(KM2, { 'What they can see': 'អ្វីដែលគេអាចមើលឃើញ', 'For full access and view only. Clients always see only their own photos.': 'សម្រាប់ សិទ្ធិពេញ និង មើលតែប៉ុណ្ណោះ។ អតិថិជនឃើញតែរូបរបស់ខ្លួន។',
+    'Events and flow': 'កម្មវិធី និងលំដាប់', 'Clients and requests': 'អតិថិជន និងសំណើ', 'Names, phone numbers, money.': 'ឈ្មោះ លេខទូរស័ព្ទ ប្រាក់។', 'Packages and prices': 'កញ្ចប់ និងតម្លៃ', 'Share and portfolio': 'ចែករំលែក និងស្នាដៃ', 'sees': 'មើលឃើញ' });
   Object.assign(ACT, {
     'person-save': function (fd, f, val) {
       var after = function (l) { PEOPLE = l; status('✓ ' + T('Saved'), 'ok'); setTimeout(function () { status(''); }, 2500); route(); };
@@ -2816,7 +3323,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       status(T('Saving…'));
       if (val === 'delete') return call('deleteUser', f.dataset.id).then(after, err);
       return call('saveUser', { id: f.dataset.id || '', name: fv(fd, 'name'), email: fv(fd, 'email'), phone: fv(fd, 'phone'), pin: fv(fd, 'pin'),
-        role: fv(fd, 'role'), note: fv(fd, 'note'), status: fd.get('off') ? 'off' : 'active' }).then(after, err);
+        role: fv(fd, 'role'), note: fv(fd, 'note'), status: fd.get('off') ? 'off' : 'active', areas: fd.getAll('area').join(',') }).then(after, err);
     }
   });
 
@@ -2958,20 +3465,76 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
 
   // ---------- Today ----------
   var homeBase = home;
+  function greetName() { var me = (window.PhkaApi && PhkaApi.me) || {}; return String(me.name || '').split(' ')[0]; }
+  function greeting() { var h = new Date().getHours(); return h < 12 ? T('Good morning') : h < 18 ? T('Good afternoon') : T('Good evening'); }
+  function setupSteps() {
+    var shared = false; try { shared = !!localStorage.getItem('phka_shared'); } catch (e) { }
+    var looks = ['look_clean_id', 'look_natural_id', 'look_film_id', 'look_golden_id'].every(function (k) { return getSet(k); });
+    return [
+      [D.events.length > 0, T('Add your first event type'), T('e.g. Graduation, Khmer Wedding. Start from a ready list or your own.'), href('/events', { add: 1 }), '+ ' + T('New event')],
+      [D.poses.some(function (p) { return p.images.some(function (i) { return num(i.is_own); }); }), T('Add poses with your own photo'), T('Only poses with your photo can be shown to clients.'), href('/poses'), T('Open Poses')],
+      [(RAW.packages && RAW.packages.rows || []).length > 0, T('Set packages for that event'), T('Three is enough. Prices stay hidden until you type them.'), href('/events'), T('Set packages')],
+      [!!getSet('booking_photo_id') && looks, T('Choose your booking photo and four looks'), T('What clients see first.'), href('/share'), T('Open Share')],
+      [shared, T('Share your booking page'), T('Telegram, Facebook or a QR code.'), '', T('Copy link')]
+    ];
+  }
+  function setupCard(compact) {
+    var st = setupSteps(), done = st.filter(function (x) { return x[0]; }).length;
+    if (compact && done === st.length) return '';
+    return '<section class="setup panel"><div class="setup-head"><h2>' + T('Set up your studio') + '</h2><span class="muted">' + done + ' ' + T('of') + ' ' + st.length + '</span></div>' +
+      '<div class="setup-bar"><i style="width:' + Math.round(done / st.length * 100) + '%"></i></div><ol class="setup-list">' + st.map(function (x, n) {
+        return '<li class="' + (x[0] ? 'is-done' : '') + '"><span class="setup-n">' + (x[0] ? '✓' : n + 1) + '</span><span class="setup-t"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></span>' +
+          (x[0] ? '' : x[3] ? '<a class="btn btn-sm" href="' + x[3] + '">' + esc(x[4]) + '</a>' : '<button type="button" class="btn btn-sm" data-copy-book="1">' + esc(x[4]) + '</button>') + '</li>';
+      }).join('') + '</ol></section>';
+  }
+  function emptyCard(title, link, label) { return '<div class="empty-card"><p>' + esc(title) + '</p><a class="btn btn-sm" href="' + link + '">' + esc(label) + '</a></div>'; }
+  function shareCard() {
+    var u = CLIENT_URL, eu = encodeURIComponent(u);
+    return '<section class="share-card"><div><p class="eyebrow">' + T('Share your booking page') + '</p><p class="share-url">' + esc(u.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</p></div><div class="btn-row">' +
+      '<button type="button" class="btn btn-sm" data-copy-book="1">' + T('Copy link') + '</button><a class="btn btn-sm" href="' + href('/share') + '">' + T('QR code') + '</a>' +
+      '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + eu + '">Telegram</a><a class="btn btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">Facebook</a></div></section>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-copy-book]'); if (!b) return;
+    var done = function () { try { localStorage.setItem('phka_shared', '1'); } catch (e) { } toast(T('Link copied')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CLIENT_URL).then(done, function () { prompt(T('Copy link'), CLIENT_URL); done(); });
+    else { prompt(T('Copy link'), CLIENT_URL); done(); }
+  });
   home = function () {
-    var all = jobsAll(), now = today();
+    var all = jobsAll(), now = today(), name = greetName();
+    var dateLine = '<p class="eyebrow today-date">' + esc(new Date().toLocaleDateString(km() ? 'km-KH' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</p>';
+    var hello = '<h1 class="today-hello">' + greeting() + (name ? ', <em>' + esc(name) + '</em>' : '') + '</h1>';
+    if (!D.events.length && !all.length) {
+      return '<section class="today today-first"><p class="eyebrow">' + T('First day') + '</p>' + hello + setupCard(false) +
+        '<div class="empty-cards">' + emptyCard(T('No shoots yet'), href('/events', { add: 1 }), T('Add an event')) + emptyCard(T('No requests yet'), href('/share'), T('Share booking page')) +
+        emptyCard(T('No photos yet'), href('/photos'), T('Upload photos')) + '</div></section>';
+    }
     var soon = all.filter(function (j) { return j.status === 'booked' && isDate(j.shoot_date) && dayDiff(now, j.shoot_date) >= 0 && dayDiff(now, j.shoot_date) <= 7; })
       .sort(function (a, b) { return a.shoot_date.localeCompare(b.shoot_date); });
-    var late = all.filter(jobLate).length, newReq = (D.enqs || []).filter(function (x) { return (x.status || 'new') === 'new'; }).length;
+    var newList = (D.enqs || []).filter(function (x) { return (x.status || 'new') === 'new'; }).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+    var late = all.filter(jobLate).length, newReq = newList.length;
     var due = all.filter(function (j) { return jobOpen(j) && isDate(j.delivery_due) && dayDiff(now, j.delivery_due) >= 0 && dayDiff(now, j.delivery_due) <= 7; }).length;
-    var tile = function (n, label, link, warn) { return '<a class="today-tile' + (warn && n ? ' is-warn' : '') + '" href="' + link + '"><b>' + n + '</b><span>' + esc(label) + '</span></a>'; };
-    var h = '<section class="today"><div class="today-head"><h1>' + T('Today') + '</h1><span class="muted">' + esc(new Date().toLocaleDateString(km() ? 'km-KH' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</span></div>' +
-      '<div class="today-tiles">' + tile(soon.length, T('Shoots in the next 7 days'), href('/clients', { tab: 'jobs' })) + tile(newReq, T('New requests'), href('/clients'), true) +
-      tile(due, T('Photos due'), href('/clients', { tab: 'jobs', view: 'deliver' })) + tile(late, T('Late'), href('/clients', { tab: 'jobs', view: 'late' }), true) + '</div>' +
-      (soon.length ? '<div class="job-list">' + soon.slice(0, 4).map(jobCard).join('') + '</div>' : '<p class="muted small">' + T('Nothing booked this week.') + '</p>') + '</section>';
+    var tile = function (n, label, link, cls) { return '<a class="today-tile' + (cls ? ' ' + cls : '') + '" href="' + link + '"><b>' + n + '</b><span>' + esc(label) + '</span></a>'; };
+    var req = newList[0], ev = req && D.evById[req.event_id];
+    var reqCard = req ? '<a class="req-card panel" href="' + href('/clients') + '"><p class="eyebrow">' + T('New request') + (req.created_at ? ' · ' + esc(ago(req.created_at)) : '') + '</p>' +
+      '<b>' + esc(req.name || '') + (ev || req.event_name ? ' · ' + esc(ev ? evName(ev) : req.event_name) : '') + '</b><span class="muted">' + esc([req.shoot_date, req.place].filter(Boolean).join(' · ')) + '</span><span class="req-go">' + T('See request') + ' →</span></a>' : '';
+    var h = '<section class="today"><div class="today-head">' + dateLine + hello + '</div>' +
+      '<div class="today-tiles">' + tile(soon.length, T('Shoots in the next 7 days'), href('/clients', { tab: 'jobs' }), 'is-gold') + tile(newReq, T('New requests'), href('/clients'), newReq ? 'is-warn' : '') +
+      tile(due, T('Photos due'), href('/clients', { tab: 'jobs', view: 'deliver' })) + tile(late, T('Late'), href('/clients', { tab: 'jobs', view: 'late' }), late ? 'is-warn' : '') + '</div>' +
+      '<div class="today-grid"><div class="today-main">' + (soon.length ? '<div class="job-list">' + soon.slice(0, 4).map(jobCard).join('') + '</div>' : emptyCard(T('Nothing booked this week.'), href('/share'), T('Share booking page'))) + '</div>' +
+      '<div class="today-side">' + shareCard() + reqCard + '</div></div>' + setupCard(true) + '</section>';
     return h + homeBase();
   };
-
+  Object.assign(KM2, {
+    'Good morning': 'អរុណសួស្ដី', 'Good afternoon': 'ទិវាសួស្ដី', 'Good evening': 'សាយណ្ហសួស្ដី', 'First day': 'ថ្ងៃដំបូង', 'Set up your studio': 'រៀបចំស្ទូឌីយោរបស់អ្នក', 'of': 'នៃ',
+    'Add your first event type': 'បន្ថែមប្រភេទកម្មវិធីដំបូង', 'e.g. Graduation, Khmer Wedding. Start from a ready list or your own.': 'ឧ. បញ្ចប់ការសិក្សា មង្គលការខ្មែរ។ ចាប់ផ្ដើមពីបញ្ជីដែលមានស្រាប់ ឬរបស់អ្នកផ្ទាល់។',
+    'New event': 'កម្មវិធីថ្មី', 'Add poses with your own photo': 'បន្ថែមប៉ូសជាមួយរូបផ្ទាល់ខ្លួន', 'Only poses with your photo can be shown to clients.': 'មានតែប៉ូសដែលមានរូបរបស់អ្នកទេ ដែលអាចបង្ហាញអតិថិជន។',
+    'Open Poses': 'បើកប៉ូស', 'Set packages for that event': 'កំណត់កញ្ចប់សម្រាប់កម្មវិធីនោះ', 'Three is enough. Prices stay hidden until you type them.': 'បីគឺគ្រប់គ្រាន់។ តម្លៃនៅលាក់រហូតដល់អ្នកវាយបញ្ចូល។',
+    'Set packages': 'កំណត់កញ្ចប់', 'Choose your booking photo and four looks': 'ជ្រើសរូបទំព័រកក់ និងស្ទីលទាំងបួន', 'What clients see first.': 'អ្វីដែលអតិថិជនឃើញមុនគេ។', 'Open Share': 'បើកការចែករំលែក',
+    'Share your booking page': 'ចែករំលែកទំព័រកក់របស់អ្នក', 'Telegram, Facebook or a QR code.': 'Telegram, Facebook ឬកូដ QR។', 'Copy link': 'ចម្លងតំណ', 'Link copied': 'បានចម្លងតំណ', 'QR code': 'កូដ QR',
+    'No shoots yet': 'មិនទាន់មានការថត', 'Add an event': 'បន្ថែមកម្មវិធី', 'No requests yet': 'មិនទាន់មានសំណើ', 'Share booking page': 'ចែករំលែកទំព័រកក់', 'No photos yet': 'មិនទាន់មានរូប', 'Upload photos': 'បញ្ចូលរូប',
+    'New request': 'សំណើថ្មី', 'See request': 'មើលសំណើ'
+  });
   // ---------- Clients = Requests + Jobs ----------
   function clientsPage(q) {
     var tab = q.tab === 'jobs' ? 'jobs' : 'requests';
@@ -3073,16 +3636,18 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   var eventPageBase = eventPage;
   eventPage = function (slug, q) {
     var e = D.evBySlug[slug]; if (!e) return notFound();
-    var view = q.view === 'photos' || q.view === 'poses' ? q.view : 'flow';
+    var view = ['photos', 'poses', 'packages'].indexOf(q.view) >= 0 ? q.view : 'flow';
+    if (view === 'packages' && ROLE() === 'view') view = 'flow';
     var full = eventPageBase(slug, q), cut = full.indexOf('</header>') + 9;
     var poseCount = {}; e.poses.forEach(function (x) { poseCount[x.pose.id] = 1; });
     var boardIds = {}; (e.photos || []).forEach(function (i) { boardIds[i.id] = 1; });
     var fromPoses = []; e.poses.forEach(function (x) { x.pose.images.forEach(function (i) { if (!boardIds[i.id] && fromPoses.indexOf(i) < 0) fromPoses.push(i); }); });
-    var tabs = '<div class="hub-tabs" role="tablist">' + [['flow', T('Flow'), ''], ['poses', t('Poses'), Object.keys(poseCount).length], ['photos', T('Photos'), (e.photos || []).length + fromPoses.length]].map(function (x) {
+    var tabs = '<div class="hub-tabs" role="tablist">' + [['flow', T('Flow'), ''], ['poses', t('Poses'), Object.keys(poseCount).length], ['photos', T('Photos'), (e.photos || []).length + fromPoses.length]].concat(ROLE() === 'view' || !canSee('packages') ? [] : [['packages', T('Packages'), e.packages.length]]).map(function (x) {
       return '<a role="tab" href="' + href('/e/' + e.slug, { view: x[0] === 'flow' ? '' : x[0], stage: x[0] === 'flow' ? q.stage : '' }) + '"' + (view === x[0] ? ' aria-selected="true"' : '') + '>' + esc(x[1]) + (x[2] ? ' <span class="hub-n">' + x[2] + '</span>' : '') + '</a>';
     }).join('') + '</div>';
     if (view === 'flow') return full.slice(0, cut) + tabs + full.slice(cut);
     var head = full.slice(0, cut) + tabs, body = '';
+    if (view === 'packages') return head + packagesView(e, q);
     if (view === 'poses') {
       var groups = timeline(e), seen = {};
       body += '<div class="btn-row" style="margin-bottom: var(--s4)">' + (e.blocks.length ? '<a class="btn btn-primary" href="' + href('/e/' + e.slug + '/shoot', { m: 0 }) + '">▶ ' + (km() ? 'ចាប់ផ្ដើមថត' : 'Start shoot mode') + '</a>' : '') +
@@ -3149,7 +3714,28 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     el.value = '';
   }, true);
 
+  function sharePage() {
+    var u = CLIENT_URL, eu = encodeURIComponent(u), r = ROLE();
+    var head = '<div class="page-head"><div><h1>' + T('Share & portfolio') + '</h1><p class="lede">' + T('Your booking page and your public website.') + '</p></div></div>';
+    var book = '<section class="panel share-book"><img class="share-qr" alt="' + T('QR code') + '" width="168" height="168" src="https://api.qrserver.com/v1/create-qr-code/?size=336x336&margin=8&data=' + eu + '" />' +
+      '<div class="share-book-text"><p class="eyebrow">' + T('Booking page') + '</p><p class="share-url">' + esc(u.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</p><p class="muted small">' + T('Clients send you a request. You get an email.') + '</p>' +
+      '<div class="btn-row"><button type="button" class="btn btn-sm btn-primary" data-copy-book="1">' + T('Copy link') + '</button><a class="btn btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + eu + '">Telegram</a>' +
+      '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">Facebook</a><a class="btn btn-sm" target="_blank" rel="noopener" download="phka-booking-qr.png" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=20&data=' + eu + '">' + T('Save QR') + '</a></div>' +
+      (r === 'view' ? '' : '<form class="set-one" data-act="set-one" data-key="booking_on"><div class="set-row"><label class="set-text" for="one-booking_on"><b>' + T('Taking new bookings') + '</b><span>' + T('When off, clients see your paused message.') + '</span></label>' +
+        '<span class="switch"><input type="checkbox" role="switch" id="one-booking_on" name="v" value="1"' + (getSet('booking_on') !== '0' ? ' checked' : '') + ' /><i aria-hidden="true"></i></span></div></form>') +
+      '<a class="small" target="_blank" rel="noopener" href="' + esc(u) + '">' + T('See what clients see') + ' →</a></div></section>';
+    var foot = '<div class="share-links">' + (r === 'owner' ? '<a class="btn" href="' + href('/people') + '">' + T('People & access') + '</a>' : '') + '<a class="btn" href="' + href('/settings') + '">' + T('Settings') + '</a><button class="btn" type="button" data-signout="1">' + T('Sign out') + '</button></div>';
+    return head + book + foot;
+  }
+  document.addEventListener('change', function (ev) { var f = ev.target.form; if (f && f.dataset.act === 'set-one') f.requestSubmit(); });
+  Object.assign(KM2, {
+    'Share & portfolio': 'ចែករំលែក និងស្នាដៃ', 'Your booking page and your public website.': 'ទំព័រកក់ និងគេហទំព័រសាធារណៈរបស់អ្នក។', 'Booking page': 'ទំព័រកក់',
+    'Clients send you a request. You get an email.': 'អតិថិជនផ្ញើសំណើ។ អ្នកទទួលអ៊ីមែល។', 'Save QR': 'រក្សាទុក QR', 'When off, clients see your paused message.': 'ពេលបិទ អតិថិជនឃើញសារផ្អាករបស់អ្នក។',
+    'See what clients see': 'មើលអ្វីដែលអតិថិជនឃើញ', 'People & access': 'អ្នកប្រើ និងសិទ្ធិ', 'Sign out': 'ចាកចេញ'
+  });
+
   Object.assign(ACT, {
+    'set-one': function (fd, f) { ensureSettings(); var k = f.dataset.key, v = fd.get('v') === '1' ? '1' : '0'; if (getSet(k) === v) return; return save([{ t: 'upsert', table: 'settings', row: { key: k, value: v } }]); },
     'pose-group': function (fd, f) { ensureSettings(); return save([{ t: 'upsert', table: 'settings', row: { key: 'pg:' + f.dataset.id, value: fv(fd, 'g') } }]); },
     'pose-to-event': function (fd, f) {
       var e = D.evById[fv(fd, 'event_id')], pid = f.dataset.id; if (!e) return;
@@ -3160,6 +3746,650 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       var e = D.evById[fv(fd, 'event_id')]; if (!e) return;
       return save(addToEventOps(e, [f.dataset.id])).then(function () { status('✓ ' + T('Added to') + ' ' + evName(e), 'ok'); });
     }
+  });
+
+  // ---------- Event packages (step 4): Photo / Video / Photo + Video × up to 3 tiers ----------
+  KEYS.package_features = ['id']; KEYS.addons = ['id']; KEYS.job_favs = ['job_id', 'image_id'];
+  var SERVICES = [['photo', 'Photo', 'រូបថត'], ['video', 'Video', 'វីដេអូ'], ['photo_video', 'Photo + Video', 'រូបថត + វីដេអូ']];
+  var TIERS = [['Silver', 'ប្រាក់'], ['Gold', 'មាស'], ['Platinum', 'ផ្លាទីន']];
+  var DASH = '—';
+  // Example content from the handoff (section 7). Prices are left empty on purpose.
+  var PK_SEED = {
+    photo: {
+      desc: [['For a short, simple day.', 'សម្រាប់ថ្ងៃខ្លី និងសាមញ្ញ។'], ['The full story of your day.', 'រឿងរ៉ាវពេញលេញនៃថ្ងៃរបស់អ្នក។'], ['Every moment, with a printed album.', 'គ្រប់ពេលវេលា ជាមួយអាល់ប៊ុមបោះពុម្ព។']],
+      rows: [['Coverage', 'រយៈពេលថត', '2 hours', '4 hours', 'Full day · 8 hours', 1], ['Photographers', 'អ្នកថតរូប', '1', '2', '2 + assistant', 1], ['Edited photos', 'រូបកែរួច', '80+', '250+', '500+', 1],
+        ['Sneak peek', 'រូបមើលមុន', DASH, '20 photos in 48 hours', '30 photos same day', 0], ['Full delivery', 'ប្រគល់ពេញ', '14 days', '10 days', '7 days', 1], ['All original photos', 'រូបដើមទាំងអស់', DASH, '✓', '✓', 0],
+        ['Online gallery', 'វិចិត្រសាលអនឡាញ', '3 months', '6 months', '1 year', 0], ['Prints & album', 'រូបបោះពុម្ព និងអាល់ប៊ុម', DASH, '10 prints', '30-page album', 1], ['Equipment', 'ឧបករណ៍', 'Camera kit', '+ lighting', '+ lighting & drone', 0]]
+    },
+    video: {
+      desc: [['A short film of the best moments.', 'ខ្សែភាពយន្តខ្លីនៃពេលល្អបំផុត។'], ['Your story in a few minutes, plus clips to share.', 'រឿងរបស់អ្នកក្នុងប៉ុន្មាននាទី និងឃ្លីបសម្រាប់ចែករំលែក។'], ['The whole day on film, from the air too.', 'ថ្ងៃទាំងមូលជាវីដេអូ រួមទាំងពីលើអាកាស។']],
+      rows: [['Coverage', 'រយៈពេលថត', '2 hours', '4 hours', 'Full day · 8 hours', 1], ['Videographers', 'អ្នកថតវីដេអូ', '1', '1', '2', 1], ['Highlight film', 'វីដេអូសង្ខេប', '1 minute', '3 minutes', '5 minutes', 1],
+        ['Short clips for social', 'ឃ្លីបខ្លីសម្រាប់បណ្ដាញសង្គម', DASH, '3 clips', '5 clips', 1], ['Full ceremony video', 'វីដេអូពិធីពេញ', DASH, DASH, '✓', 0], ['Drone shots', 'ការថតដោយដ្រូន', DASH, DASH, '✓', 0],
+        ['Delivery', 'ការប្រគល់', '14 days', '21 days', '30 days', 1], ['Raw footage', 'វីដេអូដើម', DASH, DASH, '✓', 0]]
+    },
+    photo_video: {
+      desc: [['Photos and a short highlight film.', 'រូបថត និងវីដេអូសង្ខេបខ្លី។'], ['The full story in photos and film.', 'រឿងពេញលេញជារូបថត និងវីដេអូ។'], ['Everything, with an album and drone.', 'គ្រប់យ៉ាង ជាមួយអាល់ប៊ុម និងដ្រូន។']],
+      rows: [['Coverage', 'រយៈពេលថត', '3 hours', '6 hours', 'Full day · 8 hours', 1], ['Photographers', 'អ្នកថតរូប', '1', '1', '2', 0], ['Videographers', 'អ្នកថតវីដេអូ', '1', '1', '2', 0],
+        ['Edited photos', 'រូបកែរួច', '100+', '300+', '500+', 1], ['Highlight film', 'វីដេអូសង្ខេប', '1 minute', '3 minutes', '5 minutes', 1], ['Sneak peek', 'រូបមើលមុន', DASH, '20 photos in 48 hours', '30 photos same day', 0],
+        ['Delivery', 'ការប្រគល់', '14 days', '14 days', '21 days', 1], ['Prints & album', 'រូបបោះពុម្ព និងអាល់ប៊ុម', DASH, '10 prints', '30-page album', 1], ['Drone shots', 'ការថតដោយដ្រូន', DASH, DASH, '✓', 0]]
+    }
+  };
+  var ADDON_SEED = [['Extra hour', 'ម៉ោងបន្ថែម'], ['Extra photographer', 'អ្នកថតរូបបន្ថែម'], ['Rush delivery (3 days)', 'ប្រគល់ប្រញាប់ (៣ ថ្ងៃ)'], ['Printed album', 'អាល់ប៊ុមបោះពុម្ព'], ['Drone', 'ដ្រូន']];
+
+  function svcOf(p) { return p.service || 'photo'; }
+  function pkList(e, svc) { return e.packages.filter(function (p) { return svcOf(p) === svc; }).sort(function (a, b) { return (num(a.tier) || 9) - (num(b.tier) || 9) || a.sort - b.sort; }); }
+  function featList(e, svc) { return (D.package_features || []).filter(function (f) { return f.event_id === e.id && (f.service || 'photo') === svc; }).sort(function (a, b) { return (num(a.sort) || 0) - (num(b.sort) || 0); }); }
+  function addonList() { return (D.addons || []).slice().sort(function (a, b) { return (num(a.sort) || 0) - (num(b.sort) || 0); }); }
+  function videoOn() { return getSet('video_on') === '1'; }
+  function svcName(s) { return km() ? s[2] : s[1]; }
+  function pkName(p) { return (km() && p.name_km) || p.name || ''; }
+  function priceText(p) { return p.price_usd == null || p.price_usd === '' ? T('Price on request') : '$' + Number(p.price_usd).toLocaleString('en-US'); }
+  function now() { return new Date().toISOString(); }
+  function svcLabel(sv) { var x = SERVICES.filter(function (s) { return s[0] === (sv || 'photo'); })[0]; return x ? svcName(x) : sv; }
+
+  // ----- ops builders -----
+  function seedOps(e, svc) {
+    var s = PK_SEED[svc], ops = [];
+    TIERS.forEach(function (t, i) {
+      ops.push({ t: 'upsert', table: 'packages', row: { id: uuid(), event_id: e.id, service: svc, tier: String(i + 1), name: t[0], name_km: t[1], desc: s.desc[i][0], desc_km: s.desc[i][1], price_usd: '', recommended: i === 1 ? '1' : '', on_booking: '1', sort: String(i + 1), updated_at: now() } });
+    });
+    s.rows.forEach(function (r, i) {
+      ops.push({ t: 'upsert', table: 'package_features', row: { id: uuid(), event_id: e.id, service: svc, feature: r[0], feature_km: r[1], v1: r[2], v2: r[3], v3: r[4], key_row: r[5] ? '1' : '', sort: String(i + 1), updated_at: now() } });
+    });
+    return ops;
+  }
+  function copyOps(from, to) {
+    var ops = [];
+    to.packages.forEach(function (p) { ops.push({ t: 'delete', table: 'packages', where: { id: p.id } }); });
+    ops.push({ t: 'delete', table: 'package_features', where: { event_id: to.id } });
+    from.packages.forEach(function (p) {
+      var row = {}; Object.keys(p).forEach(function (k) { if (RAW.packages.cols.indexOf(k) >= 0) row[k] = p[k] == null ? '' : p[k]; });
+      row.id = uuid(); row.event_id = to.id; row.updated_at = now(); ops.push({ t: 'upsert', table: 'packages', row: row });
+    });
+    (D.package_features || []).filter(function (f) { return f.event_id === from.id; }).forEach(function (f) {
+      var row = {}; RAW.package_features.cols.forEach(function (k) { if (f[k] != null) row[k] = f[k]; });
+      row.id = uuid(); row.event_id = to.id; row.updated_at = now(); ops.push({ t: 'upsert', table: 'package_features', row: row });
+    });
+    return ops;
+  }
+  // Read every edited box in the visible layout and return only what changed.
+  function tableOps(form) {
+    if (!form) return [];
+    var box = [].filter.call(form.querySelectorAll('.pk-layout'), function (x) { return x.offsetParent !== null; })[0] || form.querySelector('.pk-layout');
+    if (!box) return [];
+    var rows = {}, bad = '';
+    [].forEach.call(box.querySelectorAll('[data-tb][data-id][data-k]'), function (el) {
+      var t = el.dataset.tb, id = el.dataset.id, k = el.dataset.k, key = t + '|' + id;
+      var v = el.type === 'checkbox' ? (el.checked ? '1' : '') : el.type === 'radio' ? (el.checked ? '1' : '') : el.value.trim();
+      if (k === 'price_usd') { v = v.replace(/[$,\s]/g, ''); if (v !== '' && (!isFinite(Number(v)) || Number(v) < 0)) { bad = v; return; } }
+      (rows[key] = rows[key] || { t: t, id: id, v: {} }).v[k] = v;
+    });
+    if (bad) { toast(T('A price must be a number, e.g. 450.')); throw new Error('bad price'); }
+    var ops = [];
+    Object.keys(rows).forEach(function (key) {
+      var r = rows[key], cur = (r.t === 'packages' ? D.packages : r.t === 'addons' ? D.addons : D.package_features || []).filter(function (x) { return x.id === r.id; })[0];
+      if (!cur) return;
+      var changed = {};
+      Object.keys(r.v).forEach(function (k) { var old = cur[k] == null ? '' : String(cur[k]); if (k === 'recommended' || k === 'on_booking' || k === 'key_row') old = num(old) ? '1' : ''; if (old !== r.v[k]) changed[k] = r.v[k]; });
+      if (Object.keys(changed).length) { changed.id = r.id; changed.updated_at = now(); ops.push({ t: 'upsert', table: r.t, row: changed }); }
+    });
+    return ops;
+  }
+
+  // ----- view -----
+  function cell(t, id, k, v, opts) {
+    opts = opts || {};
+    var ph = opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '', lab = ' aria-label="' + esc(opts.label || k) + '"';
+    if (opts.area) return '<textarea class="pk-in' + (opts.cls ? ' ' + opts.cls : '') + '" rows="2" data-tb="' + t + '" data-id="' + esc(id) + '" data-k="' + k + '"' + ph + lab + '>' + esc(v || '') + '</textarea>';
+    return '<input class="pk-in' + (opts.cls ? ' ' + opts.cls : '') + '" data-tb="' + t + '" data-id="' + esc(id) + '" data-k="' + k + '" value="' + esc(v == null ? '' : v) + '"' + ph + lab + (opts.num ? ' inputmode="decimal"' : '') + ' />';
+  }
+  function sw(t, id, k, on, label) {
+    return '<label class="pk-sw"><span class="switch"><input type="checkbox" role="switch" data-tb="' + t + '" data-id="' + esc(id) + '" data-k="' + k + '"' + (on ? ' checked' : '') + ' /><i aria-hidden="true"></i></span><span>' + esc(label) + '</span></label>';
+  }
+  function pkHead(p, i, n, svc, lay) {
+    var rec = num(p.recommended);
+    return '<div class="pk-head' + (rec ? ' is-rec' : '') + '"><div class="pk-top"><span class="pk-num">' + (i + 1) + '</span>' +
+      '<label class="pk-rec"><input type="radio" name="rec-' + svc + '-' + lay + '" data-tb="packages" data-id="' + esc(p.id) + '" data-k="recommended"' + (rec ? ' checked' : '') + ' /> <span>' + T('Recommended') + '</span></label>' +
+      '<details class="pk-menu"><summary aria-label="' + T('More') + '">…</summary><div class="pk-menu-list">' +
+      (i > 0 ? '<button type="button" class="btn btn-sm btn-ghost" data-pk="left" data-id="' + esc(p.id) + '">← ' + T('Move left') + '</button>' : '') +
+      (i < n - 1 ? '<button type="button" class="btn btn-sm btn-ghost" data-pk="right" data-id="' + esc(p.id) + '">' + T('Move right') + ' →</button>' : '') +
+      (n < 3 ? '<button type="button" class="btn btn-sm btn-ghost" data-pk="dup" data-id="' + esc(p.id) + '">' + T('Duplicate') + '</button>' : '') +
+      '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-pk="del" data-id="' + esc(p.id) + '">' + T('Delete package') + '</button></div></details></div>' +
+      cell('packages', p.id, 'name', p.name, { cls: 'pk-name', ph: 'Name', label: T('Package name') }) + cell('packages', p.id, 'name_km', p.name_km, { cls: 'pk-name-km km', ph: 'ឈ្មោះ', label: T('Name in Khmer') }) +
+      '<div class="pk-price"><span>$</span>' + cell('packages', p.id, 'price_usd', p.price_usd == null ? '' : p.price_usd, { num: 1, ph: '[PRICE]', label: T('Price in USD') }) + '</div>' +
+      sw('packages', p.id, 'on_booking', num(p.on_booking), T('On booking page')) + '</div>';
+  }
+  function featRowCells(f, n, lay) {
+    var h = '';
+    for (var i = 1; i <= n; i++) h += '<td>' + cell('package_features', f.id, 'v' + i, f['v' + i], { ph: DASH, label: f.feature + ' ' + i }) + '</td>';
+    return h;
+  }
+  function featName(f) {
+    return '<div class="pk-feat">' + cell('package_features', f.id, 'feature', f.feature, { ph: 'Feature', label: T('Row name') }) + cell('package_features', f.id, 'feature_km', f.feature_km, { cls: 'km', ph: 'ខ្មែរ', label: T('Row name in Khmer') }) +
+      '<span class="pk-feat-tools"><label class="pk-key" title="' + T('Shown on the package card') + '"><input type="checkbox" data-tb="package_features" data-id="' + esc(f.id) + '" data-k="key_row"' + (num(f.key_row) ? ' checked' : '') + ' /> ' + T('On card') + '</label>' +
+      '<button type="button" class="pk-x" data-pk="row-del" data-id="' + esc(f.id) + '" aria-label="' + T('Delete row') + '">×</button></span></div>';
+  }
+  function packagesView(e, q) {
+    var svc = SERVICES.filter(function (s) { return s[0] === q.svc; })[0] || SERVICES[0], s = svc[0];
+    var pks = pkList(e, s), feats = featList(e, s), base = '/e/' + e.slug, vOn = videoOn();
+    var tabs = '<div class="pk-svc" role="tablist">' + SERVICES.map(function (x) {
+      var n = pkList(e, x[0]).length, off = x[0] !== 'photo' && !vOn;
+      return '<a role="tab" href="' + href(base, { view: 'packages', svc: x[0] === 'photo' ? '' : x[0] }) + '"' + (x[0] === s ? ' aria-selected="true"' : '') + '><b>' + esc(svcName(x)) + '</b><span>' + (off ? T('off') : n + ' ' + (n === 1 ? T('package') : T('packages'))) + '</span></a>';
+    }).join('') + '</div>';
+    var others = D.events.filter(function (x) { return x.id !== e.id && x.packages.length; });
+    var copy = others.length ? '<form class="pk-copy" data-act="pk-copy" data-event="' + esc(e.id) + '"><label class="sr-only" for="pk-from">' + T('Copy from another event') + '</label><select id="pk-from" name="from"><option value="">' + T('Copy from another event') + '…</option>' +
+      others.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(evName(x)) + ' (' + x.packages.length + ')</option>'; }).join('') + '</select>' +
+      '<button class="btn btn-sm"' + (e.packages.length ? ' data-confirm="' + esc(T('This replaces all packages on this event.')) + '"' : '') + '>' + T('Copy') + '</button></form>' : '';
+    var h = '<div class="pk-bar"><div><h2 class="pk-title">' + T('Packages for this event') + (km() ? '' : ' <span class="km">· កញ្ចប់សេវា</span>') + '</h2><p class="muted small">' + T('Clients compare them on the booking page. Tap any box to edit.') + '</p></div><div class="btn-row">' + copy +
+      (pks.length && pks.length < 3 ? '<button type="button" class="btn btn-sm btn-primary" data-pk="add" data-svc="' + s + '">+ ' + T('Add package') + '</button>' : '') + '</div></div>' + tabs;
+    if (s !== 'photo' && !vOn) h += '<p class="pk-note">' + T('Video packages show to clients once Video is on in Settings.') + ' <a href="' + href('/settings') + '">' + T('Settings') + ' ›</a></p>';
+    if (!pks.length) {
+      return h + '<section class="empty-card pk-empty"><p>' + (km() ? 'មិនទាន់មានកញ្ចប់ ' + esc(svcName(svc)) + ' សម្រាប់កម្មវិធីនេះ។ ភ្ញៀវនឹងស្នើសុំតម្លៃផ្ទាល់ខ្លួន។' : 'No ' + esc(svc[1]) + ' packages for this event yet. Clients will ask you for a custom quote.') + '</p><div class="btn-row">' +
+        '<button type="button" class="btn btn-sm btn-primary" data-pk="seed" data-svc="' + s + '">' + T('Start with Silver, Gold, Platinum') + '</button><button type="button" class="btn btn-sm" data-pk="add" data-svc="' + s + '">+ ' + T('Add package') + '</button></div>' +
+        '<p class="small muted">' + T('The example has no prices. Prices stay hidden until you type them.') + '</p></section>' + addonsView() + tipsView();
+    }
+    var n = pks.length;
+    // Wide: table. Narrow: one card per package (accordion).
+    var wide = '<div class="pk-layout pk-wide"><div class="table-wrap"><table class="pk-table"><thead><tr><th class="pk-corner"><b>' + T('Package') + '</b><span>' + T('Tap a name or price to edit') + '</span></th>' +
+      pks.map(function (p, i) { return '<th>' + pkHead(p, i, n, s, 'w') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      '<tr class="pk-desc"><th>' + T('Short line') + '</th>' + pks.map(function (p) { return '<td>' + cell('packages', p.id, 'desc', p.desc, { area: 1, ph: T('One short line'), label: T('Short line') }) + cell('packages', p.id, 'desc_km', p.desc_km, { area: 1, cls: 'km', ph: 'ខ្មែរ', label: T('Short line in Khmer') }) + '</td>'; }).join('') + '</tr>' +
+      feats.map(function (f) { return '<tr><th>' + featName(f) + '</th>' + featRowCells(f, n, 'w') + '</tr>'; }).join('') +
+      '</tbody></table></div></div>';
+    var narrow = '<div class="pk-layout pk-narrow">' + pks.map(function (p, i) {
+      return '<details class="pk-card"' + (i === 0 ? ' open' : '') + ' name="pk-acc"><summary><span class="pk-num">' + (i + 1) + '</span><b>' + esc(pkName(p) || T('Package')) + '</b><span class="pk-sum-price">' + esc(priceText(p)) + '</span></summary>' +
+        pkHead(p, i, n, s, 'n') + cell('packages', p.id, 'desc', p.desc, { area: 1, ph: T('One short line'), label: T('Short line') }) + cell('packages', p.id, 'desc_km', p.desc_km, { area: 1, cls: 'km', ph: 'ខ្មែរ', label: T('Short line in Khmer') }) +
+        '<dl class="pk-rows">' + feats.map(function (f) { return '<div><dt>' + esc((km() && f.feature_km) || f.feature) + '</dt><dd>' + cell('package_features', f.id, 'v' + (i + 1), f['v' + (i + 1)], { ph: DASH, label: f.feature }) + '</dd></div>'; }).join('') + '</dl></details>';
+    }).join('') + '<p class="small muted">' + T('Row names are edited on a bigger screen.') + '</p></div>';
+    h += '<form class="pk-form" data-act="pk-save" data-event="' + esc(e.id) + '">' + wide + narrow +
+      '<div class="btn-row pk-actions"><button type="button" class="btn btn-sm" data-pk="row-add" data-svc="' + s + '">+ ' + T('Add a row') + '</button><span class="small muted">' + T('e.g. makeup, travel, extra outfit') + '</span></div>' +
+      '<div class="btn-row set-save"><button class="btn btn-primary" type="submit">' + t('Save') + '</button><a class="btn btn-ghost" href="' + esc(CLIENT_URL) + '" target="_blank" rel="noopener">' + T('See booking page') + ' ↗</a></div></form>';
+    return h + addonsView() + tipsView();
+  }
+  function addonsView() {
+    var list = addonList();
+    return '<section class="panel pk-addons"><div class="pk-bar"><div><h2 class="pk-title">' + T('Add-ons') + '</h2><p class="muted small">' + T('Same list for all events.') + '</p></div>' +
+      (list.length ? '' : '<button type="button" class="btn btn-sm" data-pk="addon-seed">' + T('Add the usual five') + '</button>') + '</div>' +
+      (list.length ? '<form data-act="pk-save" class="pk-form pk-addon-form"><div class="pk-layout">' + list.map(function (a) {
+        return '<div class="pk-addon">' + cell('addons', a.id, 'name', a.name, { ph: 'Name', label: T('Add-on name') }) + cell('addons', a.id, 'name_km', a.name_km, { cls: 'km', ph: 'ខ្មែរ', label: T('Add-on name in Khmer') }) +
+          '<div class="pk-price"><span>$</span>' + cell('addons', a.id, 'price', a.price, { num: 1, ph: '[PRICE]', label: T('Price in USD') }) + '</div><button type="button" class="pk-x" data-pk="addon-del" data-id="' + esc(a.id) + '" aria-label="' + T('Delete') + '">×</button></div>';
+      }).join('') + '</div><div class="btn-row"><button type="button" class="btn btn-sm" data-pk="addon-add">+ ' + T('Add an add-on') + '</button><button class="btn btn-sm btn-primary" type="submit">' + t('Save') + '</button></div></form>' : '') + '</section>';
+  }
+  function tipsView() {
+    return '<section class="panel pk-tips"><h2 class="pk-title">' + T('Good to know') + '</h2><ul>' + [
+      'Each package should be clearly better than the one before.', 'Say exactly how many edited photos and how fast.',
+      'Keep it to three packages. Most people choose the middle one.', 'Prices stay hidden as [PRICE] until you type your own.'].map(function (x) { return '<li>' + T(x) + '</li>'; }).join('') + '</ul></section>';
+  }
+
+  // ----- actions -----
+  function curEvent() { var m = /^#\/e\/([^/?]+)/.exec(location.hash); return m && D.evBySlug[decodeURIComponent(m[1])]; }
+  function curSvc() { var m = /[?&]svc=([a-z_]+)/.exec(location.hash); return m ? m[1] : 'photo'; }
+  ACT['pk-save'] = function (fd, f) { var ops; try { ops = tableOps(f); } catch (err) { return; } if (!ops.length) { toast(T('No changes')); return; } return save(ops); };
+  ACT['pk-copy'] = function (fd, f) {
+    var from = D.evById[fd.get('from')], to = D.evById[f.dataset.event]; if (!from || !to) { toast(T('Choose an event to copy from.')); return; }
+    return save(copyOps(from, to));
+  };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-pk]'); if (!b) return;
+    var e = curEvent(); if (!e && !/^addon/.test(b.dataset.pk)) return;
+    var act = b.dataset.pk, id = b.dataset.id, svc = b.dataset.svc || curSvc();
+    if ((act === 'del' || act === 'row-del' || act === 'addon-del') && !armed(b)) return;
+    var pre; try { pre = tableOps(document.querySelector('form[data-act="pk-save"]:not(.pk-addon-form)')).concat(tableOps(document.querySelector('.pk-addon-form'))); } catch (err) { return; }
+    var ops = [], pks = e ? pkList(e, svc) : [], p = D.packages.filter(function (x) { return x.id === id; })[0];
+    if (act === 'seed') ops = seedOps(e, svc);
+    else if (act === 'add' || act === 'dup') {
+      if (pks.length >= 3) { toast(T('Three packages is the most.')); return; }
+      var tier = [1, 2, 3].filter(function (n) { return !pks.some(function (x) { return num(x.tier) === n; }); })[0];
+      var src = act === 'dup' && p ? p : {}, tn = TIERS[tier - 1];
+      ops.push({ t: 'upsert', table: 'packages', row: { id: uuid(), event_id: e.id, service: svc, tier: String(tier), name: act === 'dup' ? (src.name || '') + ' 2' : tn[0], name_km: act === 'dup' ? src.name_km || '' : tn[1], desc: src.desc || '', desc_km: src.desc_km || '', price_usd: src.price_usd == null ? '' : src.price_usd, recommended: '', on_booking: '1', sort: String(tier), updated_at: now() } });
+      if (!featList(e, svc).length) PK_SEED[svc].rows.forEach(function (r, i) { ops.push({ t: 'upsert', table: 'package_features', row: { id: uuid(), event_id: e.id, service: svc, feature: r[0], feature_km: r[1], v1: '', v2: '', v3: '', key_row: r[5] ? '1' : '', sort: String(i + 1), updated_at: now() } }); });
+      else if (act === 'dup') featList(e, svc).forEach(function (f) { var o = {}; o.id = f.id; o['v' + tier] = f['v' + num(p.tier)] || ''; ops.push({ t: 'upsert', table: 'package_features', row: o }); });
+    } else if (act === 'del' && p) {
+      ops.push({ t: 'delete', table: 'packages', where: { id: p.id } });
+      featList(e, svc).forEach(function (f) { var o = { id: f.id }; o['v' + num(p.tier)] = ''; ops.push({ t: 'upsert', table: 'package_features', row: o }); });
+    } else if ((act === 'left' || act === 'right') && p) {
+      var i = pks.indexOf(p), j = act === 'left' ? i - 1 : i + 1, q = pks[j]; if (!q) return;
+      var ta = num(p.tier), tb = num(q.tier);
+      ops.push({ t: 'upsert', table: 'packages', row: { id: p.id, tier: String(tb), sort: String(tb) } }, { t: 'upsert', table: 'packages', row: { id: q.id, tier: String(ta), sort: String(ta) } });
+      featList(e, svc).forEach(function (f) { var o = { id: f.id }; o['v' + ta] = f['v' + tb] || ''; o['v' + tb] = f['v' + ta] || ''; ops.push({ t: 'upsert', table: 'package_features', row: o }); });
+    } else if (act === 'row-add') {
+      var fl = featList(e, svc);
+      ops.push({ t: 'upsert', table: 'package_features', row: { id: uuid(), event_id: e.id, service: svc, feature: '', feature_km: '', v1: '', v2: '', v3: '', key_row: '', sort: String((fl.length ? num(fl[fl.length - 1].sort) || fl.length : 0) + 1), updated_at: now() } });
+    } else if (act === 'row-del') ops.push({ t: 'delete', table: 'package_features', where: { id: id } });
+    else if (act === 'addon-seed') ADDON_SEED.forEach(function (a, i) { ops.push({ t: 'upsert', table: 'addons', row: { id: uuid(), event_id: '', name: a[0], name_km: a[1], price: '', sort: String(i + 1), updated_at: now() } }); });
+    else if (act === 'addon-add') { var al = addonList(); ops.push({ t: 'upsert', table: 'addons', row: { id: uuid(), event_id: '', name: '', name_km: '', price: '', sort: String(al.length + 1), updated_at: now() } }); }
+    else if (act === 'addon-del') ops.push({ t: 'delete', table: 'addons', where: { id: id } });
+    if (!ops.length) return;
+    // The new rows exist only after save; tableOps for the "recommended" radio may name a deleted package — drop those.
+    var keep = window.scrollY; save(pre.concat(ops)); window.scrollTo(0, keep);
+  });
+  // only one package per service can be recommended: clicking the checked radio again clears it
+  document.addEventListener('change', function (ev) {
+    var r = ev.target; if (!r.matches || !r.matches('input[type=radio][data-k="recommended"]')) return;
+    [].forEach.call(document.querySelectorAll('input[name="' + r.name + '"]'), function (x) { x.closest('.pk-head').classList.toggle('is-rec', x.checked); });
+  });
+
+  // Read-only packages on the event Flow (pricing stage) and anywhere else.
+  function packagesSummary(e) {
+    var vOn = videoOn(), out = '';
+    SERVICES.forEach(function (s) {
+      if (s[0] !== 'photo' && !vOn) return;
+      var pks = pkList(e, s[0]); if (!pks.length) return;
+      var keys = featList(e, s[0]).filter(function (f) { return num(f.key_row); });
+      out += '<h3 class="pk-sum-h">' + esc(svcName(s)) + '</h3><div class="pk-cards">' + pks.map(function (p) {
+        var i = num(p.tier) || 1;
+        return '<div class="pk-c' + (num(p.recommended) ? ' is-rec' : '') + (num(p.on_booking) ? '' : ' is-hidden') + '">' + (num(p.recommended) ? '<span class="pk-badge">' + T('Recommended') + '</span>' : '') +
+          '<b class="pk-c-name">' + esc(pkName(p)) + '</b><span class="pk-c-price">' + esc(priceText(p)) + '</span>' + (P(p, 'desc') ? '<p class="small muted">' + esc(P(p, 'desc')) + '</p>' : '') +
+          '<ul>' + keys.map(function (f) { var v = f['v' + i]; return v && v !== DASH ? '<li><span>' + esc((km() && f.feature_km) || f.feature) + '</span><b>' + esc(v) + '</b></li>' : ''; }).join('') + '</ul>' +
+          (num(p.on_booking) ? '' : '<p class="small muted">' + T('Hidden from booking page') + '</p>') + '</div>';
+      }).join('') + '</div>';
+    });
+    return out;
+  }
+  Object.assign(KM2, {
+    'Packages': 'កញ្ចប់', 'Packages for this event': 'កញ្ចប់សម្រាប់កម្មវិធីនេះ', 'Clients compare them on the booking page. Tap any box to edit.': 'អតិថិជនប្រៀបធៀបវានៅលើទំព័រកក់។ ចុចលើប្រអប់ណាមួយដើម្បីកែ។',
+    'off': 'បិទ', 'package': 'កញ្ចប់', 'packages': 'កញ្ចប់', 'Copy from another event': 'ចម្លងពីកម្មវិធីផ្សេង', 'Copy': 'ចម្លង', 'This replaces all packages on this event.': 'វានឹងជំនួសកញ្ចប់ទាំងអស់នៅលើកម្មវិធីនេះ។',
+    'Add package': 'បន្ថែមកញ្ចប់', 'Video packages show to clients once Video is on in Settings.': 'កញ្ចប់វីដេអូបង្ហាញដល់អតិថិជន នៅពេលបើកវីដេអូក្នុងការកំណត់។',
+    'Start with Silver, Gold, Platinum': 'ចាប់ផ្ដើមជាមួយ ប្រាក់ មាស ផ្លាទីន', 'The example has no prices. Prices stay hidden until you type them.': 'ឧទាហរណ៍មិនមានតម្លៃទេ។ តម្លៃនៅលាក់រហូតដល់អ្នកវាយបញ្ចូល។',
+    'Package': 'កញ្ចប់', 'Tap a name or price to edit': 'ចុចលើឈ្មោះ ឬតម្លៃដើម្បីកែ', 'Short line': 'ពាក្យខ្លី', 'One short line': 'មួយបន្ទាត់ខ្លី', 'Short line in Khmer': 'ពាក្យខ្លីជាខ្មែរ',
+    'Recommended': 'ណែនាំ', 'More': 'បន្ថែម', 'Move left': 'ទៅឆ្វេង', 'Move right': 'ទៅស្ដាំ', 'Duplicate': 'ចម្លង', 'Delete package': 'លុបកញ្ចប់', 'Package name': 'ឈ្មោះកញ្ចប់', 'Name in Khmer': 'ឈ្មោះជាខ្មែរ',
+    'Price in USD': 'តម្លៃជាដុល្លារ', 'On booking page': 'នៅលើទំព័រកក់', 'Row name': 'ឈ្មោះជួរ', 'Row name in Khmer': 'ឈ្មោះជួរជាខ្មែរ', 'Shown on the package card': 'បង្ហាញនៅលើកាតកញ្ចប់', 'On card': 'នៅលើកាត',
+    'Delete row': 'លុបជួរ', 'Row names are edited on a bigger screen.': 'ឈ្មោះជួរកែបាននៅលើអេក្រង់ធំ។', 'Add a row': 'បន្ថែមជួរ', 'e.g. makeup, travel, extra outfit': 'ឧ. ការតុបតែងមុខ ការធ្វើដំណើរ សម្លៀកបំពាក់បន្ថែម',
+    'See booking page': 'មើលទំព័រកក់', 'Add-ons': 'សេវាបន្ថែម', 'Same list for all events.': 'បញ្ជីដូចគ្នាសម្រាប់គ្រប់កម្មវិធី។', 'Add the usual five': 'បន្ថែមប្រាំដែលប្រើញឹកញាប់', 'Add-on name': 'ឈ្មោះសេវាបន្ថែម',
+    'Add-on name in Khmer': 'ឈ្មោះសេវាបន្ថែមជាខ្មែរ', 'Add an add-on': 'បន្ថែមសេវាបន្ថែម', 'Good to know': 'គួរដឹង',
+    'Each package should be clearly better than the one before.': 'កញ្ចប់នីមួយៗគួរល្អជាងកញ្ចប់មុនឲ្យច្បាស់។', 'Say exactly how many edited photos and how fast.': 'ប្រាប់ឲ្យច្បាស់ថាមានរូបកែប៉ុន្មាន និងលឿនប៉ុណ្ណា។',
+    'Keep it to three packages. Most people choose the middle one.': 'ទុកត្រឹមបីកញ្ចប់។ មនុស្សភាគច្រើនជ្រើសកញ្ចប់កណ្ដាល។', 'Prices stay hidden as [PRICE] until you type your own.': 'តម្លៃនៅលាក់ជា [PRICE] រហូតដល់អ្នកវាយតម្លៃផ្ទាល់។',
+    'A price must be a number, e.g. 450.': 'តម្លៃត្រូវជាលេខ ឧ. 450។', 'No changes': 'គ្មានការផ្លាស់ប្ដូរ', 'Choose an event to copy from.': 'ជ្រើសកម្មវិធីដើម្បីចម្លង។', 'Three packages is the most.': 'បីកញ្ចប់ជាអតិបរមា។',
+    'Price on request': 'តម្លៃតាមការស្នើ', 'Hidden from booking page': 'លាក់ពីទំព័រកក់'
+  });
+
+  // ---------- Step 6: own photos, one-gallery portfolio, booking photo + four looks ----------
+  function isInsp(i) { return !!(i && (i.source_url || i.source_name || i.creator)); }
+  function isOwn(i) { return !!(i && num(i.is_own) && !isInsp(i)); }
+  var LOOK_KEYS = [['look_clean_id', 'Clean & bright'], ['look_natural_id', 'Natural'], ['look_film_id', 'Film'], ['look_golden_id', 'Golden']];
+  var SET_PICKS = { booking_photo_id: 'Booking page photo' };
+  LOOK_KEYS.forEach(function (l) { SET_PICKS[l[0]] = 'Look: ' + l[1]; });
+  function pfList() { return D.activeImages.filter(function (i) { return num(i.on_portfolio) && isOwn(i); }).sort(function (a, b) { return (num(a.portfolio_order) || 9999) - (num(b.portfolio_order) || 9999); }); }
+  function setImg(key) { var id = getSet(key), im = id && D.imgById[id]; return im && isOwn(im) ? im : null; }
+  function publish(ids, on) {
+    if (!ids.length) return Promise.resolve();
+    return window.PhkaApi.call('publishPhotos', [ids, on]).then(function (r) { if (on && r && r.skipped) toast(T('Some photos were not made public because they are not marked as your own.')); })
+      .catch(function (err) { status('⚠ ' + T('Website photos not updated') + ': ' + (err && err.message || err), 'err'); });
+  }
+  function pfOps(im, on) {
+    var row = { id: im.id, on_portfolio: on ? '1' : '' };
+    if (on) { var l = pfList(); row.portfolio_order = String((l.length ? num(l[l.length - 1].portfolio_order) || l.length : 0) + 1); }
+    return [{ t: 'upsert', table: 'images', row: row }];
+  }
+
+  // where picked photos go: "pf" (portfolio, many) or "set:<setting key>" (one photo)
+  var pickTargetPf = pickTarget;
+  pickTarget = function (pick) {
+    if (pick === 'pf') return { own: 1, label: T('Public portfolio'), hint: T('Only your own photos are shown here. Tap to add or remove.'), back: href('/share'), has: function (id) { var i = D.imgById[id]; return !!(i && num(i.on_portfolio)); } };
+    var m = /^set:([a-z_]+)$/.exec(pick || '');
+    if (m && SET_PICKS[m[1]]) return { own: 1, label: T(SET_PICKS[m[1]]), hint: T('Tap one of your own photos.'), back: href('/share'), has: function (id) { return getSet(m[1]) === id; } };
+    return pickTargetPf(pick);
+  };
+  var pickPf = DO.pick;
+  DO.pick = function (el) {
+    var pick = el.dataset.pick, im = D.imgById[el.dataset.id];
+    if (pick === 'pf' && im) {
+      var on = !num(im.on_portfolio), keepY = window.scrollY;
+      var p = save(pfOps(im, on)); window.scrollTo(0, keepY); publish([im.id], on); return p;
+    }
+    var m = /^set:([a-z_]+)$/.exec(pick || '');
+    if (m && im) { ensureSettings(); return save([{ t: 'upsert', table: 'settings', row: { key: m[1], value: im.id } }], href('/share')); }
+    return pickPf(el);
+  };
+  // uploads from the "own photo" pickers are marked as your own
+  document.addEventListener('change', function (ev) {
+    var el = ev.target; if (!el.matches || !el.matches('input[data-upload^="own:"]')) return;
+    var pick = el.dataset.upload.slice(4), files = el.files, made = [];
+    uploadFiles(files, { is_own: '1' }, function (id) {
+      if (pick === 'pf') { made.push(id); var l = pfList(); return [{ t: 'upsert', table: 'images', row: { id: id, on_portfolio: '1', portfolio_order: String(l.length + 1) } }]; }
+      var m = /^set:([a-z_]+)$/.exec(pick); return m ? [{ t: 'upsert', table: 'settings', row: { key: m[1], value: id } }] : [];
+    }).then(function () { if (made.length) saveChain.then(function () { publish(made, true); }); });
+    el.value = '';
+  });
+
+  // Photo page: "On your website"
+  var imagePagePf = imagePage;
+  imagePage = function (id) {
+    var h = imagePagePf(id), im = D.imgById[id]; if (!im || ROLE() === 'view') return h;
+    var insp = isInsp(im), own = isOwn(im), bp = getSet('booking_photo_id') === im.id;
+    var row = function (name, on, title, sub, disabled) {
+      return '<div class="set-row' + (disabled ? ' is-off' : '') + '"><label class="set-text" for="web-' + name + '"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></label><span class="switch"><input type="checkbox" role="switch" id="web-' + name + '" name="' + name + '" value="1"' + (on ? ' checked' : '') + (disabled ? ' disabled' : '') + ' /><i aria-hidden="true"></i></span></div>';
+    };
+    var sec = '<section class="section web-panel"><h2>' + T('On your website') + '</h2><form data-act="img-web" data-id="' + esc(im.id) + '" class="set-group">' +
+      row('is_own', own, T('This is my own photo'), insp ? T('Saved from the internet, so it can never be your own.') : T('Photos you took yourself.'), insp) +
+      row('on_portfolio', own && num(im.on_portfolio), T('Show on my public portfolio'), T('It joins the one gallery on your website.'), !own) +
+      row('booking', own && bp, T('Use as my booking page photo'), T('The big photo clients see first.'), !own) + '</form>' +
+      '<p class="small muted">' + T('Only your own photos. Inspiration photos can never go public.') + '</p></section>';
+    var at = h.indexOf('<form data-act="image"');
+    return at >= 0 ? h.slice(0, at) + sec + h.slice(at) : h + sec;
+  };
+  ACT['img-web'] = function (fd, f) {
+    var im = D.imgById[f.dataset.id]; if (!im || isInsp(im)) return;
+    var own = fd.get('is_own') === '1', pf = own && fd.get('on_portfolio') === '1', bp = own && fd.get('booking') === '1';
+    var ops = [], row = { id: im.id };
+    if (own !== isOwn(im)) row.is_own = own ? '1' : '';
+    if (pf !== !!num(im.on_portfolio)) ops = ops.concat(pfOps(im, pf)); else if (!own && num(im.on_portfolio)) ops = ops.concat(pfOps(im, false));
+    if (Object.keys(row).length > 1) ops.unshift({ t: 'upsert', table: 'images', row: row });
+    ensureSettings();
+    var wasBp = getSet('booking_photo_id') === im.id;
+    if (bp && !wasBp) ops.push({ t: 'upsert', table: 'settings', row: { key: 'booking_photo_id', value: im.id } });
+    if (!bp && wasBp) ops.push({ t: 'upsert', table: 'settings', row: { key: 'booking_photo_id', value: '' } });
+    // a photo that is no longer yours leaves the looks too
+    if (!own) LOOK_KEYS.forEach(function (l) { if (getSet(l[0]) === im.id) ops.push({ t: 'upsert', table: 'settings', row: { key: l[0], value: '' } }); });
+    if (!ops.length) return;
+    var wasPf = !!num(im.on_portfolio), p = save(ops);
+    if (wasPf !== pf) publish([im.id], pf);
+    return p;
+  };
+  document.addEventListener('change', function (ev) { var f = ev.target.form; if (f && f.dataset.act === 'img-web') f.requestSubmit(); });
+
+  // Share page: booking photo, four looks, poses count, portfolio gallery with order
+  var sharePagePf = sharePage;
+  sharePage = function () {
+    var h = sharePagePf(), r = ROLE(); if (r === 'view') return h;
+    var slot = function (key, label, big) {
+      var im = setImg(key);
+      return '<a class="slot' + (big ? ' big' : '') + (im ? '' : ' empty') + '" href="' + href('/inspiration', { pick: 'set:' + key }) + '">' + (im ? '<img src="' + thumb(im, big ? 900 : 400) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<span>+ ' + T('Choose') + '</span>') +
+        '<b>' + esc(label) + '</b>' + (im ? '<span class="slot-c">' + T('change') + '</span>' : '') + '</a>';
+    };
+    var publicPoses = D.poses.filter(function (p) { return p.images.some(isOwn); }).length;
+    var looksSet = LOOK_KEYS.filter(function (l) { return setImg(l[0]); }).length;
+    var onBook = '<section class="panel share-on"><h2 class="pk-title">' + T('On your booking page') + '</h2><div class="share-on-grid">' + slot('booking_photo_id', T('Booking page photo'), 1) +
+      '<div><p class="eyebrow">' + T('Your four looks') + '</p><p class="small muted">' + T('One photo, edited by you four ways. Shown to clients only when all four are chosen.') + ' (' + looksSet + '/4)</p><div class="looks-grid">' +
+      LOOK_KEYS.map(function (l) { return slot(l[0], T(l[1])); }).join('') + '</div>' +
+      '<p class="small" style="margin-top:12px"><b>' + publicPoses + '</b> ' + T('poses clients can pick') + ' · ' + T('only poses with your own photo') + ' · <a href="' + href('/poses') + '">' + t('Poses') + ' ›</a></p></div></div></section>';
+    var list = pfList(), pfOn = getSet('portfolio_on') !== '0', pfUrl = CLIENT_URL.replace(/\/?$/, '/') + '?page=portfolio';
+    var pf = '<section class="panel share-pf"><div class="pk-bar"><div><h2 class="pk-title">' + T('Public portfolio') + '</h2><p class="small muted">' + T('One gallery') + ' · ' + list.length + ' ' + T('of your photos') + ' · ' + T('drag or use the arrows to change the order') + '</p></div>' +
+      '<form class="set-one" data-act="set-one" data-key="portfolio_on"><label class="pk-sw"><span class="switch"><input type="checkbox" role="switch" name="v" value="1"' + (pfOn ? ' checked' : '') + ' aria-label="' + T('Portfolio page is public') + '" /><i aria-hidden="true"></i></span><span>' + (pfOn ? T('On') : T('Off')) + '</span></label></form></div>' +
+      (list.length ? '<ol class="pf-order">' + list.map(function (i, n) {
+        return '<li draggable="true" data-pf="' + esc(i.id) + '"><img src="' + thumb(i, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" /><span class="pf-n">' + (n + 1) + '</span><span class="pf-tools">' +
+          (n ? '<button type="button" data-pfmove="-1" aria-label="' + T('Move earlier') + '">‹</button>' : '') + (n < list.length - 1 ? '<button type="button" data-pfmove="1" aria-label="' + T('Move later') + '">›</button>' : '') +
+          '<button type="button" data-pfout="1" aria-label="' + T('Remove from portfolio') + '">×</button></span></li>';
+      }).join('') + '</ol>' : '<p class="muted">' + T('No photos on your portfolio yet.') + '</p>') +
+      '<div class="btn-row"><a class="btn btn-sm btn-primary" href="' + href('/inspiration', { pick: 'pf' }) + '">+ ' + T('Add photos') + '</a><button type="button" class="btn btn-sm" data-copy-url="' + esc(pfUrl) + '">' + T('Copy portfolio link') + '</button>' +
+      '<a class="btn btn-sm btn-ghost" href="' + esc(pfUrl) + '" target="_blank" rel="noopener">' + T('Open website') + ' ↗</a></div></section>';
+    var at = h.indexOf('<div class="share-links">');
+    return at >= 0 ? h.slice(0, at) + onBook + pf + h.slice(at) : h + onBook + pf;
+  };
+  function pfReorder(ids) {
+    var ops = ids.map(function (id, n) { return { t: 'upsert', table: 'images', row: { id: id, portfolio_order: String(n + 1) } }; })
+      .filter(function (op) { var i = D.imgById[op.row.id]; return i && String(i.portfolio_order) !== op.row.portfolio_order; });
+    if (ops.length) { var keepY = window.scrollY; save(ops); window.scrollTo(0, keepY); }
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-pfmove],[data-pfout],[data-copy-url]'); if (!b) return;
+    if (b.dataset.copyUrl) { var u = b.dataset.copyUrl; (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast(T('Link copied')); }, function () { prompt(T('Copy link'), u); }); return; }
+    var li = b.closest('[data-pf]'), ids = pfList().map(function (i) { return i.id; }), at = ids.indexOf(li.dataset.pf);
+    if (b.dataset.pfout) { if (!armed(b)) return; var im = D.imgById[li.dataset.pf]; save(pfOps(im, false)); publish([im.id], false); return; }
+    var to = at + Number(b.dataset.pfmove); if (to < 0 || to >= ids.length) return;
+    ids.splice(to, 0, ids.splice(at, 1)[0]); pfReorder(ids);
+  });
+  var dragId = null;
+  document.addEventListener('dragstart', function (ev) { var li = ev.target.closest && ev.target.closest('[data-pf]'); if (!li) return; dragId = li.dataset.pf; ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', dragId); } catch (e) { } li.classList.add('is-drag'); });
+  document.addEventListener('dragover', function (ev) { if (dragId && ev.target.closest && ev.target.closest('[data-pf]')) ev.preventDefault(); });
+  document.addEventListener('drop', function (ev) {
+    var li = ev.target.closest && ev.target.closest('[data-pf]'); if (!dragId || !li) return; ev.preventDefault();
+    var ids = pfList().map(function (i) { return i.id; }), from = ids.indexOf(dragId), to = ids.indexOf(li.dataset.pf); dragId = null;
+    if (from < 0 || to < 0 || from === to) { route(); return; }
+    ids.splice(to, 0, ids.splice(from, 1)[0]); pfReorder(ids);
+  });
+  document.addEventListener('dragend', function () { if (dragId) { dragId = null; route(); } });
+
+  // Keep a small copy of the booking photo for the sign-in screen (shown before anyone signs in).
+  function cacheSigninPhoto() {
+    try {
+      var im = setImg('booking_photo_id'), key = im ? im.id : '';
+      if (localStorage.getItem('phka_signin_for') === key) return;
+      if (!key) { localStorage.removeItem('phka_signin_img'); localStorage.setItem('phka_signin_for', ''); return; }
+      window.PhkaApi.call('photo', [im.thumb_file_id || im.large_file_id, 600]).then(function (data) {
+        try { if (data && data.length < 400000) { localStorage.setItem('phka_signin_img', data); localStorage.setItem('phka_signin_for', key); } } catch (e) { }
+      }).catch(function () { });
+    } catch (e) { }
+  }
+  window.addEventListener('hashchange', function () { if (D) setTimeout(cacheSigninPhoto, 1500); });
+  setTimeout(function () { if (D) cacheSigninPhoto(); }, 4000);
+
+  Object.assign(KM2, {
+    'Public portfolio': 'ស្នាដៃសាធារណៈ', 'Only your own photos are shown here. Tap to add or remove.': 'បង្ហាញតែរូបផ្ទាល់ខ្លួនរបស់អ្នក។ ចុចដើម្បីបន្ថែម ឬដកចេញ។',
+    'Tap one of your own photos.': 'ចុចលើរូបផ្ទាល់ខ្លួនមួយ។', 'Upload my photos': 'បញ្ចូលរូបរបស់ខ្ញុំ', 'Booking page photo': 'រូបទំព័រកក់',
+    'Look: Clean & bright': 'ស្ទីល៖ ភ្លឺស្អាត', 'Look: Natural': 'ស្ទីល៖ ធម្មជាតិ', 'Look: Film': 'ស្ទីល៖ បែបហ្វីល', 'Look: Golden': 'ស្ទីល៖ ពណ៌មាស',
+    'Some photos were not made public because they are not marked as your own.': 'រូបខ្លះមិនត្រូវបានដាក់ជាសាធារណៈ ព្រោះមិនបានសម្គាល់ថាជារូបរបស់អ្នក។',
+    'Website photos not updated': 'រូបលើគេហទំព័រមិនបានកែប្រែ', 'On your website': 'នៅលើគេហទំព័ររបស់អ្នក', 'This is my own photo': 'នេះជារូបរបស់ខ្ញុំផ្ទាល់',
+    'Saved from the internet, so it can never be your own.': 'រក្សាទុកពីអ៊ីនធឺណិត ដូច្នេះមិនអាចជារូបរបស់អ្នកបានទេ។', 'Photos you took yourself.': 'រូបដែលអ្នកថតដោយខ្លួនឯង។',
+    'Show on my public portfolio': 'បង្ហាញនៅលើស្នាដៃសាធារណៈ', 'It joins the one gallery on your website.': 'វាចូលទៅក្នុងវិចិត្រសាលតែមួយនៅលើគេហទំព័ររបស់អ្នក។',
+    'Use as my booking page photo': 'ប្រើជារូបទំព័រកក់', 'The big photo clients see first.': 'រូបធំដែលអតិថិជនឃើញមុនគេ។',
+    'Only your own photos. Inspiration photos can never go public.': 'មានតែរូបរបស់អ្នកផ្ទាល់។ រូបគំនិតពីគេមិនអាចដាក់សាធារណៈបានទេ។',
+    'Choose': 'ជ្រើស', 'change': 'ប្ដូរ', 'On your booking page': 'នៅលើទំព័រកក់របស់អ្នក', 'Your four looks': 'ស្ទីលទាំងបួនរបស់អ្នក',
+    'One photo, edited by you four ways. Shown to clients only when all four are chosen.': 'រូបមួយ ដែលអ្នកកែបួនបែប។ បង្ហាញដល់អតិថិជន តែពេលជ្រើសគ្រប់ទាំងបួន។',
+    'poses clients can pick': 'ប៉ូសដែលអតិថិជនអាចជ្រើស', 'only poses with your own photo': 'តែប៉ូសដែលមានរូបរបស់អ្នក', 'One gallery': 'វិចិត្រសាលតែមួយ', 'of your photos': 'រូបរបស់អ្នក',
+    'drag or use the arrows to change the order': 'អូស ឬប្រើព្រួញ ដើម្បីប្ដូរលំដាប់', 'Off': 'បិទ', 'Move earlier': 'ទៅមុន', 'Move later': 'ទៅក្រោយ', 'Remove from portfolio': 'ដកចេញពីស្នាដៃ',
+    'No photos on your portfolio yet.': 'មិនទាន់មានរូបនៅលើស្នាដៃ។', 'Add photos': 'បន្ថែមរូប', 'Copy portfolio link': 'ចម្លងតំណស្នាដៃ', 'Open website': 'បើកគេហទំព័រ'
+  });
+
+  // ---------- Step 7: delivery steps from the package + client gallery link ----------
+  function pkFeatVal(pk, re) {
+    if (!pk) return '';
+    var f = (D.package_features || []).filter(function (x) { return x.event_id === pk.event_id && (x.service || 'photo') === (pk.service || 'photo') && re.test(x.feature); })[0];
+    var v = f ? String(f['v' + (num(pk.tier) || 1)] || '').trim() : '';
+    return v === '—' || v === '-' ? '' : v;
+  }
+  function daysIn(text) {
+    var t = String(text || '').toLowerCase(), m;
+    if (/same day/.test(t)) return 0;
+    if ((m = /(\d+)\s*hour/.exec(t))) return Math.ceil(Number(m[1]) / 24);
+    if ((m = /(\d+)\s*day/.exec(t))) return Number(m[1]);
+    if ((m = /(\d+)\s*week/.exec(t))) return Number(m[1]) * 7;
+    return null;
+  }
+  function monthsIn(text) {
+    var t = String(text || '').toLowerCase(), m;
+    if ((m = /(\d+)\s*month/.exec(t))) return Number(m[1]);
+    if ((m = /(\d+)\s*year/.exec(t))) return Number(m[1]) * 12;
+    if (/year/.test(t)) return 12;
+    return null;
+  }
+  function addMonths(iso, n) { var d = new Date(iso + 'T12:00:00'); if (isNaN(d)) return ''; d.setMonth(d.getMonth() + n); return d.toISOString().slice(0, 10); }
+  function normPhone(p) { var d = String(p || '').replace(/\D/g, ''); if (d.indexOf('855') === 0) d = '0' + d.slice(3); if (d && d.charAt(0) !== '0') d = '0' + d; return d; }
+  function newToken() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', s = ''; var r = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(12)) : null; for (var i = 0; i < 12; i++) s += a[(r ? r[i] : Math.floor(Math.random() * 256)) % a.length]; return s; }
+  function jobPk(j) { return j && (D.packages || []).filter(function (p) { return p.id === j.package_id; })[0]; }
+  // Fields saved with a job: package, phone, gallery link, due dates from the package.
+  function deliveryFields(old, pkId, phone, date, dueTyped) {
+    var pk = (D.packages || []).filter(function (p) { return p.id === pkId; })[0], out = { package_id: pk ? pk.id : '', service: pk ? pk.service || 'photo' : (old && old.service) || '', phone: normPhone(phone) };
+    out.gallery_token = old && old.gallery_token || newToken();
+    if (!old || old.allow_downloads === '' || old.allow_downloads == null) out.allow_downloads = '1';
+    if (!old || old.allow_favs === '' || old.allow_favs == null) out.allow_favs = '1';
+    if (isDate(date)) {
+      var sn = daysIn(pkFeatVal(pk, /sneak/i)), fu = daysIn(pkFeatVal(pk, /full delivery|^delivery/i)), vi = pk && pk.service !== 'photo' ? daysIn(pkFeatVal(pk, /^delivery/i)) : null;
+      out.sneak_due = sn != null ? addDays(date, sn) : '';
+      out.full_due = dueTyped || (fu != null ? addDays(date, fu) : addDays(date, 30));
+      out.video_due = vi != null ? addDays(date, vi) : '';
+      out.delivery_due = out.full_due;
+      if (!old || !old.gallery_open_until) { var mo = monthsIn(pkFeatVal(pk, /gallery/i)); out.gallery_open_until = addMonths(date, mo || 6); }
+    }
+    return out;
+  }
+  var STAGE_NAMES = { sneak: ['Sneak peek', 'រូបមើលមុន'], full: ['Full gallery', 'វិចិត្រសាលពេញ'], video: ['Video', 'វីដេអូ'], prints: ['Prints', 'រូបបោះពុម្ព'], originals: ['All original photos', 'រូបដើមទាំងអស់'] };
+  function stageName(k) { var n = STAGE_NAMES[k]; return n ? (km() ? n[1] : n[0]) : k; }
+  function jobStages(j) {
+    var pk = jobPk(j), svc = (pk && pk.service) || j.service || 'photo', out = [];
+    var sn = pkFeatVal(pk, /sneak/i); if (sn) out.push({ key: 'sneak', what: sn, due: j.sneak_due });
+    out.push({ key: 'full', what: pkFeatVal(pk, /edited photos/i), due: j.full_due || j.delivery_due });
+    if (svc !== 'photo') out.push({ key: 'video', what: pkFeatVal(pk, /highlight|film/i), due: j.video_due });
+    var pr = pkFeatVal(pk, /print|album/i); if (pr) out.push({ key: 'prints', what: pr });
+    if (pkFeatVal(pk, /original/i)) out.push({ key: 'originals', what: '' });
+    return out;
+  }
+  function jobImages(j, stage) { return D.activeImages.filter(function (i) { return i.job_id === j.id && (!stage || (i.delivery_stage || 'full') === stage); }).sort(function (a, b) { return String(a.created_at).localeCompare(String(b.created_at)); }); }
+  function jobFavs(j) { return (D.job_favs || []).filter(function (f) { return f.job_id === j.id; }); }
+  function galleryUrl(j) { return CLIENT_URL.replace(/\/?$/, '/') + '?g=' + encodeURIComponent(j.gallery_token || ''); }
+  function firstName(j) { return String(j.client_name || '').trim().split(/\s+/)[0] || ''; }
+  function shareMsg(j, stage) {
+    var n = firstName(j), u = galleryUrl(j);
+    if (km()) return 'សួស្ដី ' + n + '! ' + (stage === 'sneak' ? 'រូបមើលមុនរបស់អ្នករួចរាល់ហើយ!' : 'រូបថតរបស់អ្នករួចរាល់ហើយ!') + ' បើក ' + u + ' ហើយចូលដោយលេខទូរស័ព្ទរបស់អ្នក។' + (stage === 'sneak' ? ' អ្នកអាចបង្ហោះវាថ្ងៃនេះបាន។' : '');
+    return 'Hi ' + n + ', ' + (stage === 'sneak' ? 'your sneak peek is ready!' : 'your photos are ready!') + ' Open ' + u + ' and sign in with your phone number.' + (stage === 'sneak' ? ' You can post them today.' : '');
+  }
+  function fmtDate(iso) { if (!isDate(iso)) return ''; var d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + (km() ? MON_KM : MON_EN)[d.getMonth()]; }
+
+  function deliveryPage(id) {
+    var j = jobsAll().filter(function (x) { return x.id === id; })[0];
+    if (!j) return '<h1>' + T('Job not found') + '</h1><p><a class="btn" href="#/clients?tab=jobs">' + T('Back to jobs') + '</a></p>';
+    var ev = D.evById[j.event_id], pk = jobPk(j), view = ROLE() === 'view';
+    var head = '<a class="back-link" href="' + href('/clients', { tab: 'jobs' }) + '">← ' + T('Clients') + '</a>' +
+      '<div class="page-head dl-head"><div><h1>' + esc(firstName(j) || T('Job')) + ' · <em>' + T('Delivery') + '</em></h1><p class="lede">' + (km() ? '' : '<span class="km">ការប្រគល់រូបថត</span> · ') +
+      esc([ev ? evName(ev) : j.event_name, fmtDate(j.shoot_date), j.place, pk ? pkName(pk) + ' · ' + svcLabel(pk.service) : ''].filter(Boolean).join(' · ')) + '</p></div>' +
+      '<div class="btn-row"><a class="btn btn-sm" href="#/j/' + esc(j.id) + '">✎ ' + T('Edit job') + '</a>' + (j.gallery_token ? '<a class="btn btn-sm btn-primary" href="' + esc(galleryUrl(j)) + '" target="_blank" rel="noopener">' + T('Open client view') + ' ↗</a>' : '') + '</div></div>';
+    if (!j.gallery_token) return head + '<div class="empty-card"><p>' + T('Save the job once to make its gallery link.') + '</p><a class="btn btn-sm" href="#/j/' + esc(j.id) + '">' + T('Edit job') + '</a></div>';
+    var favs = jobFavs(j), steps = jobStages(j);
+    var stepHtml = steps.map(function (st, n) {
+      var head2 = '<div class="dl-step-h"><span class="dl-n">' + (n + 1) + '</span><div><h2>' + esc(stageName(st.key)) + '</h2><p class="muted small">' + esc([st.what, st.due ? T('due') + ' ' + fmtDate(st.due) : ''].filter(Boolean).join(' · ')) + '</p></div>';
+      if (st.key === 'sneak' || st.key === 'full') {
+        var imgs = jobImages(j, st.key), target = /(\d+)\+?/.exec(st.what || ''), goal = target ? Number(target[1]) : 0;
+        return '<section class="panel dl-step">' + head2 + '<span class="dl-count">' + imgs.length + (goal ? ' ' + T('of') + ' ' + goal : '') + '</span></div>' +
+          (goal ? '<div class="setup-bar"><i style="width:' + Math.min(100, Math.round(imgs.length / goal * 100)) + '%"></i></div>' : '') +
+          '<div class="dl-grid">' + imgs.map(function (i) {
+            return '<figure><a href="' + href('/i/' + i.id) + '"><img src="' + thumb(i, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" /></a>' + (favs.some(function (f) { return f.image_id === i.id; }) ? '<span class="dl-fav" title="' + T('Client favourite') + '">♥</span>' : '') +
+              (view ? '' : '<button type="button" class="pk-x" data-dl-del="' + esc(i.id) + '" aria-label="' + T('Remove') + '">×</button>') + '</figure>';
+          }).join('') + (view ? '' : '<label class="dl-add">+ ' + T('Add') + '<input type="file" accept="image/*" multiple hidden data-upload="job:' + esc(j.id) + ':' + st.key + '" /></label>') + '</div>' +
+          (imgs.length ? '<div class="btn-row"><a class="btn btn-sm btn-primary" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(galleryUrl(j)) + '&text=' + encodeURIComponent(shareMsg(j, st.key).replace(galleryUrl(j), '').replace(/\s+/g, ' ')) + '">' + T('Share') + ' ' + esc(stageName(st.key).toLowerCase()) + '</a></div>' : '') + '</section>';
+      }
+      if (st.key === 'video') return '<section class="panel dl-step">' + head2 + '</div><form data-act="job-field" data-id="' + esc(j.id) + '" class="dl-link"><input name="video_link" value="' + esc(j.video_link || '') + '" placeholder="' + T('YouTube (unlisted) or Google Drive link') + '" aria-label="' + T('Video link') + '"' + (view ? ' disabled' : '') + ' />' + (view ? '' : '<button class="btn btn-sm">' + t('Save') + '</button>') + '</form></section>';
+      if (st.key === 'prints') return '<section class="panel dl-step">' + head2 + '<span class="dl-count">' + favs.length + ' ' + T('picked') + '</span></div><p class="muted small">' + (favs.length ? T('Their favourites are marked ♥ above.') : T('Waiting for the client to tap ♥ on their favourites.')) + '</p></section>';
+      return '<section class="panel dl-step">' + head2 + '</div><p class="muted small">' + T('Included · share a Google Drive folder link') + '</p><form data-act="job-field" data-id="' + esc(j.id) + '" class="dl-link"><input name="originals_link" value="' + esc(j.originals_link || '') + '" placeholder="https://drive.google.com/…" aria-label="' + T('Originals link') + '"' + (view ? ' disabled' : '') + ' />' + (view ? '' : '<button class="btn btn-sm">' + t('Save') + '</button>') + '</form></section>';
+    }).join('');
+    var note = '<p class="small muted dl-note">' + (pk ? T('These steps come from the package. A package without a sneak peek has no sneak peek step; video packages add a Video step.') : T('No package on this job, so only the full gallery shows. Choose a package in Edit job to add steps.')) + '</p>';
+    var sneakReady = jobImages(j, 'sneak').length && !jobImages(j, 'full').length, msg = shareMsg(j, sneakReady ? 'sneak' : 'full');
+    var tg = 'https://t.me/share/url?url=' + encodeURIComponent(galleryUrl(j)) + '&text=' + encodeURIComponent(msg.replace(galleryUrl(j), '').replace(/\s+/g, ' '));
+    var share = '<section class="panel dl-share"><h2 class="pk-title">' + T('Share with') + ' ' + esc(firstName(j)) + '</h2><p class="muted small">' + T('They sign in with the phone number they booked with.') + '</p>' +
+      '<dl class="dl-facts"><div><dt>' + T('Gallery link') + '</dt><dd><span class="dl-url">' + esc(galleryUrl(j)) + '</span><button type="button" class="btn btn-sm" data-copy-url="' + esc(galleryUrl(j)) + '">' + T('Copy') + '</button></dd></div>' +
+      '<div><dt>' + T('Phone number') + '</dt><dd>' + (j.phone ? esc(j.phone) : '<span class="warn">' + T('Missing — add it in Edit job') + '</span>') + '</dd></div></dl>' +
+      '<p class="dl-msg">' + esc(msg) + '</p><div class="btn-row"><a class="btn btn-sm btn-primary" href="' + tg + '" target="_blank" rel="noopener">' + T('Send on Telegram') + '</a><button type="button" class="btn btn-sm" data-copy-url="' + esc(msg) + '">' + T('Copy message') + '</button></div></section>';
+    var opened = num(j.opened_count) || 0;
+    var settings = '<section class="panel dl-set"><h2 class="pk-title">' + T('Gallery settings') + '</h2><form data-act="job-gallery" data-id="' + esc(j.id) + '" class="set-group">' +
+      '<div class="set-row"><label class="set-text" for="g-until"><b>' + T('Open until') + '</b><span>' + T('After this date the client sees a friendly “closed” page.') + '</span></label><input type="date" id="g-until" name="gallery_open_until" value="' + esc(j.gallery_open_until || '') + '"' + (view ? ' disabled' : '') + ' /></div>' +
+      switchRowJ('allow_downloads', T('Allow downloads'), '', j.allow_downloads !== '0', view) + switchRowJ('allow_favs', T('Client can pick favourites'), T('Used for their prints.'), j.allow_favs !== '0', view) +
+      '<div class="set-row"><label class="set-text" for="g-zip"><b>' + T('“Download all” link') + '</b><span>' + T('Optional: a zip file in your Google Drive.') + '</span></label><input id="g-zip" name="zip_link" value="' + esc(j.zip_link || '') + '" placeholder="https://drive.google.com/…"' + (view ? ' disabled' : '') + ' /></div>' +
+      (view ? '' : '<div class="btn-row"><button class="btn btn-sm btn-primary">' + t('Save') + '</button></div>') + '</form>' +
+      '<p class="small muted">' + esc(firstName(j)) + ' ' + T('opened it') + ' · ' + opened + ' ' + (opened === 1 ? T('time') : T('times')) + ' · ' + favs.length + ' ' + T('favourites') + (j.last_opened ? ' · ' + T('last') + ' ' + esc(ago(j.last_opened)) : '') + '</p></section>';
+    var pfNote = '<p class="small muted dl-note">' + T('Want a client photo on your portfolio? Ask the client first, then open the photo in Photos and switch on “Show on my public portfolio”.') + '</p>';
+    return head + '<div class="dl-cols"><div>' + stepHtml + note + pfNote + '</div><div>' + share + settings + '</div></div>';
+  }
+  function switchRowJ(name, title, sub, on, dis) {
+    return '<div class="set-row"><label class="set-text" for="g-' + name + '"><b>' + esc(title) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</label><span class="switch"><input type="checkbox" role="switch" id="g-' + name + '" name="' + name + '" value="1"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + ' /><i aria-hidden="true"></i></span></div>';
+  }
+  ACT['job-field'] = function (fd, f) {
+    var row = { id: f.dataset.id, updated_at: new Date().toISOString() };
+    ['video_link', 'originals_link'].forEach(function (k) { if (fd.has(k)) row[k] = String(fd.get(k) || '').trim(); });
+    return save([{ t: 'upsert', table: 'jobs', row: row }]);
+  };
+  ACT['job-gallery'] = function (fd, f) {
+    var until = String(fd.get('gallery_open_until') || ''), zip = String(fd.get('zip_link') || '').trim();
+    return save([{ t: 'upsert', table: 'jobs', row: { id: f.dataset.id, gallery_open_until: isDate(until) ? until : '', allow_downloads: fd.get('allow_downloads') === '1' ? '1' : '0', allow_favs: fd.get('allow_favs') === '1' ? '1' : '0', zip_link: zip, updated_at: new Date().toISOString() } }]);
+  };
+  // delivery uploads: your own photos, kept out of the Photos library and pickers
+  document.addEventListener('change', function (ev) {
+    var el = ev.target; if (!el.matches || !el.matches('input[data-upload^="job:"]')) return;
+    var m = /^job:([^:]+):(sneak|full)$/.exec(el.dataset.upload), files = el.files; if (!m) return;
+    uploadFiles(files, { is_own: '1', job_id: m[1], delivery_stage: m[2] }); el.value = '';
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-dl-del]'); if (!b) return;
+    if (!armed(b)) return;
+    save([{ t: 'upsert', table: 'images', row: { id: b.dataset.dlDel, status: 'archived' } }]);
+  });
+
+  Object.assign(KM2, {
+    'No package (custom)': 'គ្មានកញ្ចប់ (ផ្ទាល់ខ្លួន)', 'Phone for their photos': 'លេខទូរស័ព្ទសម្រាប់រូបថតរបស់គេ', 'They open their photos with this number.': 'គេបើករូបថតដោយលេខនេះ។',
+    'Delivery steps and due dates come from the package.': 'ជំហានប្រគល់ និងថ្ងៃកំណត់ មកពីកញ្ចប់។', 'Delivery': 'ការប្រគល់', 'Edit job': 'កែការងារ', 'Open client view': 'មើលដូចអតិថិជន',
+    'Save the job once to make its gallery link.': 'រក្សាទុកការងារម្ដង ដើម្បីបង្កើតតំណវិចិត្រសាល។', 'due': 'កំណត់', 'Client favourite': 'អតិថិជនចូលចិត្ត', 'Remove': 'ដកចេញ', 'Add': 'បន្ថែម', 'Share': 'ចែករំលែក',
+    'YouTube (unlisted) or Google Drive link': 'តំណ YouTube (មិនសាធារណៈ) ឬ Google Drive', 'Video link': 'តំណវីដេអូ', 'picked': 'បានជ្រើស', 'Their favourites are marked ♥ above.': 'រូបដែលគេចូលចិត្តមានសញ្ញា ♥ ខាងលើ។',
+    'Waiting for the client to tap ♥ on their favourites.': 'កំពុងរង់ចាំអតិថិជនចុច ♥ លើរូបដែលចូលចិត្ត។', 'Included · share a Google Drive folder link': 'រួមបញ្ចូល · ចែករំលែកតំណថត Google Drive', 'Originals link': 'តំណរូបដើម',
+    'These steps come from the package. A package without a sneak peek has no sneak peek step; video packages add a Video step.': 'ជំហានទាំងនេះមកពីកញ្ចប់។ កញ្ចប់ដែលគ្មានរូបមើលមុន មិនមានជំហាននោះទេ។ កញ្ចប់វីដេអូបន្ថែមជំហានវីដេអូ។',
+    'No package on this job, so only the full gallery shows. Choose a package in Edit job to add steps.': 'ការងារនេះគ្មានកញ្ចប់ ដូច្នេះមានតែវិចិត្រសាលពេញ។ ជ្រើសកញ្ចប់ក្នុង កែការងារ ដើម្បីបន្ថែមជំហាន។',
+    'Share with': 'ចែករំលែកជាមួយ', 'They sign in with the phone number they booked with.': 'គេចូលដោយលេខទូរស័ព្ទដែលគេបានកក់។', 'Gallery link': 'តំណវិចិត្រសាល', 'Phone number': 'លេខទូរស័ព្ទ',
+    'Missing — add it in Edit job': 'មិនទាន់មាន — បន្ថែមក្នុង កែការងារ', 'Send on Telegram': 'ផ្ញើតាម Telegram', 'Copy message': 'ចម្លងសារ', 'Gallery settings': 'ការកំណត់វិចិត្រសាល', 'Open until': 'បើករហូតដល់',
+    'After this date the client sees a friendly “closed” page.': 'ក្រោយថ្ងៃនេះ អតិថិជនឃើញទំព័រ “បិទ”។', 'Allow downloads': 'អនុញ្ញាតទាញយក', 'Client can pick favourites': 'អតិថិជនអាចជ្រើសរូបចូលចិត្ត', 'Used for their prints.': 'ប្រើសម្រាប់រូបបោះពុម្ព។',
+    '“Download all” link': 'តំណ “ទាញយកទាំងអស់”', 'Optional: a zip file in your Google Drive.': 'មិនចាំបាច់៖ ឯកសារ zip ក្នុង Google Drive របស់អ្នក។', 'opened it': 'បានបើក', 'time': 'ដង', 'times': 'ដង', 'favourites': 'រូបចូលចិត្ត', 'last': 'ចុងក្រោយ',
+    'Want a client photo on your portfolio? Ask the client first, then open the photo in Photos and switch on “Show on my public portfolio”.': 'ចង់ដាក់រូបអតិថិជនលើស្នាដៃ? សុំការអនុញ្ញាតពីអតិថិជនជាមុនសិន បន្ទាប់មកបើករូបក្នុង រូបថត ហើយបើក “បង្ហាញនៅលើស្នាដៃសាធារណៈ”។',
+    'Photos & delivery': 'រូបថត និងការប្រគល់'
+  });
+
+  // ---------- Step 8: shoot mode — moment list, big pose photo, Got it, pose strip ----------
+  shoot = function (slug, q) {
+    var e = D.evBySlug[slug]; if (!e) return notFound();
+    var moments = []; timeline(e).forEach(function (g) { g.blocks.forEach(function (b) { moments.push({ b: b, day: P(g.day, 'title') }); }); });
+    var back = href('/e/' + e.slug);
+    if (!moments.length) return eventPage(slug, {});
+    var i = Math.min(Math.max(0, num(q.m) || 0), moments.length - 1), m = moments[i].b;
+    var poses = m.poses || [], pi = Math.min(Math.max(0, num(q.p) || 0), Math.max(0, poses.length - 1)), pose = poses[pi];
+    var K = km();
+    var L = K ? { exit: 'ចាកចេញពីម៉ូដថត', moment: 'ពេលវេលា', of: 'នៃ', now: 'ឥឡូវ', left: 'នាទីនៅសល់', min: 'នាទី', until: 'រហូតដល់', list: 'ពេលវេលាថ្ងៃនេះ', pose: 'ប៉ូស', yours: 'រូបរបស់អ្នក', ref: 'រូបគំរូ',
+        prev: 'មុន', next: 'បន្ទាប់', got: 'បានហើយ', gotOn: 'បានហើយ ✓', noPose: 'មិនទាន់មានប៉ូសសម្រាប់ពេលនេះ។', addRef: 'មិនទាន់មានរូប', shots: 'រូបដែលត្រូវថត', tip: 'គន្លឹះ', must: 'ត្រូវតែមាន',
+        done: 'សម្គាល់ពេលនេះថារួច', undone: 'ពេលនេះរួចហើយ ✓', end: 'បញ្ចប់' }
+      : { exit: 'Exit shoot mode', moment: 'Moment', of: 'of', now: 'Now', left: 'min left', min: 'min', until: 'until', list: 'Today’s moments', pose: 'Pose', yours: 'your photo', ref: 'reference',
+        prev: 'Prev', next: 'Next', got: 'Got it', gotOn: 'Got it ✓', noPose: 'No poses linked to this moment yet.', addRef: 'No photo yet', shots: 'Shots to get', tip: 'Tip', must: 'Must-have',
+        done: 'Mark moment done', undone: 'Moment done ✓', end: 'End' };
+    var state = {}; try { state = JSON.parse(localStorage.getItem('phka-shots:' + e.slug) || '{}'); } catch (x) { }
+    var go = function (n, p) { var o = { m: n }; if (p) o.p = p; return href('/e/' + e.slug + '/shoot', o); };
+    // time: "Now" + minutes left only while this moment is happening on the shoot day
+    var end = endTime(m.start_time, m.duration_min), timeLine = '', pct = (i + 1) / moments.length * 100, isNow = false;
+    var nowD = new Date(), hhmm = ('0' + nowD.getHours()).slice(-2) + ':' + ('0' + nowD.getMinutes()).slice(-2);
+    if (/^\d{1,2}:\d{2}$/.test(m.start_time || '') && end && hhmm >= m.start_time.padStart(5, '0') && hhmm < end) {
+      var mins = function (t2) { var a = t2.split(':').map(Number); return a[0] * 60 + a[1]; }, left = mins(end) - mins(hhmm);
+      isNow = true; pct = Math.max(0, Math.min(100, (1 - left / m.duration_min) * 100)); timeLine = left + ' ' + L.of + ' ' + m.duration_min + ' ' + L.left;
+    } else if (m.duration_min) timeLine = dur(m.duration_min) + (end ? ' · ' + L.until + ' ' + end : '');
+    var ownImg = function (p) { var own = p.images.filter(function (im) { return typeof isOwn === 'function' && isOwn(im); })[0]; return own || p.cover; };
+    var shotsText = P(m, 'shots');
+    var shots = (shotsText.indexOf('\n') >= 0 || shotsText.indexOf(' / ') >= 0 ? shotsText.split(/\n| \/ /) : shotsText.split(/[,;،]\s*/)).map(function (s) { return s.replace(/^[-•*]\s*/, '').trim(); }).filter(Boolean).slice(0, 12);
+    // swipe and Next follow the poses first, then the next moment
+    var nextUrl = pose && pi < poses.length - 1 ? go(i, pi + 1) : i < moments.length - 1 ? go(i + 1) : '';
+    var prevUrl = pose && pi > 0 ? go(i, pi - 1) : i > 0 ? go(i - 1, Math.max(0, (moments[i - 1].b.poses || []).length - 1)) : '';
+    document.body.classList.add('is-shoot');
+    pendingKey = 'phka-shots:' + e.slug;
+    var list = '<aside class="s-list"><p class="s-label">' + L.list + '</p><ol>' + moments.map(function (x, n) {
+      return '<li class="' + (n === i ? 'cur' : '') + (state[x.b.id] ? ' done' : '') + '"><a href="' + go(n) + '"><span class="t">' + esc(x.b.start_time || '—') + '</span><span class="n">' + esc(P(x.b, 'title')) + '</span>' + (state[x.b.id] ? '<span class="ok">✓</span>' : '') + '</a></li>';
+    }).join('') + '</ol></aside>';
+    var poseHtml = pose ? (function () {
+      var im = ownImg(pose), mine = im && typeof isOwn === 'function' && isOwn(im), got = !!state['pose:' + m.id + ':' + pose.id];
+      return '<figure class="s-hero">' + (im ? '<img src="' + img(im.large_file_id || im.thumb_file_id, 1400) + '" alt="" referrerpolicy="no-referrer" />' : '<span class="s-noimg">' + L.addRef + '</span>') +
+        '<figcaption class="s-chip">' + L.pose + ' ' + (pi + 1) + ' ' + L.of + ' ' + poses.length + (im ? ' · ' + (mine ? L.yours : L.ref) : '') + '</figcaption></figure>' +
+        '<div class="s-pose-t"><h2><a href="' + href('/p/' + pose.slug) + '">' + esc(P(pose, 'name')) + '</a></h2>' + ((pose.lens_angle || pose.what_to_say) ? '<p>' + esc([P(pose, 'lens_angle'), P(pose, 'what_to_say')].filter(Boolean).join(' · ')) + '</p>' : '') + '</div>' +
+        '<div class="s-ctl">' + (prevUrl ? '<a class="s-btn" href="' + prevUrl + '">‹ ' + L.prev + '</a>' : '<span class="s-btn is-off">‹ ' + L.prev + '</span>') +
+        '<button type="button" class="s-got' + (got ? ' on' : '') + '" id="gotit" data-k="pose:' + esc(m.id) + ':' + esc(pose.id) + '" data-on="' + L.gotOn + '" data-off="✓ ' + L.got + '">' + (got ? L.gotOn : '✓ ' + L.got) + '</button>' +
+        (nextUrl ? '<a class="s-btn" href="' + nextUrl + '">' + L.next + ' ›</a>' : '<a class="s-btn" href="' + back + '">' + L.end + ' ›</a>') + '</div>' +
+        '<div class="s-strip">' + poses.map(function (p, n) {
+          var t2 = ownImg(p), g2 = !!state['pose:' + m.id + ':' + p.id];
+          return '<a class="' + (n === pi ? 'cur' : '') + (g2 ? ' got' : '') + '" href="' + go(i, n) + '" aria-label="' + esc(P(p, 'name')) + '">' + (t2 ? '<img src="' + img(t2.thumb_file_id || t2.large_file_id, 300) + '" alt="" referrerpolicy="no-referrer" />' : '<span>' + (n + 1) + '</span>') + (g2 ? '<i>✓</i>' : '') + '</a>';
+        }).join('') + '</div>';
+    })() : '<p class="s-empty">' + L.noPose + '</p>';
+    return '<div class="shoot v2" lang="' + lang + '" data-block="' + esc(m.id) + '" data-prev="' + prevUrl + '" data-next="' + nextUrl + '">' +
+      '<header class="s-top"><a class="s-exit" href="' + back + '">✕ ' + L.exit + '</a><span class="s-event">' + esc(evName(e)) + '</span><span class="s-count">' + L.moment + ' ' + (i + 1) + ' ' + L.of + ' ' + moments.length + '</span></header>' +
+      '<div class="s-wrap">' + list + '<main class="s-body">' +
+      '<p class="s-now">' + (isNow ? L.now + ' · ' : '') + esc(m.start_time || '—') + (m.must_have ? ' <span class="s-must">' + L.must + '</span>' : '') + '</p><h1>' + esc(P(m, 'title')) + '</h1>' +
+      (timeLine ? '<p class="s-left">' + esc(timeLine) + '</p>' : '') + '<div class="s-bar"><div style="width:' + pct.toFixed(0) + '%"></div></div>' + poseHtml +
+      (m.description ? '<p class="s-desc">' + esc(P(m, 'description')) + '</p>' : '') +
+      (shots.length ? '<fieldset class="s-shots"><legend>' + L.shots + '</legend>' + shots.map(function (s, n) { return '<label><input type="checkbox" data-shot-item="' + esc(m.id) + ':' + n + '" /> <span>' + esc(s) + '</span></label>'; }).join('') + '</fieldset>' : '') +
+      (m.tips ? '<p class="s-tip"><b>' + L.tip + ':</b> ' + esc(P(m, 'tips')) + '</p>' : '') +
+      '<div class="s-mdone"><button type="button" class="s-done" id="done" data-on="' + L.undone + '" data-off="' + L.done + '">✓ ' + L.done + '</button>' +
+      (i < moments.length - 1 ? '<a class="s-btn" href="' + go(i + 1) + '">' + esc(moments[i + 1].b.start_time || '') + ' ' + esc(P(moments[i + 1].b, 'title')) + ' →</a>' : '') + '</div></main></div></div>';
+  };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('#gotit'); if (!b) return;
+    var root = document.querySelector('.shoot'), slug = (/#\/e\/([^/]+)\/shoot/.exec(location.hash) || [])[1]; if (!root || !slug) return;
+    var key = 'phka-shots:' + decodeURIComponent(slug), st = {}; try { st = JSON.parse(localStorage.getItem(key) || '{}'); } catch (x) { }
+    st[b.dataset.k] = !st[b.dataset.k]; try { localStorage.setItem(key, JSON.stringify(st)); } catch (x) { }
+    var on = st[b.dataset.k]; b.classList.toggle('on', on); b.textContent = on ? b.dataset.on : b.dataset.off;
+    var cur = document.querySelector('.s-strip a.cur'); if (cur) { cur.classList.toggle('got', on); var i2 = cur.querySelector('i'); if (on && !i2) cur.insertAdjacentHTML('beforeend', '<i>✓</i>'); if (!on && i2) i2.remove(); }
+    // after "Got it", move on to the next pose
+    if (on && root.dataset.next && document.querySelector('.s-strip a.cur + a')) setTimeout(function () { location.hash = root.dataset.next.slice(1); }, 350);
+  });
+  // the moment list reflects "Mark moment done" right away
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest('.shoot #done')) return;
+    setTimeout(function () { var cur = document.querySelector('.s-list li.cur'), on = document.getElementById('done').classList.contains('on'); if (cur) { cur.classList.toggle('done', on); var ok = cur.querySelector('.ok'); if (on && !ok) cur.querySelector('a').insertAdjacentHTML('beforeend', '<span class="ok">✓</span>'); if (!on && ok) ok.remove(); } }, 0);
   });
 
 

@@ -239,6 +239,217 @@
     .bar .count { flex: none; white-space: nowrap; }
     .bar .btn { flex: 0 1 auto; min-width: 0; padding: 0 18px; text-align: center; line-height: 1.25; }
   }
+
+  /* ---------- Booking v2 (ivory) ---------- */
+  :root { --gold: #9a7a43; --gold-soft: #efe5d2; --ink-2: #3a332c; }
+  body.is-book main { max-width: none; padding: 0; }
+  .kmline { display: block; font-family: var(--sans); font-size: .9rem; color: var(--stone); letter-spacing: 0; text-transform: none; font-style: normal; }
+  .kmline.big { font-size: 1.05rem; margin: -2px 0 8px; }
+  html[lang=km] .eyebrow, html[lang=km] .fine, html[lang=km] small { font-size: max(13px, .82rem); letter-spacing: 0; text-transform: none; }
+  .linkish { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; min-height: 32px; }
+  .bk-t { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 1.7rem + 2.2vw, 3.4rem); line-height: 1.05; margin: 0 0 6px; color: var(--ink); }
+  .bk-t em { font-style: italic; color: var(--brand); }
+  html[lang=km] .bk-t { font-family: var(--sans); font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.4rem); line-height: 1.35; }
+  html[lang=km] .bk-t em { font-style: normal; }
+  .bk-h { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; margin: 30px 0 4px; }
+  html[lang=km] .bk-h { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; }
+  .bk-h small { font-family: var(--sans); font-size: .85rem; color: var(--stone); font-weight: 400; }
+  .bk-main { padding: clamp(20px, 4vw, 56px) var(--pad) 48px; max-width: 760px; margin: 0 auto; width: 100%; }
+  .bk-main.wide { max-width: 1180px; }
+  .bk-split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px); }
+  .bk-split .bk-main { max-width: 620px; }
+  .bk-hero { position: sticky; top: 0; height: calc(100vh - 70px); background: #2b2520; overflow: hidden; }
+  .bk-hero-img, .bk-hero-empty { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bk-hero-empty { background: radial-gradient(120% 90% at 30% 20%, #6d6253 0%, #3b342c 55%, #241f1a 100%); }
+  .bk-place { position: absolute; left: 24px; top: 20px; color: #fff; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }
+  .bk-work.on-photo { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 26px; background: linear-gradient(transparent, rgba(20, 16, 12, .82)); color: #fff; }
+  .bk-work.on-photo .eyebrow, .bk-work.on-photo .fine { color: rgba(255, 255, 255, .8); }
+  .bk-work.on-photo .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .5); }
+  .bk-work-t { font-family: var(--serif); font-size: 1.9rem; margin: 0 0 12px; line-height: 1.1; }
+  .bk-work .btn.ghost { border: 1px solid var(--line); }
+  .bk-work.below { display: none; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .bk-pf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+  .bk-pf img { aspect-ratio: 1; object-fit: cover; border-radius: 6px; width: 100%; }
+  @media (max-width: 1023px) {
+    .bk-split { grid-template-columns: 1fr; min-height: 0; }
+    .bk-hero { position: relative; height: 260px; }
+    .bk-work.on-photo { display: none; }
+    .bk-work.below { display: block; }
+  }
+  @media (max-width: 599px) { .bk-hero { height: 190px; } }
+  .bk-steps { list-style: none; display: flex; align-items: center; gap: 10px; padding: 0; margin: 0 0 28px; font-size: .8rem; color: var(--stone); }
+  .bk-steps li { display: flex; align-items: center; gap: 8px; }
+  .bk-steps .n { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: .75rem; }
+  .bk-steps .cur .n { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .bk-steps .done .n { border-color: var(--brand); color: var(--brand); }
+  .bk-steps .cur .l { color: var(--ink); font-weight: 600; }
+  .bk-steps .ln { flex: 1; height: 1px; background: var(--line); min-width: 14px; }
+  .bk-f { display: grid; gap: 6px; margin: 16px 0 0; }
+  .bk-l { font-weight: 500; font-size: .95rem; }
+  .bk-l small { color: var(--stone); font-weight: 400; } .bk-l small.req { color: var(--err); }
+  .bk-l .kmline { display: inline; font-size: .85rem; margin-left: 6px; }
+  .bk-f input, .bk-f select, .bk-f textarea { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--champagne); background: var(--white); font-size: 1rem; }
+  .bk-f input:focus, .bk-f select:focus, .bk-f textarea:focus { border-color: var(--brand); outline: 2px solid rgba(23, 57, 31, .15); }
+  .bk-f [aria-invalid=true] { border-color: var(--err); }
+  .bk-check { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; min-height: 40px; cursor: pointer; }
+  .bk-check input { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--brand); }
+  .bk-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .bk-pick { font-family: var(--serif); font-size: 1.25rem; color: var(--ink-2); text-align: center; }
+  @media (max-width: 599px) { .bk-pick { display: none; } .bk-bar .btn.primary { flex: 1; } }
+  .bk-for { color: var(--stone); margin: 4px 0 18px; }
+  .bk-for b { color: var(--ink); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+  .pill { min-height: 42px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--champagne); background: var(--white); cursor: pointer; font-size: .95rem; }
+  .pill .kmline { display: inline; margin-left: 4px; font-size: .85rem; }
+  .pill[aria-pressed=true], .pill[aria-checked=true], .pill.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .pill[aria-pressed=true] .kmline, .pill[aria-checked=true] .kmline { color: rgba(255, 255, 255, .8); }
+  .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0 10px; align-items: start; }
+  @media (max-width: 1023px) { .pk-grid { gap: 10px; } }
+  @media (max-width: 699px) { .pk-grid { grid-template-columns: 1fr; } }
+  .pk { position: relative; display: grid; gap: 6px; padding: 22px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s; }
+  .pk.sel { transform: translateY(-6px); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--shadow); }
+  .pk.rec { border-color: var(--gold); }
+  .pk-tag { position: absolute; top: -11px; left: 18px; background: var(--gold); color: #fff; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; font-weight: 600; }
+  html[lang=km] .pk-tag { font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .pk-svc { position: absolute; top: 18px; right: 18px; font-size: .72rem; color: var(--stone); letter-spacing: .12em; text-transform: uppercase; }
+  html[lang=km] .pk-svc { font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .pk-name { font-family: var(--serif); font-style: italic; font-size: 2.1rem; line-height: 1; }
+  html[lang=km] .pk-name { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 1.5rem; }
+  .pk-desc { color: var(--stone); font-size: .95rem; }
+  .pk-price { margin: 6px 0; } .pk-price b { font-size: 1.4rem; } .pk-price span { color: var(--stone); font-size: .85rem; }
+  .pk-ask { font-family: var(--serif); font-style: italic; font-size: 1.2rem !important; color: var(--ink-2) !important; }
+  .pk ul { list-style: none; margin: 4px 0 10px; padding: 0; }
+  .pk li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+  .pk li span { color: var(--stone); } .pk li b { font-weight: 500; text-align: right; }
+  .pk-btn { justify-self: start; padding: 8px 18px; border-radius: 99px; border: 1px solid var(--ink); font-size: .9rem; }
+  .pk.sel .pk-btn { background: var(--ink); color: #fff; }
+  .pk:focus-within { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .pk-compare { margin: 18px 0; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pk-compare summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
+  .pk-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pk-scroll table { border-collapse: collapse; min-width: 560px; width: 100%; }
+  .pk-scroll th, .pk-scroll td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); font-size: .92rem; vertical-align: top; }
+  .pk-scroll thead th { font-family: var(--serif); font-style: italic; font-size: 1.2rem; font-weight: 400; }
+  .pk-scroll tbody th { color: var(--stone); font-weight: 400; }
+  .pk-help { display: flex; gap: 10px; align-items: center; margin: 14px 0 0; color: var(--stone); cursor: pointer; min-height: 40px; }
+  .pk-help input { accent-color: var(--brand); width: 18px; height: 18px; }
+  .narrow-only { display: none; } @media (max-width: 599px) { .narrow-only { display: inline; } .wide-only { display: none; } p.narrow-only { display: block; } }
+  .bk-how { margin-top: 28px; padding: 20px; border-radius: 16px; background: var(--cream); }
+  .bk-how ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .bk-how b { color: var(--gold); margin-right: 8px; }
+  .bk-new { border-left: 3px solid var(--gold); background: var(--gold-soft); padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 10px 0 8px; }
+  .bk-new p { margin: 0 0 6px; } .bk-new a { color: var(--brand); font-weight: 600; }
+  .looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  @media (max-width: 599px) { .looks { grid-template-columns: repeat(2, 1fr); } }
+  .look { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; display: grid; gap: 8px; transition: transform .2s var(--ease), opacity .2s; }
+  .look img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--cream); border: 6px solid #fff; box-shadow: var(--shadow); }
+  .look span { font-size: .95rem; padding-bottom: 4px; border-bottom: 2px solid transparent; justify-self: start; }
+  .look.sel { transform: translateY(-6px); } .look.sel span { border-color: var(--ink); font-weight: 600; }
+  .look.dim { opacity: .62; }
+  .look-q { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin: 12px 0 0; }
+  .tray { margin-top: 14px; padding: 14px; border: 1px dashed var(--champagne); border-radius: 14px; }
+  .tray-list { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tray-i { position: relative; } .tray-i img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--cream); }
+  .tray-i button { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+  .psheet { position: fixed; inset: 0; z-index: 50; background: rgba(20, 16, 12, .45); display: flex; justify-content: flex-end; }
+  .psheet-in { width: min(680px, 100%); height: 100%; overflow-y: auto; background: var(--ivory); padding: 0 var(--pad) 40px; }
+  @media (max-width: 1023px) { .psheet-in { width: 100%; } }
+  .sheet-h { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; background: var(--ivory); border-bottom: 1px solid var(--line); }
+  .sheet-h .eyebrow { margin: 0; }
+  .sheet-tabs { display: flex; gap: 18px; overflow-x: auto; padding: 16px 0 6px; }
+  .sheet-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0; cursor: pointer; white-space: nowrap; font-size: 1rem; color: var(--stone); min-height: 40px; }
+  .sheet-tabs button[aria-selected=true] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+  .sheet-tabs span { font-size: .78rem; background: var(--cream); border-radius: 99px; padding: 1px 7px; margin-left: 4px; }
+  .strip { display: flex; gap: 14px; overflow-x: auto; padding: 14px 0 20px; scroll-snap-type: x mandatory; align-items: flex-start; }
+  .frame { flex: 0 0 180px; margin: 0; display: grid; gap: 8px; scroll-snap-align: start; }
+  .frame.low { margin-top: 34px; }
+  .frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--cream); }
+  .frame.on img { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .frame figcaption { font-size: .9rem; } .frame figcaption em { font-family: var(--serif); font-size: 1.1rem; }
+  .frame .pill { justify-self: start; min-height: 38px; padding: 6px 14px; }
+  .own { border-top: 1px solid var(--line); margin-top: 10px; }
+  .drop { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 22px; border: 1.5px dashed var(--champagne); border-radius: 16px; cursor: pointer; margin-top: 12px; background: var(--white); }
+  .drop span { color: var(--stone); font-size: .88rem; } .drop .drop-n { color: var(--brand); font-weight: 600; }
+  .bk-two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; max-width: 1120px; margin: 0 auto; align-items: start; }
+  .bk-two .bk-main { max-width: none; margin: 0; }
+  .bk-sum { position: sticky; top: 90px; margin: clamp(20px, 4vw, 56px) var(--pad) 0 0; padding: 22px; border-radius: 18px; background: var(--cream); }
+  .bk-sum dl { margin: 0; } .bk-sum dl > div { padding: 10px 0; border-top: 1px solid var(--champagne); }
+  .bk-sum dt { font-size: .8rem; color: var(--stone); } .bk-sum dd { margin: 2px 0 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  @media (max-width: 899px) { .bk-two { grid-template-columns: 1fr; } .bk-sum { position: static; margin: 0 var(--pad) 40px; } }
+  .fine.center { text-align: center; }
+  .bk-end { max-width: 640px; margin: 0 auto; padding: 12vh var(--pad) 80px; text-align: center; }
+  .bk-end .lede { margin: 0 auto 24px; }
+  .bk-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .flower { display: block; width: 46px; height: 46px; margin: 0 auto 18px; background: var(--brand); -webkit-mask: var(--logo) left center / auto 100% no-repeat; mask: var(--logo) left center / auto 100% no-repeat; }
+  [lang=km] .eyebrow, .eyebrow [lang=km], .bk-h [lang=km], .pk-tag [lang=km], [lang=km].kmline { letter-spacing: 0 !important; text-transform: none !important; font-size: max(13px, 1em); }
+  .eyebrow [lang=km] { font-size: 13px; }
+  .pk-help input[type=radio] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; }
+  html[lang=km] .bk-work-t, html[lang=km] .bk-work-t em, html[lang=km] .look-q, html[lang=km] .pk-ask, html[lang=km] .bk-pick { font-family: var(--sans); font-style: normal; }
+
+  /* ---------- Portfolio v2: one gallery ---------- */
+  body.is-pf main { max-width: none; padding: 0; }
+  body.is-pf .top { position: absolute !important; top: 0; left: 0; right: 0; background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.is-pf .top .logo { background: #fff; } body.is-pf .brand span { color: rgba(255, 255, 255, .75); }
+  .pf-hero { position: relative; min-height: min(88vh, 820px); background: #1b1511; color: #fff; display: flex; align-items: flex-end; overflow: hidden; }
+  .pf-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease); }
+  .pf-hero img.loaded { opacity: .78; }
+  .pf-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(15, 11, 8, .78)); }
+  .pf-hero-in { position: relative; z-index: 1; width: 100%; padding: 0 var(--pad) clamp(28px, 6vw, 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; max-width: 1280px; margin: 0 auto; }
+  .pf-place { grid-column: 1 / -1; margin: 0; font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; opacity: .85; }
+  html[lang=km] .pf-place { letter-spacing: 0; font-size: 13px; text-transform: none; }
+  .pf-hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 2rem + 6vw, 7rem); line-height: .95; letter-spacing: .02em; }
+  .pf-hero h1 em { font-style: italic; }
+  .pf-own { margin: 0; max-width: 16rem; font-family: var(--serif); font-style: italic; font-size: 1.25rem; text-align: right; }
+  html[lang=km] .pf-own { font-family: var(--sans); font-style: normal; font-size: 1rem; }
+  @media (max-width: 699px) { .pf-hero-in { grid-template-columns: 1fr; } .pf-own { text-align: left; } }
+  .pf-work { max-width: 1280px; margin: 0 auto; padding: clamp(36px, 6vw, 80px) var(--pad); }
+  .pf-work h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); margin: 0 0 24px; }
+  html[lang=km] .pf-work h2 { font-family: var(--sans); font-weight: 600; font-size: 1.8rem; }
+  .pf-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(140px, 18vw, 260px); grid-auto-flow: dense; gap: clamp(6px, 1vw, 14px); }
+  @media (max-width: 899px) { .pf-mosaic { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 599px) { .pf-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; } }
+  .pf-tile { padding: 0; border: 0; overflow: hidden; background: var(--cream); cursor: zoom-in; border-radius: 4px; }
+  .pf-tile.w2 { grid-column: span 2; } .pf-tile.h2 { grid-row: span 2; }
+  .pf-tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease), transform .8s var(--ease); }
+  .pf-tile img.loaded { opacity: 1; }
+  @media (hover: hover) { .pf-tile:hover img.loaded { transform: scale(1.04); } }
+  .pf-tile.rise { transform: translateY(26px); opacity: 0; transition: transform .9s var(--ease), opacity .9s var(--ease); }
+  .pf-tile.rise.in { transform: none; opacity: 1; }
+  .pf-tile:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .pf-book { background: var(--brand); color: #fff; text-align: center; padding: clamp(48px, 8vw, 96px) var(--pad); }
+  .pf-book .eyebrow { color: rgba(255, 255, 255, .7); }
+  .pf-book h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem); margin: 0 0 10px; }
+  .pf-book h2 em { font-style: italic; }
+  html[lang=km] .pf-book h2 { font-family: var(--sans); font-weight: 600; font-size: 2rem; } html[lang=km] .pf-book h2 em { font-style: normal; }
+  .pf-book p { margin: 0 auto 22px; opacity: .85; }
+  .pf-go { background: var(--ivory); color: var(--brand); border-color: var(--ivory); }
+  .pf-foot { background: #122E19; color: rgba(255, 255, 255, .75); display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding: 26px var(--pad); font-size: .9rem; }
+  .pf-foot .logo { display: block; height: 24px; aspect-ratio: 956 / 200; background: #fff; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+  .pf-foot nav { margin-left: auto; display: flex; gap: 18px; } .pf-foot a { color: #fff; }
+  html[lang=km] .btn { letter-spacing: 0; text-transform: none; }
+
+  /* ---------- Client gallery (21/22) ---------- */
+  body.is-gal main { max-width: none; padding: 0; }
+  .gal { max-width: 1280px; margin: 0 auto; padding: 18px var(--pad) 60px; }
+  .gal-top { display: flex; justify-content: flex-end; gap: 16px; align-items: center; font-size: .82rem; letter-spacing: .14em; color: var(--stone); }
+  .gal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin: 18px 0 22px; }
+  @media (max-width: 599px) { .gal-head .btn { width: 100%; } }
+  .gal-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .gal-tab { flex: none; text-align: left; display: grid; gap: 2px; padding: 10px 16px; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; min-height: 52px; }
+  .gal-tab b { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; } html[lang=km] .gal-tab b { font-family: var(--sans); font-size: 1rem; }
+  .gal-tab span { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--stone); } html[lang=km] .gal-tab span { font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .gal-tab.on { border-color: var(--ink); } .gal-tab.dim { opacity: .5; }
+  .gal-note { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--cream); padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: .92rem; }
+  .gal-grid { columns: 4; column-gap: 12px; } @media (max-width: 1023px) { .gal-grid { columns: 3; } } @media (max-width: 599px) { .gal-grid { columns: 2; column-gap: 8px; } }
+  .gal-ph { position: relative; margin: 0 0 12px; break-inside: avoid; } @media (max-width: 599px) { .gal-ph { margin-bottom: 8px; } }
+  .gal-open { display: block; width: 100%; padding: 0; border: 0; background: var(--cream); cursor: zoom-in; border-radius: 6px; overflow: hidden; min-height: 120px; }
+  .gal-open img { width: 100%; height: auto; display: block; }
+  .gal-fav { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 253, 249, .9); font-size: 1.25rem; cursor: pointer; color: var(--ink); }
+  .gal-fav.on { color: #b5403a; }
+  .gal-save { position: absolute; bottom: 8px; right: 8px; border: 0; border-radius: 99px; padding: 6px 12px; background: rgba(255, 253, 249, .9); font-size: .75rem; letter-spacing: .1em; cursor: pointer; min-height: 32px; }
+  .gal-foot { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--stone); }
+  .gal-foot a { color: var(--brand); font-weight: 600; }
+  .gal-viewer .stage img { max-height: 78vh; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -261,7 +472,7 @@
       s1: 'About you', s2: 'Your event', s3: 'The details', next: 'Next', back: 'Back', step: 'Step', fill: 'Please fill in this field.',
       p1: 'A reply within 24 hours', p2: 'Ideas and prices made for your event', p3: 'Your details stay private', fine: 'We only use your details to reply to you.',
       another: 'Send another request', closed: 'We are not taking new bookings right now. Please check back soon.', prev: 'Previous photo', nextPhoto: 'Next photo', heart: 'Choose this photo', noPhotos: 'No photos in this set yet.', loading: 'Loading',
-      navBook: 'Book', navPf: 'Portfolio', pfEyebrow: 'Portfolio', pfTitle: 'Our work', pfLede: 'Photos from weddings and events we have photographed.', pfAll: 'All', pfMore: 'More', pfSoon: 'Photos are coming soon.', pfCtaTitle: 'Planning a wedding or event?', pfCtaText: 'Tell us about it and we will reply with ideas and prices.', photo: 'Photo' },
+      navBook: 'Book', navPf: 'Work', pfEyebrow: 'Portfolio', pfTitle: 'Our work', pfLede: 'Photos from weddings and events we have photographed.', pfAll: 'All', pfMore: 'More', pfSoon: 'Photos are coming soon.', pfCtaTitle: 'Planning a wedding or event?', pfCtaText: 'Tell us about it and we will reply with ideas and prices.', photo: 'Photo' },
     km: { choose: 'ជ្រើសរើសប៉ូសដែលអ្នកចូលចិត្ត', tapHeart: 'ចុចបេះដូងលើរូបដែលអ្នកចូលចិត្ត។ ចុចលើរូបដើម្បីមើលធំ និងសរសេរចំណាំ។', chosen: 'បានជ្រើស', of: 'នៃ', send: 'ផ្ញើការជ្រើសរើសរបស់ខ្ញុំ',
       yourName: 'ឈ្មោះរបស់អ្នក', noteAll: 'មានអ្វីចង់ប្រាប់យើងបន្ថែមទេ? (មិនចាំបាច់)', sentTitle: 'អរគុណ', sentText: 'ការជ្រើសរើសរបស់អ្នកត្រូវបានផ្ញើ។ យើងនឹងទាក់ទងអ្នកឆាប់ៗ។',
       alreadySent: 'អ្នកបានផ្ញើការជ្រើសរើសរួចហើយ នៅ', note: 'ចំណាំសម្រាប់រូបនេះ (មិនចាំបាច់)', close: 'បិទ', like: 'ខ្ញុំចូលចិត្តរូបនេះ', unlike: 'បានជ្រើស', saveNote: 'រក្សាទុកចំណាំ',
@@ -459,113 +670,471 @@
   });
 
   // ---------- Book a photoshoot ----------
-  var EV = null, HERO = [], step = 0, SET = {}, CLOSED = false;
-  var narrow = window.matchMedia ? window.matchMedia('(max-width: 767px)') : { matches: false };
-  /* Owner's own words from Settings, or the standard words */
-  function ST(key, std) { var v = SET[key + (lang === 'km' ? '_km' : '')]; return v ? esc(v) : T(std); }
-  function promises() {
-    var own = SET['book_promises' + (lang === 'km' ? '_km' : '')];
-    var list = own ? own.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 3).map(esc) : [T('p1'), T('p2'), T('p3')];
-    return list.length ? '<hr class="rule" /><ul class="promises">' + list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '';
-  }
-  function heroHtml(closed) {
-    var photos = HERO.length ? '<div class="hero-photos">' + HERO.slice(0, 3).map(function (src) { return '<figure><img src="' + src + '" alt="" /></figure>'; }).join('') + '</div>' : '';
-    return '<section class="hero' + (photos ? ' has-photo' : '') + '"><div class="hero-text"><p class="eyebrow">' + ST('book_eyebrow', 'bookEyebrow') + '</p><h1>' + ST('book_title', 'bookTitle') + '</h1>' +
-      (closed ? '<p class="lede closed-msg">' + ST('closed_msg', 'closed') + '</p>' : '<p class="lede">' + ST('book_lede', 'bookLede') + '</p>' + promises()) + '</div>' + photos + '</section>';
-  }
-  function renderClosed() { main.innerHTML = heroHtml(true); }
-  function renderBook() {
-    var opts = '';
-    if (EV) {
-      var fam = null;
-      EV.forEach(function (e) {
-        var f = lang === 'km' && e.fam_km ? e.fam_km : e.fam;
-        if (f !== fam) { opts += (fam !== null ? '</optgroup>' : '') + '<optgroup label="' + esc(f || '—') + '">'; fam = f; }
-        opts += '<option value="' + esc(e.id) + '">' + esc(lang === 'km' && e.km ? e.km : e.name) + '</option>';
-      });
-      if (fam !== null) opts += '</optgroup>';
+  // ---------- Booking v2: about you → package (or custom quote) → your vision → date & place ----------
+  var B = null, BERR = '', IMG = {}, UP = [], SHEET = null;
+  var BK = 'phka_book_v2';
+  var A = (function () { try { return JSON.parse(localStorage.getItem(BK) || '{}') || {}; } catch (e) { return {}; } })();
+  if (!A.step) A.step = 1;
+  function keep() { try { localStorage.setItem(BK, JSON.stringify(A)); } catch (e) { } }
+  var LB = {
+    en: {
+      eyebrow: 'Book a photoshoot', t1: 'Let’s plan <em>your day</em>', lede1: 'Tell us a little about you. We reply within {h} hours with ideas and prices.',
+      name: 'Your name', nameEg: 'e.g. Dara', phone: 'Phone number', phoneEg: 'e.g. 012 345 678', event: 'Type of event', pick: 'Choose…', other: 'Something else',
+      cont: 'Continue', back: 'Back', small1: 'Your details stay private · no payment now · after your day, you open your photos with this phone number',
+      notSure: 'Not sure yet?', seeWork: 'See our work so far', viewWork: 'View our work', place: 'Phnom Penh · Cambodia', kept: 'Your answers here are kept while you look.',
+      s1: 'About you', s2: 'Package', s3: 'Your vision', s4: 'Date & place',
+      e2: 'Your package', t2: 'Choose your <em>package</em>', for: 'For', change: 'change', guide: 'prices are a starting guide, confirmed after we talk.',
+      need: 'What do you need?', from: 'from', onRequest: 'Price on request', choose: 'Choose', selected: 'Selected', rec: 'Recommended',
+      compare: 'Compare everything', price: 'Price', swipe: 'Swipe to see all →', notSurePk: 'Not sure which one? Continue and we will help you choose.', help: 'Help me choose',
+      t2c: 'A plan made <em>for your day</em>', quote: 'We don’t have set packages for this kind of day yet, so we will send you a price made for you after we talk.',
+      matters: 'What matters most to you?', mattersSub: 'Pick any. It helps us plan the right price.', howLong: 'About how long?', howLongEg: '2 hours, half day, full day…',
+      anything: 'Anything else', how: 'How it works', how1: 'Tell us what you need here.', how2: 'We reply within {h} hours with a price for your day.', how3: 'You decide. No payment until you are happy.',
+      t3: 'How would you like <em>your photos?</em>', newFor: 'This is a newer kind of day for us, so we will plan it closely with you. You can see our work so far to get a feel for our style.',
+      style: 'Posing style', pickAny: 'pick any', look: 'The look', lookSub: 'The same photo, edited four ways. Which one feels like you?',
+      poses: 'Poses', optional: 'optional', posesSub: 'Pick poses you love from our work, or add your own ideas. Or leave it to us: we will suggest poses for your day.',
+      suggest: 'Let us suggest', pickMine: 'Pick poses myself', editMine: 'Edit my poses', yourList: 'Your list', upTo: 'up to 10', onList: 'on your list', remove: 'Remove',
+      pickPoses: 'Pick poses', done: 'Done', add: 'Add', added: 'Added', ownIdeas: 'Your own ideas', upload: 'Add photos of poses you like', uploadSub: 'Up to 3 photos. Only we see them.',
+      links: 'Links (Pinterest, Instagram…)', feeling: 'The feeling you want', feelingEg: 'e.g. calm and natural, lots of laughing', max10: 'You can pick up to 10 poses.', noPoses: 'Poses from our work will show here soon.',
+      t4: 'When and <em>where?</em>', sub4: 'Not sure yet? A rough idea is fine.', date: 'Date', time: 'Start time', timeEg: 'Morning, afternoon, evening or a time', where: 'Place', whereEg: 'Venue or area, e.g. Phnom Penh',
+      guests: 'Guests', pay: 'Questions about payment', payEg: 'e.g. Can I pay in two parts?', notes: 'Anything else', notesEg: 'Family traditions, timings, special moments…', nofix: 'The date is not fixed yet',
+      summary: 'Your request', edit: 'edit', send: 'Send request', sending: 'Sending', small4: 'No payment now · we reply within {h} hours', ours: 'of ours', yours: 'of yours', none: 'None yet', custom: 'Custom quote',
+      sent: 'Request sent', thanks: 'Thank you', sentBody: 'We will reply within {h} hours on Telegram or by phone, with ideas for your day and our prices.', tg: 'Chat on Telegram', call: 'Call us', copy: 'A copy of your request',
+      another: 'Send another request', paused: 'Bookings paused', pausedT: 'We’re taking <em>a short break</em>', pausedBody: 'We are not taking new requests right now. You can still message us, or look at our work while you wait.',
+      msgTg: 'Message us on Telegram', fill: 'Please fill in this field.', phoneBad: 'Please write a phone number we can call.', loading: 'Loading', tryAgain: 'Try again', loadErr: 'We could not load the booking page.',
+      photo: 'Photo', video: 'Video', photo_video: 'Photo + Video'
+    },
+    km: {
+      eyebrow: 'កក់ការថតរូប', t1: 'រៀបចំ <em>ថ្ងៃរបស់អ្នក</em>', lede1: 'ប្រាប់យើងបន្តិចអំពីអ្នក។ យើងឆ្លើយតបក្នុងរយៈពេល {h} ម៉ោង ជាមួយគំនិត និងតម្លៃ។',
+      name: 'ឈ្មោះ', nameEg: 'ឧ. ដារ៉ា', phone: 'លេខទូរស័ព្ទ', phoneEg: 'ឧ. 012 345 678', event: 'ប្រភេទកម្មវិធី', pick: 'ជ្រើស…', other: 'ផ្សេងទៀត',
+      cont: 'បន្ត', back: 'ថយក្រោយ', small1: 'ព័ត៌មានរបស់អ្នករក្សាជាឯកជន · មិនទាន់បង់ប្រាក់ · ក្រោយថ្ងៃថត អ្នកបើករូបដោយប្រើលេខទូរស័ព្ទនេះ',
+      notSure: 'មិនទាន់ប្រាកដ?', seeWork: 'មើលស្នាដៃរបស់យើង', viewWork: 'មើលស្នាដៃ', place: 'ភ្នំពេញ · កម្ពុជា', kept: 'ចម្លើយរបស់អ្នកនៅទីនេះត្រូវរក្សាទុក ពេលអ្នកមើលស្នាដៃ។',
+      s1: 'អំពីអ្នក', s2: 'កញ្ចប់', s3: 'ចំណង់របស់អ្នក', s4: 'ពេល និងទីកន្លែង',
+      e2: 'កញ្ចប់សេវា', t2: 'ជ្រើស <em>កញ្ចប់</em>', for: 'សម្រាប់', change: 'ប្ដូរ', guide: 'តម្លៃជាការណែនាំដំបូង បញ្ជាក់ក្រោយពេលនិយាយគ្នា។',
+      need: 'អ្នកត្រូវការអ្វី?', from: 'ចាប់ពី', onRequest: 'តម្លៃតាមការស្នើ', choose: 'ជ្រើស', selected: 'បានជ្រើស', rec: 'ណែនាំ',
+      compare: 'ប្រៀបធៀបទាំងអស់', price: 'តម្លៃ', swipe: 'អូសដើម្បីមើលទាំងអស់ →', notSurePk: 'មិនប្រាកដថាជ្រើសមួយណា? បន្តទៅមុខ យើងនឹងជួយអ្នកជ្រើស។', help: 'ជួយខ្ញុំជ្រើស',
+      t2c: 'ផែនការសម្រាប់ <em>ថ្ងៃរបស់អ្នក</em>', quote: 'យើងមិនទាន់មានកញ្ចប់កំណត់សម្រាប់ប្រភេទថ្ងៃនេះទេ ដូច្នេះយើងនឹងផ្ញើតម្លៃដែលធ្វើសម្រាប់អ្នក ក្រោយពេលនិយាយគ្នា។',
+      matters: 'អ្វីសំខាន់បំផុតសម្រាប់អ្នក?', mattersSub: 'ជ្រើសប៉ុន្មានក៏បាន។ វាជួយយើងគិតតម្លៃត្រឹមត្រូវ។', howLong: 'រយៈពេលប្រហែល?', howLongEg: '២ ម៉ោង កន្លះថ្ងៃ ពេញមួយថ្ងៃ…',
+      anything: 'ផ្សេងៗ', how: 'របៀបដំណើរការ', how1: 'ប្រាប់យើងនៅទីនេះពីអ្វីដែលអ្នកត្រូវការ។', how2: 'យើងឆ្លើយតបក្នុង {h} ម៉ោង ជាមួយតម្លៃសម្រាប់ថ្ងៃរបស់អ្នក។', how3: 'អ្នកសម្រេចចិត្ត។ មិនបង់ប្រាក់ទេ រហូតដល់អ្នកពេញចិត្ត។',
+      t3: 'តើអ្នកចង់បាន <em>រូបបែបណា?</em>', newFor: 'នេះជាប្រភេទថ្ងៃថ្មីសម្រាប់យើង ដូច្នេះយើងនឹងរៀបចំជាមួយអ្នកយ៉ាងជិតស្និទ្ធ។ អ្នកអាចមើលស្នាដៃរបស់យើង ដើម្បីដឹងពីស្ទីលរបស់យើង។',
+      style: 'រចនាប័ទ្មតាំងខ្លួន', pickAny: 'ជ្រើសប៉ុន្មានក៏បាន', look: 'ពណ៌រូបថត', lookSub: 'រូបដដែល កែបួនបែប។ តើមួយណាដែលស័ក្តិសមនឹងអ្នក?',
+      poses: 'ការតាំងខ្លួន', optional: 'មិនចាំបាច់', posesSub: 'ជ្រើសប៉ូសដែលអ្នកចូលចិត្តពីស្នាដៃរបស់យើង ឬបន្ថែមគំនិតរបស់អ្នក។ ឬទុកឲ្យយើង៖ យើងនឹងណែនាំប៉ូសសម្រាប់ថ្ងៃរបស់អ្នក។',
+      suggest: 'ឲ្យយើងណែនាំ', pickMine: 'ខ្ញុំជ្រើសប៉ូសខ្លួនឯង', editMine: 'កែប៉ូសរបស់ខ្ញុំ', yourList: 'បញ្ជីរបស់អ្នក', upTo: 'រហូតដល់ ១០', onList: 'នៅក្នុងបញ្ជី', remove: 'ដកចេញ',
+      pickPoses: 'ជ្រើសប៉ូស', done: 'រួចរាល់', add: 'បន្ថែម', added: 'បានបន្ថែម', ownIdeas: 'គំនិតរបស់អ្នក', upload: 'បន្ថែមរូបប៉ូសដែលអ្នកចូលចិត្ត', uploadSub: 'រហូតដល់ ៣ រូប។ មានតែយើងទេដែលឃើញ។',
+      links: 'តំណ (Pinterest, Instagram…)', feeling: 'អារម្មណ៍ដែលអ្នកចង់បាន', feelingEg: 'ឧ. ស្ងប់ និងធម្មជាតិ សើចច្រើន', max10: 'អ្នកអាចជ្រើសបានរហូតដល់ ១០ ប៉ូស។', noPoses: 'ប៉ូសពីស្នាដៃរបស់យើងនឹងបង្ហាញនៅទីនេះឆាប់ៗ។',
+      t4: 'ពេលណា និង <em>នៅឯណា?</em>', sub4: 'មិនទាន់ប្រាកដ? គំនិតប្រហាក់ប្រហែលក៏បាន។', date: 'កាលបរិច្ឆេទ', time: 'ម៉ោងចាប់ផ្ដើម', timeEg: 'ព្រឹក រសៀល ល្ងាច ឬម៉ោងជាក់លាក់', where: 'ទីកន្លែង', whereEg: 'ទីតាំង ឬតំបន់ ឧ. ភ្នំពេញ',
+      guests: 'ភ្ញៀវ', pay: 'សំណួរអំពីការបង់ប្រាក់', payEg: 'ឧ. តើខ្ញុំអាចបង់ពីរដងបានទេ?', notes: 'ផ្សេងៗ', notesEg: 'ទំនៀមគ្រួសារ ពេលវេលា ពេលពិសេស…', nofix: 'កាលបរិច្ឆេទមិនទាន់កំណត់',
+      summary: 'សំណើរបស់អ្នក', edit: 'កែ', send: 'ផ្ញើសំណើ', sending: 'កំពុងផ្ញើ', small4: 'មិនទាន់បង់ប្រាក់ · យើងឆ្លើយតបក្នុង {h} ម៉ោង', ours: 'របស់យើង', yours: 'របស់អ្នក', none: 'មិនទាន់មាន', custom: 'តម្លៃផ្ទាល់ខ្លួន',
+      sent: 'បានផ្ញើរួចរាល់', thanks: 'អរគុណ', sentBody: 'យើងនឹងឆ្លើយតបក្នុង {h} ម៉ោង តាម Telegram ឬទូរស័ព្ទ ជាមួយគំនិត និងតម្លៃសម្រាប់ថ្ងៃរបស់អ្នក។', tg: 'ជជែកតាម Telegram', call: 'ហៅមកយើង', copy: 'ច្បាប់ចម្លងសំណើរបស់អ្នក',
+      another: 'ផ្ញើសំណើមួយទៀត', paused: 'ផ្អាកការកក់', pausedT: 'យើង <em>សម្រាកបន្តិច</em>', pausedBody: 'បច្ចុប្បន្នយើងមិនទទួលសំណើថ្មីទេ។ អ្នកនៅតែអាចផ្ញើសារមកយើង ឬមើលស្នាដៃរបស់យើងពេលរង់ចាំ។',
+      msgTg: 'ផ្ញើសារតាម Telegram', fill: 'សូមបំពេញប្រអប់នេះ។', phoneBad: 'សូមសរសេរលេខទូរស័ព្ទដែលយើងអាចហៅបាន។', loading: 'កំពុងផ្ទុក', tryAgain: 'ព្យាយាមម្ដងទៀត', loadErr: 'មិនអាចផ្ទុកទំព័រកក់បានទេ។',
+      photo: 'រូបថត', video: 'វីដេអូ', photo_video: 'រូបថត + វីដេអូ'
     }
-    var req = ' <small>(' + T('required') + ')</small>';
-    var lab = function (text, field) { return '<label><span>' + text + '</span>' + field + '</label>'; };
-    main.innerHTML = heroHtml() + '<div class="book-wrap"><form class="book card" id="book" novalidate>' +
-      '<div class="progress" aria-hidden="true"><i></i><i></i><i></i></div><p class="step-label" aria-live="polite"></p>' +
-      '<fieldset data-step="0"><legend>' + T('s1') + '</legend>' +
-      lab(T('name') + req, '<input name="name" required autocomplete="name" />') +
-      lab(T('contact') + req, '<input name="contact" required inputmode="tel" autocomplete="tel" />') + '</fieldset>' +
-      '<fieldset data-step="1"><legend>' + T('s2') + '</legend>' +
-      '<label>' + T('event') + '<select name="event_id"><option value="">' + T('pick') + '</option>' + opts + '<option value="other">' + T('other') + '</option></select></label>' +
-      '<div class="two"><label>' + T('date') + '<input name="shoot_date" type="date" /></label><label>' + T('place') + '<input name="place" autocomplete="address-level2" /></label></div>' +
-      '<div class="two"><label>' + T('guests') + '<input name="guests" inputmode="numeric" /></label><label>' + T('budget') + '<input name="budget" inputmode="decimal" /></label></div></fieldset>' +
-      '<fieldset data-step="2"><legend>' + T('s3') + '</legend>' +
-      '<label>' + T('must') + '<textarea name="must_have" rows="3"></textarea></label>' +
-      '<label>' + T('found') + '<input name="found_via" placeholder="Facebook, Instagram, TikTok…" /></label>' +
-      '<label>' + T('notes') + '<textarea name="notes" rows="3"></textarea></label></fieldset>' +
-      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
-      '<div id="ferr" role="alert"></div>' +
-      '<div class="actions"><button class="btn ghost back nav-only" type="button" data-step="back">' + T('back') + '</button>' +
-      '<button class="btn primary nav-only" type="button" data-step="next">' + T('next') + '</button>' +
-      '<button class="btn primary" type="submit">' + T('submit') + '</button></div>' +
-      '<p class="fine">' + T('fine') + '</p></form></div>';
-    layoutSteps();
+  };
+  function TB(k) { var v = (LB[lang] && LB[lang][k]) || LB.en[k] || k; return String(v).replace('{h}', B && B.reply_hours ? B.reply_hours : 24); }
+  function kmSpan(enText, kmText) { return lang === 'en' && kmText ? ' <span class="kmline" lang="km">' + esc(kmText) + '</span>' : ''; }
+  var STYLES = [['natural', 'Natural & candid', 'ធម្មជាតិ'], ['classic', 'Classic & formal', 'បុរាណ និងផ្លូវការ'], ['romantic', 'Romantic', 'មនោសញ្ចេតនា'], ['fun', 'Fun & playful', 'សប្បាយ'], ['cinematic', 'Cinematic', 'បែបភាពយន្ត']];
+  var LOOKS = [['clean', 'Clean & bright', 'ភ្លឺស្អាត', 'Light, crisp, true colours.', 'ភ្លឺ ច្បាស់ ពណ៌ពិត។'], ['natural', 'Natural', 'ធម្មជាតិ', 'Just how the day felt.', 'ដូចអារម្មណ៍នៃថ្ងៃនោះ។'],
+    ['film', 'Film', 'បែបហ្វីល', 'Soft contrast, gentle grain, timeless.', 'ពន្លឺទន់ គ្រាប់ស្រាលៗ មិនចាស់។'], ['golden', 'Golden', 'ពណ៌មាស', 'Warm light and glowing skin.', 'ពន្លឺកក់ក្ដៅ និងស្បែកភ្លឺ។']];
+  var NEEDS = [['photos', 'Lots of edited photos', 'រូបកែច្រើន'], ['fast', 'Fast delivery', 'ប្រគល់លឿន'], ['originals', 'All original photos', 'រូបដើមទាំងអស់'], ['album', 'Prints & album', 'រូបបោះពុម្ព និងអាល់ប៊ុម'],
+    ['two', 'Two photographers', 'អ្នកថតពីរនាក់'], ['drone', 'Drone', 'ដ្រូន'], ['video', 'Video', 'វីដេអូ', 1], ['clips', 'Short clips', 'ឃ្លីបខ្លី', 1]];
+  var GROUP_NAMES = { couple: ['Couples', 'គូស្នេហ៍'], family: ['Family', 'គ្រួសារ'], details: ['Details', 'លម្អិត'], portraits: ['Portraits', 'រូបបុគ្គល'], groups: ['Groups', 'ក្រុម'], solo: ['Solo', 'ម្នាក់ឯង'],
+    bride_groom: ['Bride & groom', 'កូនកំលោះ កូនក្រមុំ'], kids: ['Kids', 'កុមារ'], other: ['More', 'ផ្សេងៗ'] };
+  function L2(pair) { return lang === 'km' ? pair[1] : pair[0]; }
+  function evById(id) { return B && B.events ? B.events.filter(function (e) { return e.id === id; })[0] : null; }
+  function evName(e) { return e ? (lang === 'km' && e.km ? e.km : e.name) : ''; }
+  function services(e) { var s = []; ['photo', 'video', 'photo_video'].forEach(function (x) { if (e && e.packages.some(function (p) { return p.service === x; })) s.push(x); }); return s; }
+  function pkName(p) { return lang === 'km' && p.name_km ? p.name_km : p.name; }
+  function priceHtml(p) { return p.price == null ? '<span class="pk-ask">' + TB('onRequest') + '</span>' : '<b>$' + p.price.toLocaleString('en-US') + '</b> <span>' + TB('from') + '</span>'; }
+  function tgUrl() { var t = String(B && B.telegram || '').trim().replace(/^@/, '').replace(/^https?:\/\/t\.me\//, ''); return t ? 'https://t.me/' + encodeURIComponent(t) : ''; }
+  function contactBtns() {
+    var t = tgUrl(), p = String(B && B.phone || '').replace(/[^\d+]/g, '');
+    return (t ? '<a class="btn primary" href="' + t + '" target="_blank" rel="noopener"><span class="wide-only">' + TB(A.sent ? 'tg' : 'msgTg') + '</span><span class="narrow-only">Telegram</span></a>' : p ? '<a class="btn primary" href="tel:' + esc(p) + '">' + TB('call') + '</a>' : '') +
+      (CFG.hasPf ? '<a class="btn ghost" href="' + esc(CFG.base || './') + '?page=portfolio" target="_top">' + TB('seeWork') + ' →</a>' : '');
   }
-  function layoutSteps() {
-    var f = document.getElementById('book'); if (!f) return;
-    var stepped = narrow.matches;
-    f.classList.toggle('stepped', stepped);
-    var sets = f.querySelectorAll('fieldset');
-    sets.forEach(function (s, i) { s.classList.toggle('cur', i === step); });
-    f.querySelectorAll('.progress i').forEach(function (p, i) { p.classList.toggle('on', i <= step); });
-    f.querySelector('.step-label').textContent = stepped ? T('step') + ' ' + (step + 1) + ' / 3' : '';
-    var last = step === sets.length - 1;
-    f.querySelector('[data-step=back]').style.visibility = step ? 'visible' : 'hidden';
-    f.querySelector('[data-step=next]').hidden = stepped && last;
-    f.querySelector('button[type=submit]').hidden = stepped && !last;
+  function steps(n) {
+    var names = ['s1', 's2', 's3', 's4'];
+    return '<ol class="bk-steps" aria-label="Steps">' + names.map(function (k, i) {
+      return '<li class="' + (i + 1 === n ? 'cur' : i + 1 < n ? 'done' : '') + '"' + (i + 1 === n ? ' aria-current="step"' : '') + '><span class="n">0' + (i + 1) + '</span>' + (i + 1 === n ? '<span class="l">' + TB(k) + '</span>' : '<span class="sr">' + TB(k) + '</span>') + '</li>';
+    }).join('<li class="ln" aria-hidden="true"></li>') + '</ol>';
   }
-  function checkFields(scope) {
-    var bad = null;
-    scope.querySelectorAll('[required]').forEach(function (el) {
-      var ok = !!el.value.trim(); el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = el;
+  function bar(backTo, label, contLabel, extra) {
+    return '<div class="bk-bar">' + (backTo ? '<button type="button" class="btn ghost" data-go="' + backTo + '">← ' + TB('back') + '</button>' : '<span></span>') +
+      '<span class="bk-pick">' + (label || '') + '</span><button type="submit" class="btn primary">' + (contLabel || TB('cont')) + ' →</button></div>' + (extra || '');
+  }
+  function forLine(e) { return '<p class="bk-for">' + TB('for') + ' <b>' + esc(evName(e)) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button></p>'; }
+  function img(id, size, alt, cls) { return '<img class="bimg' + (cls ? ' ' + cls : '') + '" data-bid="' + esc(id) + '" data-size="' + (size || 'thumb') + '" alt="' + esc(alt || '') + '"' + (IMG[(size || 'thumb') + id] ? ' src="' + IMG[(size || 'thumb') + id] + '"' : '') + ' />'; }
+  function loadImgs() {
+    var want = { thumb: [], large: [] };
+    document.querySelectorAll('img.bimg:not([src])').forEach(function (el) { var s = el.dataset.size === 'large' ? 'large' : 'thumb', id = el.dataset.bid; if (want[s].indexOf(id) < 0 && IMG[s + id] === undefined) want[s].push(id); });
+    ['large', 'thumb'].forEach(function (s) {
+      var list = want[s], n = s === 'large' ? 2 : 12;
+      for (var i = 0; i < list.length; i += n) (function (batch) {
+        batch.forEach(function (id) { IMG[s + id] = IMG[s + id] || ''; });
+        call('getBookingPhotos', batch, s).then(function (m) {
+          Object.keys(m).forEach(function (id) { IMG[s + id] = m[id]; document.querySelectorAll('img.bimg[data-bid="' + id + '"][data-size="' + s + '"]').forEach(function (el) { if (m[id]) el.src = m[id]; }); });
+        }).catch(function () { batch.forEach(function (id) { delete IMG[s + id]; }); });
+      })(list.slice(i, i + n));
     });
-    var box = document.getElementById('ferr');
-    if (bad) { box.innerHTML = '<p class="msg err">' + T('fill') + '</p>'; bad.focus(); return false; }
-    box.innerHTML = ''; return true;
   }
-  if (narrow.addEventListener) narrow.addEventListener('change', layoutSteps); else if (narrow.addListener) narrow.addListener(layoutSteps);
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('#book [data-step]'); if (!b) return;
-    var f = document.getElementById('book'), sets = f.querySelectorAll('fieldset');
-    if (b.dataset.step === 'next') { if (!checkFields(sets[step])) return; step = Math.min(step + 1, sets.length - 1); }
-    else step = Math.max(step - 1, 0);
-    layoutSteps();
-    var first = sets[step].querySelector('input, select, textarea'); if (first) first.focus({ preventScroll: true });
-    if (f.scrollIntoView) f.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  function pfThumbs(n) {
+    var ids = []; (CFG.pf || []).forEach(function (g) { g.ids.forEach(function (id) { if (ids.length < n) ids.push(id); }); });
+    return ids.length ? '<div class="bk-pf">' + ids.map(function (id) { return '<img loading="lazy" alt="" src="' + pfUrl(id, 300) + '" />'; }).join('') + '</div>' : '';
+  }
+  function workBlock(cls) {
+    if (!CFG.hasPf) return '';
+    return '<div class="bk-work ' + (cls || '') + '"><p class="eyebrow">' + TB('notSure') + '</p><p class="bk-work-t"><em>' + TB('seeWork') + '</em></p>' +
+      '<a class="btn ghost" href="' + esc(CFG.base || './') + '?page=portfolio" target="_top">' + TB('viewWork') + ' →</a>' + pfThumbs(4) + '<p class="fine">' + TB('kept') + '</p></div>';
+  }
+  function field(label, kmLabel, html, req) { return '<label class="bk-f"><span class="bk-l">' + label + kmSpan('', kmLabel) + (req ? ' <small class="req">*</small>' : '') + '</span>' + html + '</label>'; }
+  function v(k) { return esc(A[k] || ''); }
+
+  // ----- screens -----
+  function s1() {
+    var opts = '', fam = null;
+    (B.events || []).forEach(function (e) {
+      var f = lang === 'km' && e.fam_km ? e.fam_km : e.fam;
+      if (f !== fam) { opts += (fam !== null ? '</optgroup>' : '') + '<optgroup label="' + esc(f || '—') + '">'; fam = f; }
+      opts += '<option value="' + esc(e.id) + '"' + (A.event_id === e.id ? ' selected' : '') + '>' + esc(evName(e)) + '</option>';
+    });
+    if (fam !== null) opts += '</optgroup>';
+    var photo = B.booking_photo ? img(B.booking_photo, 'large', '', 'bk-hero-img') : '<div class="bk-hero-empty" aria-hidden="true"></div>';
+    return '<div class="bk-split"><aside class="bk-hero">' + photo + '<span class="bk-place">' + TB('place') + '</span>' + workBlock('on-photo') + '</aside>' +
+      '<section class="bk-main">' + steps(1) + '<form id="bk" data-step="1" novalidate><p class="eyebrow">' + TB('eyebrow') + '</p><h1 class="bk-t">' + TB('t1') + '</h1>' + (lang === 'en' ? '<p class="kmline big" lang="km">កក់ការថតរូប</p>' : '') +
+      '<p class="lede">' + esc(TB('lede1')) + '</p>' +
+      field(TB('name'), 'ឈ្មោះ', '<input name="name" required autocomplete="name" placeholder="' + TB('nameEg') + '" value="' + v('name') + '" />', 1) +
+      field(TB('phone'), 'ទូរស័ព្ទ', '<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="' + TB('phoneEg') + '" value="' + v('phone') + '" />', 1) +
+      field(TB('event'), 'ប្រភេទកម្មវិធី', '<select name="event_id" required><option value="">' + TB('pick') + '</option>' + opts + '<option value="other"' + (A.event_id === 'other' ? ' selected' : '') + '>' + TB('other') + '</option></select>', 1) +
+      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><div id="ferr" role="alert"></div>' +
+      bar('', '', TB('cont')) + '<p class="fine">' + TB('small1') + '</p></form>' + workBlock('below') + '</section></div>';
+  }
+  function s2(e) {
+    var svcs = services(e);
+    if (!svcs.length) return s2custom(e);
+    if (svcs.indexOf(A.service) < 0) A.service = svcs[0];
+    var pks = e.packages.filter(function (p) { return p.service === A.service; });
+    if (!A.package_id || (A.package_id !== 'help' && !pks.some(function (p) { return p.id === A.package_id; }))) { var r = pks.filter(function (p) { return p.rec; })[0] || pks[Math.floor(pks.length / 2)] || pks[0]; A.package_id = r ? r.id : 'help'; }
+    var feats = e.features.filter(function (f) { return f.service === A.service; }), keys = feats.filter(function (f) { return f.key; }).slice(0, 5);
+    var tabs = svcs.length > 1 ? '<p class="eyebrow">' + TB('need') + '</p><div class="pills" role="radiogroup">' + svcs.map(function (s) { return '<button type="button" class="pill" role="radio" aria-checked="' + (s === A.service) + '" data-svc="' + s + '">' + TB(s) + (lang === 'en' ? ' <span class="kmline" lang="km">' + LB.km[s] + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
+    var cards = '<div class="pk-grid" role="radiogroup">' + pks.map(function (p) {
+      var sel = A.package_id === p.id;
+      return '<label class="pk' + (sel ? ' sel' : '') + (p.rec ? ' rec' : '') + '">' + (p.rec ? '<span class="pk-tag">' + TB('rec') + '</span>' : '') + '<input type="radio" name="package_id" value="' + esc(p.id) + '"' + (sel ? ' checked' : '') + ' class="sr" />' +
+        '<span class="pk-svc">' + TB(p.service) + '</span><span class="pk-name">' + esc(pkName(p)) + '</span>' + (lang === 'en' && p.name_km ? '<span class="kmline" lang="km">' + esc(p.name_km) + '</span>' : '') +
+        '<span class="pk-desc">' + esc(lang === 'km' && p.desc_km ? p.desc_km : p.desc) + '</span><span class="pk-price">' + priceHtml(p) + '</span>' +
+        '<ul>' + keys.map(function (f) { var x = f.v[p.tier] || '—'; return '<li><span>' + esc(lang === 'km' && f.km ? f.km : f.f) + '</span><b>' + esc(x) + '</b></li>'; }).join('') + '</ul>' +
+        '<span class="pk-btn">' + (sel ? '✓ ' + TB('selected') : TB('choose') + ' ' + esc(pkName(p))) + '</span></label>';
+    }).join('') + '</div>';
+    var table = feats.length ? '<details class="pk-compare"><summary>' + TB('compare') + '</summary><p class="fine narrow-only">' + TB('swipe') + '</p><div class="pk-scroll"><table><thead><tr><th></th>' + pks.map(function (p) { return '<th>' + esc(pkName(p)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      feats.map(function (f) { return '<tr><th>' + esc(lang === 'km' && f.km ? f.km : f.f) + '</th>' + pks.map(function (p) { return '<td>' + esc(f.v[p.tier] || '—') + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '<tr class="pr"><th>' + TB('price') + '</th>' + pks.map(function (p) { return '<td>' + priceHtml(p) + '</td>'; }).join('') + '</tr></tbody></table></div></details>' : '';
+    var cur = pks.filter(function (p) { return p.id === A.package_id; })[0];
+    var help = '<label class="pk-help"><input type="radio" name="package_id" value="help"' + (A.package_id === 'help' ? ' checked' : '') + ' /> <span>' + TB('notSurePk') + '</span></label>';
+    return '<section class="bk-main wide">' + steps(2) + '<form id="bk" data-step="2"><p class="eyebrow">' + TB('e2') + (lang === 'en' ? ' · <span lang="km">កញ្ចប់សេវា</span>' : '') + '</p><h1 class="bk-t">' + TB('t2') + '</h1>' +
+      '<p class="bk-for">' + TB('for') + ' <b>' + esc(evName(e)) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button> · ' + TB('guide') + '</p>' + tabs + cards + table + help +
+      bar('1', cur ? '<em>' + esc(pkName(cur)) + ' · ' + TB(cur.service) + '</em>' : '<em>' + TB('help') + '</em>') + '</form></section>';
+  }
+  function s2custom(e) {
+    var needs = (A.needs || []);
+    return '<section class="bk-main">' + steps(2) + '<form id="bk" data-step="2c"><p class="eyebrow">' + TB('e2') + '</p><h1 class="bk-t">' + TB('t2c') + '</h1>' +
+      '<p class="bk-for">' + TB('for') + ' <b>' + esc(e ? evName(e) : TB('other')) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button>. ' + TB('quote') + '</p>' +
+      '<h2 class="bk-h">' + TB('matters') + '</h2><p class="fine">' + TB('mattersSub') + '</p><div class="pills">' + NEEDS.filter(function (n) { return !n[3] || B.video_on; }).map(function (n) {
+        return '<button type="button" class="pill" aria-pressed="' + (needs.indexOf(n[0]) >= 0) + '" data-need="' + n[0] + '">' + esc(L2([n[1], n[2]])) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="two">' + field(TB('howLong'), 'រយៈពេល', '<input name="duration" placeholder="' + TB('howLongEg') + '" value="' + v('duration') + '" />') + field(TB('anything'), 'ផ្សេងៗ', '<input name="extra" value="' + v('extra') + '" />') + '</div>' +
+      '<div class="bk-how"><p class="eyebrow">' + TB('how') + '</p><ol><li><b>01</b> ' + TB('how1') + '</li><li><b>02</b> ' + TB('how2') + '</li><li><b>03</b> ' + TB('how3') + '</li></ol></div>' +
+      bar('1', '<em>' + TB('custom') + '</em>') + '</form></section>';
+  }
+  function s3(e) {
+    var stylesSel = A.styles || [], poses = A.poses || [];
+    var looks = B.looks && B.looks.clean ? '<h2 class="bk-h">' + TB('look') + kmSpan('', 'ពណ៌រូបថត') + '</h2><p class="fine">' + TB('lookSub') + '</p><div class="looks" role="radiogroup">' + LOOKS.map(function (l) {
+      var sel = A.look === l[0];
+      return '<button type="button" role="radio" aria-checked="' + sel + '" class="look' + (sel ? ' sel' : '') + (A.look && !sel ? ' dim' : '') + '" data-look="' + l[0] + '">' + img(B.looks[l[0]], 'thumb', l[1]) + '<span>' + esc(L2([l[1], l[2]])) + '</span></button>';
+    }).join('') + '</div>' + (A.look ? '<p class="look-q">“' + esc(L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(3))) + '”</p>' : '') : '';
+    var byId = {}; (B.poses || []).forEach(function (p) { byId[p.id] = p; });
+    var tray = poses.length ? '<div class="tray"><p class="eyebrow">' + TB('yourList') + '</p><div class="tray-list">' + poses.map(function (id) { var p = byId[id]; return p ? '<span class="tray-i">' + img(p.img, 'thumb', p.name) + '<button type="button" data-unpose="' + esc(id) + '" aria-label="' + TB('remove') + ' ' + esc(p.name) + '">×</button></span>' : ''; }).join('') +
+      '</div><p class="fine">' + poses.length + ' ' + TB('onList') + ' · ' + TB('upTo') + '</p></div>' : '';
+    var mine = poses.length || UP.length || A.links || A.feeling;
+    return '<section class="bk-main">' + steps(3) + '<form id="bk" data-step="3"><p class="eyebrow">' + TB('s3') + '</p><h1 class="bk-t">' + TB('t3') + '</h1>' + (e ? forLine(e) : '') +
+      (e && e.new_for_us ? '<div class="bk-new"><p>' + TB('newFor') + '</p>' + (CFG.hasPf ? '<a href="' + esc(CFG.base || './') + '?page=portfolio" target="_top">' + TB('seeWork') + ' →</a>' : '') + '</div>' : '') +
+      '<h2 class="bk-h">' + TB('style') + ' <small>· ' + TB('pickAny') + '</small>' + kmSpan('', 'រចនាប័ទ្ម') + '</h2><div class="pills">' + STYLES.map(function (s) {
+        return '<button type="button" class="pill" aria-pressed="' + (stylesSel.indexOf(s[0]) >= 0) + '" data-style="' + s[0] + '">' + esc(L2([s[1], s[2]])) + '</button>';
+      }).join('') + '</div>' + looks +
+      '<h2 class="bk-h">' + TB('poses') + ' <small>· ' + TB('optional') + '</small>' + kmSpan('', 'ការតាំងខ្លួន') + '</h2><p class="fine">' + TB('posesSub') + '</p>' +
+      '<div class="pills"><button type="button" class="pill" aria-pressed="' + !mine + '" data-poses="suggest">' + TB('suggest') + '</button><button type="button" class="pill" aria-pressed="' + !!mine + '" data-poses="open">' + (poses.length ? TB('editMine') + ' (' + poses.length + ')' : TB('pickMine') + ' →') + '</button></div>' + tray +
+      bar('2', '') + '</form></section>';
+  }
+  function s4(e) {
+    var pk = e && e.packages.filter(function (p) { return p.id === A.package_id; })[0];
+    var lookName = A.look ? L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(1, 3)) : '—';
+    var styleNames = (A.styles || []).map(function (k) { var s = STYLES.filter(function (x) { return x[0] === k; })[0]; return s ? L2([s[1], s[2]]) : ''; }).join(', ') || '—';
+    var own = UP.length + (A.links ? 1 : 0);
+    var posesTxt = (A.poses || []).length || own ? (A.poses || []).length + ' ' + TB('ours') + (own ? ' · ' + own + ' ' + TB('yours') : '') : TB('suggest');
+    var row = function (k, val, go) { return '<div><dt>' + k + '</dt><dd>' + esc(val) + ' <button type="button" class="linkish" data-go="' + go + '">' + TB('edit') + '</button></dd></div>'; };
+    var pkTxt = pk ? pkName(pk) + ' · ' + TB(pk.service) : A.package_id === 'help' ? TB('help') : TB('custom');
+    return '<div class="bk-two"><section class="bk-main">' + steps(4) + '<form id="bk" data-step="4" novalidate><p class="eyebrow">' + TB('s4') + '</p><h1 class="bk-t">' + TB('t4') + '</h1>' + (lang === 'en' ? '<p class="kmline big" lang="km">ពេលវេលា និងទីកន្លែង</p>' : '') + '<p class="lede">' + TB('sub4') + '</p>' +
+      '<div class="two">' + field(TB('date'), 'កាលបរិច្ឆេទ', '<input type="date" name="shoot_date" value="' + v('shoot_date') + '" />') + field(TB('time'), 'ម៉ោង', '<input name="start_time" placeholder="' + TB('timeEg') + '" value="' + v('start_time') + '" />') + '</div>' +
+      '<label class="bk-check"><input type="checkbox" name="date_not_fixed" value="1"' + (A.date_not_fixed ? ' checked' : '') + ' /> ' + TB('nofix') + '</label>' +
+      '<div class="two">' + field(TB('where'), 'ទីកន្លែង', '<input name="place" placeholder="' + TB('whereEg') + '" value="' + v('place') + '" />') + field(TB('guests') + ' <small>(' + TB('optional') + ')</small>', 'ភ្ញៀវ', '<input name="guests" inputmode="numeric" value="' + v('guests') + '" />') + '</div>' +
+      field(TB('pay') + ' <small>(' + TB('optional') + ')</small>', 'ការបង់ប្រាក់', '<input name="payment_q" placeholder="' + TB('payEg') + '" value="' + v('payment_q') + '" />') +
+      field(TB('notes'), '', '<textarea name="notes" rows="3" placeholder="' + TB('notesEg') + '">' + v('notes') + '</textarea>') +
+      '<div id="ferr" role="alert"></div>' + bar('3', '', TB('send')) + '<p class="fine center">' + TB('small4') + '</p></form></section>' +
+      '<aside class="bk-sum"><p class="eyebrow">' + TB('summary') + '</p><dl>' + row(TB('event'), evName(e) || TB('other'), 1) + row(TB('s2'), pkTxt, 2) +
+      (A.package_id === 'custom' || !pk && A.package_id !== 'help' ? '' : '') + row(TB('look'), lookName, 3) + row(TB('style'), styleNames, 3) + row(TB('poses'), posesTxt, 3) + '</dl></aside></div>';
+  }
+  function sent() {
+    return '<section class="bk-end"><span class="flower" aria-hidden="true"></span><p class="eyebrow">' + TB('sent') + (lang === 'en' ? ' · <span lang="km">បានផ្ញើរួចរាល់</span>' : '') + '</p>' +
+      '<h1 class="bk-t">' + TB('thanks') + ', <em>' + esc(A.sentName || '') + '</em></h1><p class="lede">' + TB('sentBody') + '</p><div class="bk-btns">' + contactBtns() + '</div>' +
+      (A.sentCopy ? '<p class="fine">' + TB('copy') + ': ' + esc(A.sentCopy) + '</p>' : '') + '<p><button type="button" class="linkish" id="again">' + TB('another') + '</button></p></section>';
+  }
+  function paused() {
+    var msg = (lang === 'km' ? B.closed_msg_km : B.closed_msg) || TB('pausedBody');
+    return '<section class="bk-end"><span class="flower" aria-hidden="true"></span><p class="eyebrow">' + TB('paused') + (lang === 'en' ? ' · <span lang="km">ផ្អាកការកក់</span>' : '') + '</p>' +
+      '<h1 class="bk-t">' + TB('pausedT') + '</h1><p class="lede">' + esc(msg) + '</p><div class="bk-btns">' + contactBtns() + '</div></section>';
+  }
+  function renderBook() {
+    document.body.classList.add('is-book');
+    if (BERR) { main.innerHTML = '<section class="bk-end"><p class="lede">' + TB('loadErr') + '</p><p><button class="btn" type="button" id="bk-retry">' + TB('tryAgain') + '</button></p></section>'; return; }
+    if (!B) { main.innerHTML = '<p class="loading-page">' + TB('loading') + '<span class="dots"></span></p>'; return; }
+    if (A.sent) { main.innerHTML = sent(); return; }
+    if (!B.booking_on) { main.innerHTML = paused(); return; }
+    var e = evById(A.event_id);
+    if (A.step > 1 && !A.event_id) A.step = 1;
+    main.innerHTML = A.step === 1 ? s1() : A.step === 2 ? s2(e) : A.step === 3 ? s3(e) : s4(e);
+    if (SHEET) openSheet(true);
+    loadImgs();
+  }
+  function go(n) { A.step = n; keep(); renderBook(); window.scrollTo(0, 0); var h = main.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  function readForm(f) { new FormData(f).forEach(function (val, k) { if (k !== 'website') A[k] = String(val).trim(); }); if (f.dataset.step === '4') A.date_not_fixed = !!f.querySelector('[name=date_not_fixed]:checked'); keep(); }
+  function bad(f, el, msg) { el.setAttribute('aria-invalid', 'true'); f.querySelector('#ferr').innerHTML = '<p class="msg err">' + msg + '</p>'; el.focus(); return false; }
+
+  // ----- pose sheet -----
+  function openSheet(re) {
+    var list = B.poses || [], groups = [];
+    Object.keys(GROUP_NAMES).forEach(function (g) { var n = list.filter(function (p) { return p.group === g; }).length; if (n) groups.push([g, n]); });
+    if (!SHEET || !re) SHEET = { g: groups.length ? groups[0][0] : '' };
+    var mine = A.poses || [], g = SHEET.g;
+    var html = '<div class="psheet" role="dialog" aria-modal="true" aria-label="' + TB('pickPoses') + '"><div class="psheet-in"><header class="sheet-h"><div><p class="eyebrow">' + TB('pickPoses') + ' · ' + TB('optional') + '</p></div>' +
+      '<button type="button" class="btn primary" data-sheet="done">' + TB('done') + ' · ' + mine.length + '</button></header>' +
+      (groups.length ? '<div class="sheet-tabs" role="tablist">' + groups.map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] === g) + '" data-sheet-g="' + x[0] + '">' + esc(L2(GROUP_NAMES[x[0]])) + ' <span>' + x[1] + '</span></button>'; }).join('') + '</div>' +
+        '<div class="strip">' + list.filter(function (p) { return p.group === g; }).map(function (p, i) {
+          var on = mine.indexOf(p.id) >= 0;
+          return '<figure class="frame' + (i % 2 ? ' low' : '') + (on ? ' on' : '') + '">' + img(p.img, 'thumb', p.name) + '<figcaption><em>' + (i + 1) + '.</em> ' + esc(lang === 'km' && p.km ? p.km : p.name) + '</figcaption>' +
+            '<button type="button" class="pill' + (on ? ' on' : '') + '" data-pose="' + esc(p.id) + '" aria-pressed="' + on + '">' + (on ? '✓ ' + TB('added') : '+ ' + TB('add')) + '</button></figure>';
+        }).join('') + '</div>' : '<p class="fine">' + TB('noPoses') + '</p>') +
+      '<section class="own"><h3 class="bk-h">' + TB('ownIdeas') + '</h3><label class="drop"><input type="file" accept="image/*" multiple id="own-up" class="sr" /><b>' + TB('upload') + '</b><span>' + TB('uploadSub') + '</span>' +
+      (UP.length ? '<span class="drop-n">' + UP.length + ' / 3</span>' : '') + '</label>' +
+      field(TB('links'), '', '<input id="own-links" value="' + v('links') + '" placeholder="https://" />') + field(TB('feeling'), 'អារម្មណ៍', '<input id="own-feel" value="' + v('feeling') + '" placeholder="' + TB('feelingEg') + '" />') + '</section></div></div>';
+    var old = document.querySelector('.psheet'); if (old) old.remove();
+    document.body.insertAdjacentHTML('beforeend', html); document.body.style.overflow = 'hidden';
+    loadImgs();
+  }
+  function closeSheet() {
+    var l = document.getElementById('own-links'), f = document.getElementById('own-feel');
+    if (l) A.links = l.value.trim(); if (f) A.feeling = f.value.trim();
+    SHEET = null; keep(); var s = document.querySelector('.psheet'); if (s) s.remove(); document.body.style.overflow = ''; renderBook();
+  }
+  function shrink(file) {
+    return new Promise(function (res) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { var s = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .8).split(',')[1]); };
+      im.onerror = function () { res(''); }; im.src = url;
+    });
+  }
+
+  // ----- events -----
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.id === 'bk-retry') { BERR = ''; renderBook(); loadBooking(); return; }
+    if (t.id === 'again') { A = { step: 1, name: A.name, phone: A.phone }; UP = []; keep(); renderBook(); return; }
+    var gEl = t.closest('[data-go]'); if (gEl && document.body.classList.contains('is-book')) { var f = document.getElementById('bk'); if (f) readForm(f); go(Number(gEl.dataset.go)); return; }
+    var x = t.closest('[data-svc]'); if (x) { A.service = x.dataset.svc; A.package_id = ''; keep(); renderBook(); return; }
+    x = t.closest('[data-need]'); if (x) { var nd = A.needs || []; var k = x.dataset.need, i = nd.indexOf(k); if (i >= 0) nd.splice(i, 1); else nd.push(k); A.needs = nd; x.setAttribute('aria-pressed', i < 0); keep(); return; }
+    x = t.closest('[data-style]'); if (x) { var st = A.styles || []; var k2 = x.dataset.style, j = st.indexOf(k2); if (j >= 0) st.splice(j, 1); else st.push(k2); A.styles = st; x.setAttribute('aria-pressed', j < 0); keep(); return; }
+    x = t.closest('[data-look]'); if (x) { A.look = A.look === x.dataset.look ? '' : x.dataset.look; keep(); renderBook(); return; }
+    x = t.closest('[data-poses]'); if (x) { if (x.dataset.poses === 'suggest') { A.poses = []; A.links = ''; A.feeling = ''; UP = []; keep(); renderBook(); } else openSheet(); return; }
+    x = t.closest('[data-unpose]'); if (x) { A.poses = (A.poses || []).filter(function (id) { return id !== x.dataset.unpose; }); keep(); renderBook(); return; }
+    x = t.closest('[data-sheet-g]'); if (x) { SHEET.g = x.dataset.sheetG; openSheet(true); return; }
+    x = t.closest('[data-pose]'); if (x) {
+      var ps = A.poses || [], id = x.dataset.pose, n = ps.indexOf(id);
+      if (n >= 0) ps.splice(n, 1); else { if (ps.length >= 10) { toast(TB('max10')); return; } ps.push(id); }
+      A.poses = ps; keep(); var keepX = document.querySelector('.strip') ? document.querySelector('.strip').scrollLeft : 0; openSheet(true); var s2el = document.querySelector('.strip'); if (s2el) s2el.scrollLeft = keepX; return;
+    }
+    if (t.closest('[data-sheet=done]') || (t.classList && t.classList.contains('psheet'))) { closeSheet(); return; }
   });
-  document.addEventListener('keydown', function (e) {
-    // Enter in a one-line field moves to the next step instead of sending early
-    var f = e.target.closest && e.target.closest('#book.stepped');
-    if (!f || e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return;
-    var sets = f.querySelectorAll('fieldset'); if (step < sets.length - 1) { e.preventDefault(); f.querySelector('[data-step=next]').click(); }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.querySelector('.psheet')) closeSheet(); });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'own-up') {
+      var files = [].slice.call(t.files || [], 0, 3 - UP.length);
+      Promise.all(files.map(shrink)).then(function (list) { list.forEach(function (b) { if (b && UP.length < 3) UP.push(b); }); openSheet(true); });
+      return;
+    }
+    if (t.name === 'package_id' && t.form && t.form.id === 'bk') { A.package_id = t.value; keep(); renderBook(); }
   });
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (f.id !== 'bk') return;
+    ev.preventDefault();
+    var step = f.dataset.step;
+    f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    if (step === '1') {
+      if (f.website && f.website.value) return;
+      var nm = f.elements.name, ph = f.elements.phone, evs = f.elements.event_id;
+      if (!nm.value.trim()) return bad(f, nm, TB('fill'));
+      if (ph.value.replace(/\D/g, '').length < 6) return bad(f, ph, TB('phoneBad'));
+      if (!evs.value) return bad(f, evs, TB('fill'));
+      if (A.event_id !== evs.value) { A.package_id = ''; A.service = ''; }
+      readForm(f); go(2); return;
+    }
+    if (step === '2' || step === '2c') { readForm(f); go(3); return; }
+    if (step === '3') { go(4); return; }
+    if (step === '4') {
+      readForm(f);
+      var e = evById(A.event_id), pk = e && e.packages.filter(function (p) { return p.id === A.package_id; })[0], b = f.querySelector('button[type=submit]');
+      var o = {
+        lang: lang, name: A.name, phone: A.phone, event_id: e ? e.id : '', event_other: e ? '' : 'Other', package_id: pk ? pk.id : A.package_id === 'help' ? 'help' : '', service: pk ? pk.service : A.service || '',
+        needs: e && services(e).length ? '' : (A.needs || []).map(function (k) { var n = NEEDS.filter(function (x) { return x[0] === k; })[0]; return n ? n[1] : k; }).join(', '),
+        duration: A.duration || '', look: A.look || '', posing_styles: (A.styles || []).map(function (k) { var s = STYLES.filter(function (x) { return x[0] === k; })[0]; return s ? s[1] : k; }).join(', '),
+        pose_ids: (A.poses || []).join(','), own_pose_links: A.links || '', feeling: A.feeling || '', uploads: UP,
+        shoot_date: A.shoot_date || '', start_time: A.start_time || '', place: A.place || '', guests: A.guests || '', payment_q: A.payment_q || '', date_not_fixed: A.date_not_fixed ? '1' : '',
+        notes: [A.extra, A.notes].filter(Boolean).join('\n')
+      };
+      b.disabled = true; b.textContent = TB('sending') + '…';
+      call('submitEnquiry', o).then(function () {
+        var copy = [evName(e) || TB('other'), pk ? pkName(pk) + ' · ' + TB(pk.service) : '', A.look ? L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(1, 3)) : '', (A.poses || []).length ? (A.poses || []).length + ' ' + TB('poses').toLowerCase() : ''].filter(Boolean).join(' · ');
+        A = { step: 1, sent: true, sentName: o.name, sentCopy: copy, name: o.name, phone: o.phone }; UP = []; keep(); renderBook(); window.scrollTo(0, 0);
+      }).catch(function (err) { b.disabled = false; b.textContent = TB('send') + ' →'; f.querySelector('#ferr').innerHTML = '<p class="msg err">' + esc(errText(err)) + '</p>'; });
+    }
+  });
+  // keep answers while typing, so a reload or a visit to the portfolio loses nothing
+  document.addEventListener('input', function (ev) {
+    var f = ev.target.form; if (!f || f.id !== 'bk' || !ev.target.name || ev.target.name === 'website' || ev.target.type === 'radio') return;
+    A[ev.target.name] = ev.target.type === 'checkbox' ? ev.target.checked : String(ev.target.value).trim(); keep();
+  });
+  function loadBooking() {
+    call('getBooking').then(function (d) { B = d || {}; renderBook(); }).catch(function () { BERR = '1'; renderBook(); });
+  }
+
+  // ---------- Client gallery (?g=token): open with phone → your photos ----------
+  var G = null, GERR = '', GIMG = {}, GTAB = '';
+  function gKey() { return 'phka_gal_' + String(params.g || '').slice(0, 40); }
+  function gSession() { try { var s = JSON.parse(localStorage.getItem(gKey()) || 'null'); return s && s.exp > Date.now() ? s.session : ''; } catch (e) { return ''; } }
+  var LG = {
+    en: { yours: 'Your photos', welcome: 'Welcome, <em>your photos are here</em>', type: 'Type the phone number you booked with.', phone: 'Phone number', open: 'Open my photos', opening: 'Opening',
+      wrong: 'Wrong number? Message us on Telegram', yourDay: 'Your day', signout: 'Sign out', dlAll: 'Download all', openUntil: 'open until', ready: 'ready', readyBy: 'ready by', photos: 'photos',
+      sneak: 'Sneak peek', full: 'Full gallery', video: 'Video', prints: 'Prints', originals: 'All original photos', pick: 'pick', picked: 'picked', favs: 'favourites',
+      noteSneak: 'Your sneak peek is ready to post today.', noteFav: 'Tap ♡ to keep favourites for your prints.', save: 'Save', questions: 'Questions about your photos?', msg: 'Message us on Telegram',
+      closed: 'This gallery has closed.', closedSub: 'Message us for a copy of your photos.', notYet: 'Not ready yet.', watch: 'Watch your video', origOpen: 'Open the folder', loading: 'Loading', fav: 'Favourite', close: 'Close', prev: 'Previous', next: 'Next', s1: "'s" },
+    km: { yours: 'រូបថតរបស់អ្នក', welcome: 'សូមស្វាគមន៍ <em>រូបថតរបស់អ្នកនៅទីនេះ</em>', type: 'វាយលេខទូរស័ព្ទដែលអ្នកបានប្រើពេលកក់។', phone: 'លេខទូរស័ព្ទ', open: 'បើករូបថតរបស់ខ្ញុំ', opening: 'កំពុងបើក',
+      wrong: 'លេខខុស? ផ្ញើសារមកយើងតាម Telegram', yourDay: 'ថ្ងៃរបស់អ្នក', signout: 'ចាកចេញ', dlAll: 'ទាញយកទាំងអស់', openUntil: 'បើករហូតដល់', ready: 'រួចរាល់', readyBy: 'រួចនៅ', photos: 'រូប',
+      sneak: 'រូបមើលមុន', full: 'វិចិត្រសាលពេញ', video: 'វីដេអូ', prints: 'រូបបោះពុម្ព', originals: 'រូបដើមទាំងអស់', pick: 'ជ្រើស', picked: 'បានជ្រើស', favs: 'រូបចូលចិត្ត',
+      noteSneak: 'រូបមើលមុនរបស់អ្នករួចរាល់ អាចបង្ហោះថ្ងៃនេះបាន។', noteFav: 'ចុច ♡ ដើម្បីរក្សារូបចូលចិត្តសម្រាប់បោះពុម្ព។', save: 'រក្សាទុក', questions: 'មានសំណួរអំពីរូបថត?', msg: 'ផ្ញើសារតាម Telegram',
+      closed: 'វិចិត្រសាលនេះបានបិទហើយ។', closedSub: 'ផ្ញើសារមកយើង ដើម្បីទទួលបានច្បាប់ចម្លង។', notYet: 'មិនទាន់រួចរាល់។', watch: 'មើលវីដេអូរបស់អ្នក', origOpen: 'បើកថត', loading: 'កំពុងផ្ទុក', fav: 'ចូលចិត្ត', close: 'បិទ', prev: 'មុន', next: 'បន្ទាប់', s1: '' }
+  };
+  function TG(k) { return (LG[lang] && LG[lang][k]) || LG.en[k] || k; }
+  function gTg() { var t = String(G && G.telegram || '').replace(/^@/, '').replace(/^https?:\/\/t\.me\//, ''); return t ? 'https://t.me/' + encodeURIComponent(t) : ''; }
+  function gDate(iso) { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return ''; var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString(lang === 'km' ? 'km-KH' : 'en-GB', { day: 'numeric', month: 'long' }); }
+  function renderGalLogin(err) {
+    document.body.classList.add('is-gal');
+    main.innerHTML = '<div class="bk-split gal-login"><aside class="bk-hero"><div class="bk-hero-empty" aria-hidden="true"></div><span class="bk-place">' + TG('yourDay') + '</span></aside>' +
+      '<section class="bk-main"><form id="gal" novalidate><p class="eyebrow">' + TG('yours') + (lang === 'en' ? ' · <span lang="km">រូបថតរបស់អ្នក</span>' : '') + '</p><h1 class="bk-t">' + TG('welcome') + '</h1><p class="lede">' + TG('type') + '</p>' +
+      '<label class="bk-f"><span class="bk-l">' + TG('phone') + (lang === 'en' ? ' <span class="kmline" lang="km">លេខទូរស័ព្ទ</span>' : '') + '</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="012 345 678" /></label>' +
+      '<div id="ferr" role="alert">' + (err ? '<p class="msg err">' + esc(err) + '</p>' : '') + '</div><div class="bk-bar"><span></span><button class="btn primary" type="submit">' + TG('open') + ' →</button></div>' +
+      '<p class="fine"><a id="gal-tg" href="#">' + TG('wrong') + '</a></p></form></section></div>';
+  }
+  function loadGallery() {
+    var s = gSession(); if (!s) { renderGalLogin(); return; }
+    main.innerHTML = '<p class="loading-page">' + TG('loading') + '<span class="dots"></span></p>';
+    call('getGallery', s).then(function (d) { G = d; renderGallery(); }).catch(function (e) { try { localStorage.removeItem(gKey()); } catch (x) { } renderGalLogin(errText(e)); });
+  }
+  function gStage() { var st = (G.stages || []); var cur = st.filter(function (x) { return x.key === GTAB; })[0]; if (!cur) { cur = st.filter(function (x) { return x.ids.length || x.link; })[0] || st[0]; GTAB = cur ? cur.key : ''; } return cur; }
+  function renderGallery() {
+    document.body.classList.add('is-gal');
+    if (G.closed) { main.innerHTML = '<section class="bk-end"><span class="flower" aria-hidden="true"></span><h1 class="bk-t">' + TG('closed') + '</h1><p class="lede">' + TG('closedSub') + '</p>' + (gTg() ? '<div class="bk-btns"><a class="btn primary" href="' + gTg() + '" target="_blank" rel="noopener">' + TG('msg') + '</a></div>' : '') + '</section>'; return; }
+    var cur = gStage(), favs = G.favs || [], ev = lang === 'km' && G.event_km ? G.event_km : G.event;
+    var tabs = (G.stages || []).map(function (x) {
+      var n = x.key === 'prints' ? favs.length : x.ids.length, ready = n || x.link;
+      var sub = x.key === 'prints' ? (x.what ? TG('pick') + ' · ' : '') + favs.length + ' ' + TG('picked') : ready ? (x.ids.length ? x.ids.length + ' ' + TG('photos') + ' · ' : '') + TG('ready') : x.due ? TG('readyBy') + ' ' + gDate(x.due) : TG('notYet');
+      return '<button type="button" class="gal-tab' + (x.key === cur.key ? ' on' : '') + (ready || x.key === 'prints' ? '' : ' dim') + '" data-gtab="' + x.key + '"><b>' + TG(x.key) + '</b><span>' + esc(sub) + '</span></button>';
+    }).join('');
+    var ids = cur ? (cur.key === 'prints' ? favs.slice() : cur.ids) : [];
+    var body;
+    if (cur && cur.key === 'video') body = cur.link ? '<p><a class="btn primary" href="' + esc(cur.link) + '" target="_blank" rel="noopener">' + TG('watch') + ' →</a></p>' : '<p class="fine">' + TG('notYet') + (cur.due ? ' ' + TG('readyBy') + ' ' + gDate(cur.due) : '') + '</p>';
+    else if (cur && cur.key === 'originals') body = cur.link ? '<p><a class="btn primary" href="' + esc(cur.link) + '" target="_blank" rel="noopener">' + TG('origOpen') + ' →</a></p>' : '<p class="fine">' + TG('notYet') + '</p>';
+    else body = ids.length ? '<div class="gal-grid">' + ids.map(function (id, i) {
+      var on = favs.indexOf(id) >= 0;
+      return '<figure class="gal-ph"><button type="button" class="gal-open" data-gopen="' + i + '" aria-label="' + TG('photos') + ' ' + (i + 1) + '"><img class="gimg" data-gid="' + esc(id) + '" alt=""' + (GIMG['t' + id] ? ' src="' + GIMG['t' + id] + '"' : '') + ' /></button>' +
+        (G.favs_on ? '<button type="button" class="gal-fav' + (on ? ' on' : '') + '" data-gfav="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + TG('fav') + '">' + (on ? '♥' : '♡') + '</button>' : '') +
+        (G.downloads ? '<button type="button" class="gal-save" data-gsave="' + esc(id) + '">↓ ' + TG('save') + '</button>' : '') + '</figure>';
+    }).join('') + '</div>' : '<p class="fine">' + TG('notYet') + (cur && cur.due ? ' ' + TG('readyBy') + ' ' + gDate(cur.due) : '') + '</p>';
+    var note = cur && (cur.key === 'sneak' || G.favs_on) && ids.length ? '<div class="gal-note"><span>' + (cur.key === 'sneak' ? TG('noteSneak') + ' ' : '') + (G.favs_on ? TG('noteFav') : '') + '</span>' + (G.favs_on ? '<b>♥ ' + favs.length + ' ' + TG('favs') + '</b>' : '') + '</div>' : '';
+    main.innerHTML = '<section class="gal"><div class="gal-top"><span class="gal-who">' + esc(String(G.name || '').toUpperCase()) + '</span><button type="button" class="linkish" id="gal-out">' + TG('signout') + '</button></div>' +
+      '<header class="gal-head"><div><p class="eyebrow">' + esc([gDate(G.date), G.place].filter(Boolean).join(' · ')) + '</p><h1 class="bk-t">' + esc(G.name) + TG('s1') + ' <em>' + esc(ev) + '</em></h1>' +
+      (G.open_until ? '<p class="fine">' + TG('openUntil') + ' ' + gDate(G.open_until) + '</p>' : '') + '</div>' + (G.zip ? '<a class="btn primary" href="' + esc(G.zip) + '" target="_blank" rel="noopener">↓ ' + TG('dlAll') + '</a>' : '') + '</header>' +
+      '<div class="gal-tabs" role="tablist">' + tabs + '</div>' + note + body +
+      (gTg() ? '<footer class="gal-foot"><span>' + TG('questions') + '</span><a href="' + gTg() + '" target="_blank" rel="noopener">' + TG('msg') + ' →</a></footer>' : '') + '</section>';
+    loadGThumbs();
+  }
+  function loadGThumbs() {
+    var want = []; document.querySelectorAll('img.gimg:not([src])').forEach(function (el) { var id = el.dataset.gid; if (want.indexOf(id) < 0 && GIMG['t' + id] === undefined) want.push(id); });
+    for (var i = 0; i < want.length; i += 12) (function (batch) {
+      batch.forEach(function (id) { GIMG['t' + id] = ''; });
+      call('getGalleryPhotos', gSession(), batch, 'thumb').then(function (m) { Object.keys(m).forEach(function (id) { GIMG['t' + id] = m[id]; document.querySelectorAll('img.gimg[data-gid="' + id + '"]').forEach(function (el) { if (m[id]) el.src = m[id]; }); }); })
+        .catch(function () { batch.forEach(function (id) { delete GIMG['t' + id]; }); });
+    })(want.slice(i, i + 12));
+  }
+  function gLarge(id) { if (GIMG['l' + id]) return Promise.resolve(GIMG['l' + id]); return call('getGalleryPhotos', gSession(), [id], 'large').then(function (m) { if (m[id]) GIMG['l' + id] = m[id]; return m[id] || ''; }); }
+  function gSaveFile(id) {
+    gLarge(id).then(function (src) { if (!src) return; var a = document.createElement('a'); a.href = src; a.download = 'photo-' + id.slice(0, 8) + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); });
+  }
+  function gViewer(at) {
+    var ids = GTAB === 'prints' ? (G.favs || []).slice() : (gStage() || { ids: [] }).ids;
+    var v = document.createElement('div'); v.className = 'viewer gal-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+    v.innerHTML = '<div class="stage"><img alt="" /></div><div class="v-row"><button type="button" class="btn" data-gv="prev">‹ ' + TG('prev') + '</button>' +
+      (G.favs_on ? '<button type="button" class="btn" data-gv="fav"></button>' : '') + (G.downloads ? '<button type="button" class="btn" data-gv="save">↓ ' + TG('save') + '</button>' : '') +
+      '<button type="button" class="btn" data-gv="next">' + TG('next') + ' ›</button><button type="button" class="btn primary" data-gv="close">' + TG('close') + '</button></div>';
+    document.body.appendChild(v); var release = trap(v, function () { close(); }), img = v.querySelector('img');
+    function show(n) {
+      at = (n + ids.length) % ids.length; var id = ids[at]; img.src = GIMG['t' + id] || '';
+      var f = v.querySelector('[data-gv=fav]'); if (f) { var on = (G.favs || []).indexOf(id) >= 0; f.textContent = (on ? '♥ ' : '♡ ') + TG('fav'); f.classList.toggle('primary', on); }
+      gLarge(id).then(function (src) { if (src && ids[at] === id) img.src = src; });
+    }
+    function close() { release(); v.remove(); renderGallery(); }
+    v.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-gv]'); if (!b) return;
+      var k = b.dataset.gv; if (k === 'close') close(); else if (k === 'prev') show(at - 1); else if (k === 'next') show(at + 1); else if (k === 'save') gSaveFile(ids[at]); else if (k === 'fav') gFav(ids[at]).then(function () { show(at); });
+    });
+    v.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+    var x0 = 0; v.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true }); v.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
+    show(at);
+  }
+  function gFav(id) {
+    var favs = G.favs || [], on = favs.indexOf(id) < 0;
+    G.favs = on ? favs.concat([id]) : favs.filter(function (x) { return x !== id; });
+    return call('toggleFav', gSession(), id, on).catch(function (e) { G.favs = favs; toast(errText(e)); });
+  }
   document.addEventListener('submit', function (e) {
-    if (e.target.id !== 'book') return;
-    e.preventDefault();
-    var f = e.target;
-    if (!checkFields(f)) { var bad = f.querySelector('[aria-invalid=true]'); if (bad) { step = +bad.closest('fieldset').dataset.step; layoutSteps(); bad.focus(); } return; }
-    var fd = new FormData(f), o = { lang: lang }, b = f.querySelector('button[type=submit]');
-    fd.forEach(function (v, k) { o[k] = String(v); });
-    if (o.event_id === 'other') { o.event_id = ''; o.event_other = 'Other'; }
-    b.disabled = true; b.textContent = T('sending') + '…';
-    call('submitEnquiry', o).then(function () {
-      step = 0;
-      main.innerHTML = '<section class="done"><div class="mark">' + ICON.ok + '</div><h1>' + T('sentTitle') + '</h1><p>' + T('thanks') + '</p><p><button class="btn" type="button" id="again">' + T('another') + '</button></p></section>';
-      window.scrollTo(0, 0);
-    }).catch(function (err) { b.disabled = false; b.textContent = T('submit'); document.getElementById('ferr').innerHTML = '<p class="msg err">' + esc(errText(err)) + '</p>'; });
+    if (e.target.id !== 'gal') return; e.preventDefault();
+    var f = e.target, ph = f.elements.phone, b = f.querySelector('button[type=submit]');
+    if (ph.value.replace(/\D/g, '').length < 6) { ph.setAttribute('aria-invalid', 'true'); f.querySelector('#ferr').innerHTML = '<p class="msg err">' + TG('type') + '</p>'; ph.focus(); return; }
+    b.disabled = true; b.textContent = TG('opening') + '…';
+    call('openGallery', params.g, ph.value).then(function (r) {
+      try { localStorage.setItem(gKey(), JSON.stringify({ session: r.session, exp: Date.now() + 29 * 864e5 })); } catch (x) { }
+      loadGallery();
+    }).catch(function (err) { renderGalLogin(errText(err)); });
   });
-  document.addEventListener('click', function (e) { if (e.target.id === 'again') renderBook(); });
+  document.addEventListener('click', function (e) {
+    if (!params.g) return;
+    var t = e.target, x;
+    if (t.id === 'gal-out') { try { localStorage.removeItem(gKey()); } catch (y) { } G = null; renderGalLogin(); return; }
+    if (t.id === 'gal-tg') { e.preventDefault(); call('getBooking').then(function (d) { var u = String(d && d.telegram || '').replace(/^@/, ''); if (u) window.open('https://t.me/' + encodeURIComponent(u), '_blank'); }); return; }
+    if ((x = t.closest('[data-gtab]'))) { GTAB = x.dataset.gtab; renderGallery(); return; }
+    if ((x = t.closest('[data-gfav]'))) { var id = x.dataset.gfav; gFav(id).then(renderGallery); renderGallery(); return; }
+    if ((x = t.closest('[data-gsave]'))) { gSaveFile(x.dataset.gsave); return; }
+    if ((x = t.closest('[data-gopen]'))) { gViewer(Number(x.dataset.gopen)); return; }
+  });
 
   // ---------- Portfolio (owner's own photos only) ----------
   var CFG = window.PF || {}, PFI = { filter: -1 };
-  var isPf = function () { return CFG.page === 'portfolio' && CFG.pf && !params.s; };
+  var isPf = function () { return CFG.page === 'portfolio' && CFG.pf && !params.s && !params.g; };
   function pfUrl(id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; }
   function pfFallback(img) { if (img.dataset.fb) return; img.dataset.fb = '1'; img.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(img.dataset.id) + '&sz=w' + (img.dataset.w || 800); }
   function gName(g) { return (lang === 'km' && g.km ? g.km : g.en) || T('pfMore'); }
@@ -577,25 +1146,39 @@
   function paintNav() {
     var nav = document.getElementById('pnav'), brand = document.querySelector('.brand');
     if (CFG.base) { brand.href = CFG.base; brand.target = '_top'; }
-    if (!CFG.base || !CFG.hasPf || params.s) { nav.hidden = true; return; }
+    if (!CFG.base || !CFG.hasPf || params.s || params.g) { nav.hidden = true; return; }
     var pf = CFG.page === 'portfolio';
     nav.innerHTML = '<a target="_top" href="' + esc(CFG.base) + '?page=portfolio"' + (pf ? ' aria-current="page"' : '') + '>' + T('navPf') + '</a>' +
       '<a target="_top" href="' + esc(CFG.base) + '"' + (pf ? '' : ' aria-current="page"') + '>' + T('navBook') + '</a>';
     nav.hidden = false;
   }
   function renderPortfolio() {
-    var groups = CFG.pf || [], list = pfList(), total = groups.reduce(function (n, g) { return n + g.ids.length; }, 0);
-    var chips = groups.length > 1 ? '<div class="pf-chips" role="group" aria-label="' + T('pfEyebrow') + '"><button type="button" data-pfg="-1" aria-pressed="' + (PFI.filter < 0) + '">' + T('pfAll') + '<span>' + total + '</span></button>' +
-      groups.map(function (g, i) { return '<button type="button" data-pfg="' + i + '" aria-pressed="' + (PFI.filter === i) + '">' + esc(gName(g)) + '<span>' + g.ids.length + '</span></button>'; }).join('') + '</div>' : '';
-    var grid = list.length ? '<div class="pf-grid">' + list.map(function (x, i) {
-      return '<button type="button" class="pf-item" data-pfo="' + i + '" aria-label="' + esc(gName(groups[x.g])) + ' · ' + T('photo') + ' ' + (i + 1) + '"><img loading="' + (i < 6 ? 'eager' : 'lazy') + '" alt="" data-id="' + esc(x.id) + '" data-w="800" src="' + pfUrl(x.id, 800) + '" /></button>';
-    }).join('') + '</div>' : '<p class="pf-empty">' + T('pfSoon') + '</p>';
-    var cta = '<section class="pf-cta"><h2>' + T('pfCtaTitle') + '</h2><p>' + T('pfCtaText') + '</p><a class="btn primary" target="_top" href="' + esc(CFG.base || '#') + '">' + T('bookTitle') + '</a></section>';
-    main.innerHTML = '<section class="hero"><div class="hero-text"><p class="eyebrow">' + T('pfEyebrow') + '</p><h1>' + T('pfTitle') + '</h1><p class="lede">' + T('pfLede') + '</p></div></section>' + chips + grid + cta;
-    main.querySelectorAll('.pf-item img').forEach(function (im) {
+    document.body.classList.add('is-pf');
+    var list = pfList(), so = CFG.social || {}, hero = list[0];
+    var LP = lang === 'km'
+      ? { place: 'ភ្នំពេញ · កម្ពុជា', own: 'គ្រប់រូបនៅទីនេះ ជាស្នាដៃរបស់យើងផ្ទាល់។', work: 'ស្នាដៃរបស់យើង', soon: 'រូបថតនឹងមកដល់ឆាប់ៗ។', eb: 'កក់ការថតរូប', t: 'រៀបចំ <em>ថ្ងៃរបស់អ្នក</em>', p: 'ប្រាប់យើងអំពីវា។ យើងឆ្លើយតបក្នុង ' + (so.reply_hours || 24) + ' ម៉ោង។', go: 'បន្តទៅការកក់', photo: 'រូប' }
+      : { place: 'Phnom Penh · Cambodia', own: 'Every photo here is our own work.', work: 'Our work', soon: 'Photos are coming soon.', eb: 'Book a photoshoot', t: 'Let’s plan <em>your day</em>', p: 'Tell us about it. We reply within ' + (so.reply_hours || 24) + ' hours.', go: 'Continue to booking', photo: 'Photo' };
+    // mixed sizes: a repeating rhythm of big and small tiles, rows of 2–4
+    var SIZES = ['w2 h2', '', '', 'h2', '', 'w2', '', '', 'h2', 'w2 h2', '', ''];
+    var grid = list.length ? '<div class="pf-mosaic">' + list.map(function (x, i) {
+      return '<button type="button" class="pf-tile ' + SIZES[i % SIZES.length] + '" data-pfo="' + i + '" aria-label="' + LP.photo + ' ' + (i + 1) + '"><img loading="' + (i < 6 ? 'eager' : 'lazy') + '" alt="" data-id="' + esc(x.id) + '" data-w="1200" src="' + pfUrl(x.id, 1200) + '" /></button>';
+    }).join('') + '</div>' : '<p class="pf-empty">' + LP.soon + '</p>';
+    var tg = String(so.telegram || '').replace(/^@/, '').replace(/^https?:\/\/t\.me\//, ''), fb = String(so.facebook || ''), ig = String(so.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '');
+    var links = [fb ? '<a href="' + esc(/^https?:/.test(fb) ? fb : 'https://' + fb.replace(/^\/+/, '')) + '" target="_blank" rel="noopener">Facebook</a>' : '', tg ? '<a href="https://t.me/' + esc(tg) + '" target="_blank" rel="noopener">Telegram</a>' : '', ig ? '<a href="https://instagram.com/' + esc(ig) + '" target="_blank" rel="noopener">Instagram</a>' : ''].filter(Boolean).join('');
+    main.innerHTML = '<section class="pf-hero">' + (hero ? '<img alt="" src="' + pfUrl(hero.id, 2000) + '" data-id="' + esc(hero.id) + '" data-w="2000" />' : '') + '<div class="pf-hero-in"><p class="pf-place">' + LP.place + '</p>' +
+      '<h1>PHKA <em>Photography</em></h1><p class="pf-own">' + LP.own + '</p></div></section>' +
+      '<section class="pf-work"><h2>' + LP.work + (lang === 'en' ? ' <span class="kmline" lang="km">ស្នាដៃរបស់យើង</span>' : '') + '</h2>' + grid + '</section>' +
+      '<section class="pf-book"><p class="eyebrow">' + LP.eb + '</p><h2>' + LP.t + '</h2><p>' + LP.p + '</p><a class="btn pf-go" target="_top" href="' + esc(CFG.base || './') + '">' + LP.go + ' →</a></section>' +
+      '<footer class="pf-foot"><i class="logo" aria-hidden="true"></i><span>© ' + esc(so.business_name || 'PHKA Photography') + '</span>' + (links ? '<nav>' + links + '</nav>' : '') + '</footer>';
+    main.querySelectorAll('.pf-tile img, .pf-hero img').forEach(function (im) {
       var ok = function () { im.classList.add('loaded'); };
       if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', function () { pfFallback(im); }); }
     });
+    // gentle rise as tiles scroll into view
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' });
+      main.querySelectorAll('.pf-tile').forEach(function (t) { t.classList.add('rise'); io.observe(t); });
+    }
   }
   function openPf(at) {
     var list = pfList(), groups = CFG.pf || [];
@@ -645,13 +1228,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('.lang span').forEach(function (s) { s.classList.toggle('on', s.dataset.l === lang); });
   }
-  function keepForm(fn) {
-    var keep = {}, bf = document.getElementById('book');
-    if (bf) new FormData(bf).forEach(function (v, k) { keep[k] = v; });
-    fn();
-    bf = document.getElementById('book'); if (bf) Object.keys(keep).forEach(function (k) { if (bf.elements[k]) bf.elements[k].value = keep[k]; });
-  }
-  function render() { paintLang(); paintNav(); if (params.s) { if (S) renderShare(); } else if (isPf()) renderPortfolio(); else if (CLOSED) renderClosed(); else if (document.getElementById('book')) keepForm(renderBook); }
+  function render() { paintLang(); paintNav(); if (params.g) { if (G) renderGallery(); else renderGalLogin(); } else if (params.s) { if (S) renderShare(); } else if (isPf()) renderPortfolio(); else { var f = document.getElementById('bk'); if (f) readForm(f); renderBook(); } }
   document.getElementById('lang').addEventListener('click', function () {
     lang = lang === 'km' ? 'en' : 'km'; localStorage.setItem('phka_client_lang', lang);
     render();
@@ -668,18 +1245,10 @@
   (ON_GOOGLE ? function (cb) { google.script.url.getLocation(cb); } : webLocation)(function (loc) {
     params = loc.parameter || {};
     paintLang(); paintNav();
-    if (params.s) loadShare();
+    if (params.g) loadGallery();
+    else if (params.s) loadShare();
     else if (isPf()) renderPortfolio();
-    else {
-      var again = function () { if (CLOSED) renderClosed(); else keepForm(renderBook); };
-      var wait = new Promise(function (res) { setTimeout(function () { res(null); }, 5000); });
-      Promise.race([call('getSettings').catch(function () { return null; }), wait]).then(function (st) {
-        SET = st || {}; CLOSED = SET.booking_on === '0';
-        if (CLOSED) renderClosed(); else renderBook();
-        if (!CLOSED) call('getEventOptions').then(function (list) { EV = list; again(); });
-        call('getHero').then(function (list) { if (list && list.length) { HERO = list; again(); } }).catch(function () { /* no photos yet */ });
-      });
-    }
+    else { renderBook(); loadBooking(); }
   });
 })();
 </script>
