@@ -1492,6 +1492,60 @@ html[lang="km"] .s-now { letter-spacing: 0; } html[lang="km"] .s-must { font-siz
 html[lang="km"] .job-card span, html[lang="km"] .job-meta span, html[lang="km"] .job-status { font-size: max(13px, 1em); letter-spacing: 0; text-transform: none; }
 html[lang="km"] .job-date span { font-size: 13px !important; letter-spacing: 0; }
 
+/* ---------- v3: handoff screens 2, 10, 11, 12 ---------- */
+.next-shoot { display: flex; gap: 18px; align-items: flex-start; padding: 20px !important; }
+.next-shoot .next-body { display: grid; gap: 6px; min-width: 0; }
+.next-shoot .eyebrow { margin: 0; color: var(--g-gold) !important; }
+.next-shoot h3 { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
+.next-shoot h3 span { color: var(--g-muted); font-weight: 400; }
+.next-shoot p { margin: 0; }
+.next-owed { color: var(--g-warm); } .next-owed b { color: var(--g-warm); }
+.next-paid { color: var(--g-gold); }
+.next-shoot .btn-row { margin-top: 6px; }
+.req-head { align-items: center; }
+.req-list { display: grid; gap: 10px; margin: 12px 0 16px; }
+.req-item { background: var(--g-surface); border: 1px solid var(--g-line); border-radius: 16px; overflow: hidden; }
+.req-item > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; min-height: 44px; }
+.req-item > summary::-webkit-details-marker { display: none; }
+.req-item[open] > summary { border-bottom: 1px solid var(--g-line); }
+.req-who { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.req-who b { color: var(--g-text); }
+.req-who small { color: var(--g-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-new { background: var(--g-gold); color: var(--g-on-gold); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+html[lang="km"] .req-new { letter-spacing: 0; font-size: 13px; }
+.req-tag { color: var(--g-muted); font-size: 13px; }
+.req-item .enq-card { border: 0 !important; border-radius: 0 !important; background: transparent !important; margin: 0 !important; }
+.req-item .enq-card .enq-top { display: none; }
+.req-lost-form { display: inline; margin: 0; }
+.get-more { text-decoration: none; display: block; }
+.get-more p { color: var(--g-muted); } .get-more b { color: var(--g-text); }
+.req-lost { margin-top: 16px; } .req-lost > summary { cursor: pointer; color: var(--g-muted); padding: 8px 0; min-height: 44px; }
+.person-form.v3 fieldset { border: 0; padding: 0; margin: 14px 0; }
+.person-form.v3 legend { font-weight: 600; margin-bottom: 8px; color: var(--g-text); }
+.seg { display: inline-flex; background: var(--g-raised); border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+.seg-opt input, .role-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.seg-opt span { display: inline-block; padding: 10px 16px; border-radius: 999px; cursor: pointer; color: var(--g-muted); min-height: 44px; box-sizing: border-box; line-height: 24px; }
+.seg-opt input:checked + span { background: var(--g-gold); color: var(--g-on-gold); }
+.seg-opt input:focus-visible + span, .role-chip input:focus-visible + span { outline: 2px solid var(--g-gold); outline-offset: 2px; }
+.role-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.role-chip span { display: inline-block; padding: 10px 18px; border: 1px solid var(--g-line2); border-radius: 999px; cursor: pointer; min-height: 44px; box-sizing: border-box; line-height: 22px; }
+.role-chip input:checked + span { background: var(--g-gold); border-color: var(--g-gold); color: var(--g-on-gold); }
+.person-form.v3:has(input[name="how"][value="email"]:checked) .how-phone { display: none; }
+.person-form.v3:has(input[name="how"][value="phone"]:checked) .how-email { display: none; }
+.person-form.v3 .client-note { display: none; }
+.person-form.v3:has(input[name="role"][value="client"]:checked) .area-pick { display: none; }
+.person-form.v3:has(input[name="role"][value="client"]:checked) .client-note { display: block; }
+.btn-warm { color: var(--g-warm) !important; }
+.set-more > summary, .tg-setup > summary { list-style: none; cursor: pointer; }
+.set-more > summary::-webkit-details-marker, .tg-setup > summary::-webkit-details-marker { display: none; }
+.set-more[open] { padding-bottom: 12px; }
+.tg-steps { margin: 8px 0 12px; padding-left: 22px; display: grid; gap: 10px; color: var(--g-text); }
+.tg-steps a { color: var(--g-gold); }
+.tg-key { display: block; width: 100%; max-width: 420px; margin-top: 8px; background: var(--g-raised); color: var(--g-text); border: 1px solid var(--g-line2); border-radius: 10px; padding: 10px 12px; font: inherit; min-height: 44px; box-sizing: border-box; }
+.ok-txt { color: var(--g-gold); }
+@media (max-width: 599.98px) { .next-shoot { flex-direction: row; } .next-shoot h3 { font-size: 1.25rem; } }
+html[lang="km"] .top-kicker { font-size: 13px !important; letter-spacing: 0 !important; }
+
 /* /phase3 */
 </style>
 </head>
@@ -2748,7 +2802,9 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       '<form class="enq-search" data-search="enq" role="search"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + esc(T('Search name, phone, event or place')) + '" aria-label="' + esc(T('Search name, phone, event or place')) + '" /></form>';
     if (!D.enqs.length) return h + '<div class="enq-empty"><h2>' + T('No enquiries yet.') + '</h2><p class="muted">' + T('Share your booking link and new requests will appear here.') + '</p></div>';
     if (!list.length) return h + '<div class="enq-empty"><h2>' + T('Nothing matches') + '</h2><p><a class="btn" href="' + href('/enquiries') + '">' + T('Show all') + '</a></p></div>';
-    return h + '<div class="enq-grid">' + list.map(function (x) {
+    return h + '<div class="enq-grid">' + list.map(enqCard).join('') + '</div>';
+  }
+  function enqCard(x) {
       var s0 = x.status || 'new', ev = D.evById[x.event_id], raw = String(x.contact || '').trim(), tel = raw.replace(/[^\d+]/g, '');
       // Cambodian numbers: 012 345 678 -> +85512345678 (Telegram needs the country code)
       var intl = tel.charAt(0) === '+' ? tel : tel.slice(0, 3) === '855' ? '+' + tel : tel.charAt(0) === '0' ? '+855' + tel.slice(1) : tel;
@@ -2779,7 +2835,6 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
         posesHtml + (longs.length ? '<div class="enq-notes">' + longs.map(function (r) { return '<p><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>'; }).join('') + '</div>' : '') +
         '<div class="enq-job">' + (jobFor(x.id) ? '<a class="btn btn-sm" href="#/j/' + esc(jobFor(x.id).id) + '">' + T('Open job') + '</a><a class="btn btn-sm btn-primary" href="#/j/' + esc(jobFor(x.id).id) + '/delivery">' + T('Photos & delivery') + ' →</a>' : '<a class="btn btn-sm" href="' + href('/jobs/new', { from: x.id }) + '">+ ' + T('Make a job') + '</a>') + '</div>' +
         '</article>';
-    }).join('') + '</div>';
   }
   var LOOK_NAMES = { clean: 'Clean & bright', natural: 'Natural', film: 'Film', golden: 'Golden' };
   Object.assign(KM2, {
@@ -4390,6 +4445,225 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest('.shoot #done')) return;
     setTimeout(function () { var cur = document.querySelector('.s-list li.cur'), on = document.getElementById('done').classList.contains('on'); if (cur) { cur.classList.toggle('done', on); var ok = cur.querySelector('.ok'); if (on && !ok) cur.querySelector('a').insertAdjacentHTML('beforeend', '<span class="ok">✓</span>'); if (!on && ok) ok.remove(); } }, 0);
+  });
+
+  // ---------- v3: match the handoff exactly (Settings 11, People 10, Clients 12, Today 2) ----------
+  // Menu sections are no longer switchable: every section is always on.
+  featureOn = function () { return true; };
+  var greetNameBase = greetName;
+  greetName = function () { var n = greetNameBase(); return !n || n === 'Owner' ? 'Ponlouk' : n; };
+  SET_DEFAULT.tg_on = '1';
+
+  // ---------- Today (2): one Next shoot card ----------
+  function nextShootCard() {
+    var now = today();
+    var j = jobsAll().filter(function (x) { return x.status === 'booked' && isDate(x.shoot_date) && x.shoot_date >= now; })
+      .sort(function (a, b) { return (a.shoot_date + (a.start_time || '')).localeCompare(b.shoot_date + (b.start_time || '')); })[0];
+    if (!j) return emptyCard(T('No shoots booked yet.'), href('/share'), T('Share booking page'));
+    var ev = D.evById[j.event_id], m = jobMoney(j), n = dayDiff(now, j.shoot_date);
+    var when = n === 0 ? T('today') : n === 1 ? T('tomorrow') : T('in') + ' ' + n + ' ' + T('days');
+    return '<article class="panel next-shoot">' + dateBlock(j.shoot_date) + '<div class="next-body">' +
+      '<p class="eyebrow">' + T('Next shoot') + ' · ' + esc(when) + (j.start_time ? ' · ' + esc(j.start_time) : '') + '</p>' +
+      '<h3>' + esc(j.client_name || T('No name')) + ' · <span>' + esc(ev ? evName(ev) : (j.event_name || T('Event not chosen'))) + '</span></h3>' +
+      (j.place ? '<p class="muted">' + esc(j.place) + '</p>' : '') +
+      (m.owed ? '<p class="next-owed">' + T('Still owes') + ' <b>' + usd(m.owed) + '</b></p>' : m.price ? '<p class="next-paid">✓ ' + T('Paid in full') + '</p>' : '') +
+      '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/j/' + esc(j.id) + '">' + T('Open') + '</a>' +
+      (ev ? '<a class="btn btn-sm" href="' + href('/e/' + ev.slug + '/shoot') + '">▶ ' + T('Shoot mode') + '</a>' : '') + '</div></div></article>';
+  }
+  home = function () {
+    var all = jobsAll(), now = today(), name = greetName();
+    var dateLine = '<p class="eyebrow today-date">' + esc(new Date().toLocaleDateString(km() ? 'km-KH' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</p>';
+    var hello = '<h1 class="today-hello">' + greeting() + (name ? ', <em>' + esc(name) + '</em>' : '') + '</h1>';
+    if (!D.events.length && !all.length) {
+      return '<section class="today today-first"><p class="eyebrow">' + T('First day') + '</p>' + hello + setupCard(false) +
+        '<div class="empty-cards">' + emptyCard(T('No shoots yet'), href('/events', { add: 1 }), T('Add an event')) + emptyCard(T('No requests yet'), href('/share'), T('Share booking page')) +
+        emptyCard(T('No photos yet'), href('/photos'), T('Upload photos')) + '</div></section>';
+    }
+    var soon = all.filter(function (j) { return j.status === 'booked' && isDate(j.shoot_date) && dayDiff(now, j.shoot_date) >= 0 && dayDiff(now, j.shoot_date) <= 7; });
+    var newList = (D.enqs || []).filter(function (x) { return (x.status || 'new') === 'new' && !jobFor(x.id); }).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+    var late = all.filter(jobLate).length, newReq = newList.length;
+    var due = all.filter(function (j) { return jobOpen(j) && isDate(j.delivery_due) && dayDiff(now, j.delivery_due) >= 0 && dayDiff(now, j.delivery_due) <= 7; }).length;
+    var tile = function (n, label, link, cls) { return '<a class="today-tile' + (cls ? ' ' + cls : '') + '" href="' + link + '"><b>' + n + '</b><span>' + esc(label) + '</span></a>'; };
+    var req = newList[0], ev = req && D.evById[req.event_id];
+    var reqCard = req ? '<a class="req-card panel" href="' + href('/clients') + '"><p class="eyebrow">' + T('New request') + (req.created_at ? ' · ' + esc(ago(req.created_at)) : '') + '</p>' +
+      '<b>' + esc(req.name || '') + (ev || req.event_name ? ' · ' + esc(ev ? evName(ev) : req.event_name) : '') + '</b><span class="muted">' + esc([req.shoot_date, req.place].filter(Boolean).join(' · ')) + '</span><span class="req-go">' + T('See request') + ' →</span></a>' : '';
+    var h = '<section class="today"><div class="today-head">' + dateLine + hello + '</div>' +
+      '<div class="today-tiles">' + tile(soon.length, T('Shoot this week'), href('/clients', { tab: 'jobs' }), 'is-gold') + tile(newReq, T('New request'), href('/clients'), newReq ? 'is-warn' : '') +
+      tile(due, T('Photos due'), href('/clients', { tab: 'jobs', view: 'deliver' })) + tile(late, T('Late'), href('/clients', { tab: 'jobs', view: 'late' }), late ? 'is-warn' : '') + '</div>' +
+      '<div class="today-grid"><div class="today-main">' + nextShootCard() + '</div>' +
+      '<div class="today-side">' + shareCard() + reqCard + '</div></div>' + setupCard(true) + '</section>';
+    return h + homeBase();
+  };
+
+  // ---------- Clients (12): request list + detail ----------
+  enquiriesPage = function (q) {
+    var qq = lc(q.q || '');
+    var list = D.enqs.filter(function (x) {
+      if (!qq) return true;
+      var ev = D.evById[x.event_id];
+      return lc([x.name, x.contact, x.phone, x.place, x.notes, x.event_name, ev && ev.name, ev && ev.khmer_name].join(' ')).indexOf(qq) >= 0;
+    }).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+    var open = list.filter(function (x) { return x.status !== 'lost'; }), lost = list.filter(function (x) { return x.status === 'lost'; });
+    var more = '<a class="empty-card get-more" href="' + href('/share') + '"><p><b>' + T('Get more requests') + '</b><br>' + T('Share your booking page on Telegram or Facebook') + ' →</p></a>';
+    var head = '<div class="page-head req-head"><div><h1>' + T('Requests') + '</h1></div><a class="btn btn-primary" href="#/jobs/new">+ ' + T('New job') + '</a></div>' +
+      (D.enqs.length > 6 ? '<form class="enq-search" data-search="enq" role="search"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + esc(T('Search name, phone, event or place')) + '" aria-label="' + esc(T('Search name, phone, event or place')) + '" /></form>' : '');
+    if (!D.enqs.length) return head + emptyCard(T('No requests yet'), href('/share'), T('Share booking page'));
+    if (!list.length) return head + '<div class="enq-empty"><h2>' + T('Nothing matches') + '</h2><p><a class="btn" href="' + href('/clients') + '">' + T('Show all') + '</a></p></div>';
+    var item = function (x) {
+      var ev = D.evById[x.event_id], isNew = (x.status || 'new') === 'new' && !jobFor(x.id);
+      return '<details class="req-item' + (isNew ? ' is-new' : '') + '"' + (q.open === x.id ? ' open' : '') + '><summary><span class="enq-avatar" aria-hidden="true">' + esc(String(x.name || '?').trim().charAt(0).toUpperCase()) + '</span>' +
+        '<span class="req-who"><b>' + esc(x.name || T('No name')) + '</b><small>' + esc(ev ? evName(ev) : (x.event_name || T('Event not chosen'))) + ' · ' + esc(ago(x.created_at)) + '</small></span>' +
+        (isNew ? '<span class="req-new">' + T('NEW') + '</span>' : jobFor(x.id) ? '<span class="req-tag">' + T('Job made') + '</span>' : '') + '</summary>' + enqCard(x) + '</details>';
+    };
+    return head + '<div class="req-list">' + open.map(item).join('') + '</div>' + more +
+      (lost.length ? '<details class="req-lost"><summary>' + T('Not booked') + ' · ' + lost.length + '</summary><div class="req-list">' + lost.map(item).join('') + '</div></details>' : '');
+  };
+  var enqCardBase = enqCard;
+  enqCard = function (x) {
+    var h = enqCardBase(x).replace(/<form data-act="enq-status"[\s\S]*?<\/form>/, '');
+    var notBooked = jobFor(x.id) ? '' : x.status === 'lost'
+      ? '<form data-act="enq-status" data-id="' + esc(x.id) + '" class="req-lost-form"><input type="hidden" name="status" value="new" /><button class="btn btn-sm btn-ghost">' + T('Move back to requests') + '</button></form>'
+      : '<form data-act="enq-status" data-id="' + esc(x.id) + '" class="req-lost-form"><input type="hidden" name="status" value="lost" /><button class="btn btn-sm btn-ghost">' + T('Not booked') + '</button></form>';
+    return h.replace(/(<div class="enq-job">[\s\S]*?)(<\/div>\s*<\/article>)$/, '$1' + notBooked + '$2');
+  };
+
+  // ---------- People & access (10) ----------
+  var ROLE_V3 = {
+    team: ['Team', 'Helps at shoots. Sees what you switch on below.', 'today,events,poses,photos'],
+    family: ['Family', 'Sees what you switch on below.', 'today,photos'],
+    client: ['Client', 'Sees only their own shoots and photos.', '']
+  };
+  function roleKey(r) { return r === 'full' ? 'team' : r === 'view' ? 'family' : ROLE_V3[r] ? r : 'team'; }
+  roleLabel = function (r) { return r === 'owner' ? T('Owner') : r === 'view' ? T('View only') : T(ROLE_V3[roleKey(r)][0]); };
+  personForm = function (u) {
+    u = u || {}; var s = u.id ? u.id.slice(0, 8) : 'new', rk = roleKey(u.role || 'team');
+    var how = u.email ? 'email' : u.phone ? 'phone' : 'email';
+    var seg = function (v, label) { return '<label class="seg-opt"><input type="radio" name="how" value="' + v + '"' + (how === v ? ' checked' : '') + ' /><span>' + label + '</span></label>'; };
+    var chips = Object.keys(ROLE_V3).map(function (r) {
+      return '<label class="role-chip"><input type="radio" name="role" value="' + r + '" data-areas="' + ROLE_V3[r][2] + '"' + (rk === r ? ' checked' : '') + ' /><span>' + T(ROLE_V3[r][0]) + '</span></label>';
+    }).join('');
+    var areas = String(u.areas == null ? ROLE_V3[rk][2] : u.areas).split(',');
+    return '<form class="edit-form person-form v3" data-act="person-save"' + (u.id ? ' data-id="' + esc(u.id) + '"' : '') + '>' +
+      '<div class="fields">' + field(T('Name'), 'name', u.name, { idSuffix: s, placeholder: T('e.g. Sokha') }) + '</div>' +
+      (u.id ? '<p class="small muted">' + (u.last_login ? T('Last signed in') + ' ' + esc(ago(u.last_login)) : T('Never signed in')) + '</p>' : '') +
+      '<fieldset class="how-pick"><legend>' + T('Sign in with') + '</legend><div class="seg">' + seg('email', T('Email code')) + seg('phone', T('Phone + 4-digit PIN')) + '</div>' +
+      '<div class="how-email">' + field(T('Email'), 'email', u.email, { attrs: ' inputmode="email" autocapitalize="off"', idSuffix: s, placeholder: 'name@gmail.com', hint: T('They get a sign-in code by email.') }) + '</div>' +
+      '<div class="how-phone fields">' + field(T('Phone number'), 'phone', u.phone, { type: 'tel', idSuffix: s, placeholder: '012 345 678' }) +
+      field(u.has_pin ? T('New PIN (leave empty to keep)') : T('4-digit PIN'), 'pin', '', { idSuffix: s, placeholder: '1234', attrs: ' inputmode="numeric" maxlength="8" autocomplete="off"', hint: T('Tell them this PIN yourself. You cannot see it again later.') }) + '</div></fieldset>' +
+      '<fieldset class="role-pick"><legend>' + T('Role') + '</legend><div class="role-chips">' + chips + '</div></fieldset>' +
+      '<fieldset class="area-pick"><legend>' + T('What they can see') + '</legend><div class="set-group">' +
+      AREA_LIST.map(function (a) {
+        return '<div class="set-row"><label class="set-text" for="ar-' + a[0] + '-' + s + '"><b>' + T(a[1]) + '</b>' + (a[2] ? '<span>' + T(a[2]) + '</span>' : '') + '</label><span class="switch"><input type="checkbox" role="switch" id="ar-' + a[0] + '-' + s + '" name="area" value="' + a[0] + '"' + (areas.indexOf(a[0]) >= 0 ? ' checked' : '') + ' /><i aria-hidden="true"></i></span></div>';
+      }).join('') + '</div><p class="small muted">' + T('Prices and client details stay off unless you switch them on.') + '</p></fieldset>' +
+      '<p class="client-note small muted">' + T('Clients see only their own shoots and photos. They sign in with the phone number they booked with.') + '</p>' +
+      (u.id ? '<label class="check"><input type="checkbox" name="off" value="1"' + (u.status === 'off' ? ' checked' : '') + ' /> ' + T('Turn off access for now') + '</label>' : '') +
+      '<div class="btn-row"><button class="btn btn-primary" type="submit">' + (u.id ? T('Save') : T('Add person')) + '</button>' +
+      (u.id ? '<button class="btn btn-ghost btn-warm" type="submit" name="do" value="delete" data-confirm="' + esc(T('Tap again to confirm')) + '">' + T('Remove access') + '</button>' : '') + '</div></form>';
+  };
+  document.addEventListener('change', function (ev) {
+    var r = ev.target; if (!r.matches || !r.matches('.person-form.v3 input[name="role"]')) return;
+    var want = String(r.dataset.areas || '').split(',');
+    r.form.querySelectorAll('input[name="area"]').forEach(function (c) { c.checked = want.indexOf(c.value) >= 0; });
+  });
+  // the list line: "how they sign in · sees …"
+  var peoplePageBase = peoplePage;
+  peoplePage = function () {
+    var h = peoplePageBase();
+    return h.replace(T('Add the people who can open Phka Frame, by email or phone number, and choose what each one can do.'), T('Who can sign in, and what each person sees'));
+  };
+
+  // ---------- Settings (11) ----------
+  settingsPageBase = function () {
+    ensureSettings();
+    var k = km(), sfx = k ? '_km' : '';
+    var cm = BOOK_TEXT.filter(function (b) { return b[0] === 'closed_msg'; })[0];
+    var rh = getSet('reply_hours') || '24';
+    var langBtn = function (l, label) { return '<button type="button" class="btn btn-sm' + ((k ? 'km' : 'en') === l ? ' btn-primary' : '') + '" data-set-lang="' + l + '">' + label + '</button>'; };
+    var linkRow = function (title, sub, url, label) { return '<div class="set-row"><span class="set-text"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span><a class="btn btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ›</a></div>'; };
+    var tgOn = !!getSet('tg_token') && !!getSet('tg_chat');
+    var tg = tgOn
+      ? '<div class="set-row"><span class="set-text"><b>' + T('Telegram') + ' · <span class="ok-txt">' + T('Connected') + '</span></b><span>' + T('A Telegram message for each new booking request. Free.') + '</span></span><span class="btn-row"><button type="button" class="btn btn-sm" data-tg-test="1">' + T('Send a test') + '</button><button type="button" class="btn btn-sm btn-ghost" data-tg-off="1">' + T('Disconnect') + '</button></span></div>'
+      : '<details class="tg-setup"><summary class="set-row"><span class="set-text"><b>' + T('Telegram') + ' · ' + T('not connected') + '</b><span>' + T('Get a free Telegram message for each new booking request.') + '</span></span><span class="btn btn-sm">' + T('Set up') + ' ›</span></summary>' +
+        '<ol class="tg-steps"><li>' + T('Open') + ' <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> ' + T('in Telegram, send /newbot and follow the steps. Name it e.g. Phka Frame Alerts.') + '</li>' +
+        '<li>' + T('BotFather sends you a key (numbers, a colon, then letters). Copy it and paste it here:') + '<input type="password" id="tg-key" class="tg-key" autocomplete="off" placeholder="123456:ABC…" aria-label="' + esc(T('Bot key')) + '" /></li>' +
+        '<li>' + T('Open your new bot in Telegram and send it any message, e.g. hi.') + '</li>' +
+        '<li><button type="button" class="btn btn-primary btn-sm" data-tg-connect="1">' + T('Connect') + '</button></li></ol></details>';
+    return '<div class="page-head"><div><h1>' + T('Settings') + '</h1></div></div>' +
+      '<form class="edit-form set-form" data-act="settings">' +
+      '<section class="panel"><h2 class="set-h">' + T('What you offer') + '</h2><div class="set-group">' +
+      '<div class="set-row"><span class="set-text"><b>' + T('Photography') + '</b><span>' + T('Always on.') + '</span></span><span class="set-on">' + T('On') + '</span></div>' +
+      switchRow('video_on', T('Video'), T('Off for now. Turn on to show your Video and Photo + Video packages on the booking page, and a Video step in delivery.')) +
+      '</div></section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Language') + '</h2><div class="set-group"><div class="set-row"><span class="set-text"><b>' + T('App language') + '</b><span>' + T('Clients choose their own on your website.') + '</span></span><span class="btn-row">' + langBtn('en', 'English') + langBtn('km', '<span class="km">ខ្មែរ</span>') + '</span></div></div></section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Your business') + '</h2><p class="small muted">' + T('Used in client messages and on your public pages. Leave a box empty to hide it.') + '</p>' +
+      BIZ.map(function (b) { return field(T(b[1]), b[0], getSet(b[0]), { placeholder: b[2] }); }).join('') + '</section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Bookings') + '</h2><div class="set-group">' +
+      switchRow('booking_on', T('Taking new bookings'), T('When off, every booking link shows your paused message.')) +
+      '<div class="set-row"><label class="set-text" for="f-reply_hours-"><b>' + T('Reply time shown to clients') + '</b><span>' + T('Hours') + '</span></label><input class="set-num" id="f-reply_hours-" name="reply_hours" type="number" min="1" max="168" inputmode="numeric" value="' + esc(rh) + '" /></div>' +
+      '<details class="set-more"><summary class="set-row"><span class="set-text"><b>' + T('Paused message') + '</b><span>' + T('What clients see when bookings are off.') + '</span></span><span class="btn btn-sm">' + T('Edit') + ' ›</span></summary>' +
+      field(T('Paused message'), 'closed_msg' + sfx, getSet('closed_msg' + sfx), { placeholder: k ? cm[3] : cm[2], type: 'textarea', rows: 3 }) + langNote() +
+      '<a class="small" href="' + esc(CLIENT_URL) + '?preview=paused" target="_blank" rel="noopener">' + T('Preview') + ' ›</a></details></div></section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Alerts') + '</h2><div class="set-group">' +
+      switchRow('email_alerts', T('Email me about new requests'), T('An email for each booking request.')) + tg + '</div></section>' +
+      '<section class="panel"><h2 class="set-h">' + T('Your data') + '</h2><div class="set-group">' +
+      linkRow(T('Where it is kept'), T('Your own Google Sheet and Drive · free'), 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit', T('Open')) +
+      linkRow(T('Download everything'), T('A copy of events, poses, clients and packages'), 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=xlsx', T('Download')) +
+      '<div class="set-row"><span class="set-text"><b>' + T('Sign out') + '</b></span><button class="btn btn-sm" type="button" data-signout="1">' + T('Sign out') + '</button></div>' +
+      '</div></section>' +
+      '<div class="btn-row set-save"><button class="btn btn-primary" type="submit">' + t('Save') + '</button></div></form>';
+  };
+  // Telegram: everything happens in your own browser, straight to Telegram (free).
+  function tgApi(key, method, params) {
+    var qs = Object.keys(params || {}).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch('https://api.telegram.org/bot' + key + '/' + method + (qs ? '?' + qs : '')).then(function (r) { return r.json(); });
+  }
+  function setOps(o) { return Object.keys(o).map(function (k) { return { t: 'upsert', table: 'settings', row: { key: k, value: o[k] } }; }); }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-tg-connect],[data-tg-test],[data-tg-off]'); if (!b) return;
+    ev.preventDefault();
+    var err = function (e) { status('⚠ ' + (e && e.message || e), 'err'); };
+    if (b.dataset.tgOff) { save(setOps({ tg_token: '', tg_chat: '' })); return; }
+    if (b.dataset.tgTest) {
+      tgApi(getSet('tg_token'), 'sendMessage', { chat_id: getSet('tg_chat'), text: 'Phka Frame: test message ✓' })
+        .then(function (j) { if (!j.ok) throw new Error(T('Telegram did not accept the message. Connect again.')); status('✓ ' + T('Sent. Check Telegram.'), 'ok'); }).catch(err);
+      return;
+    }
+    var inp = document.getElementById('tg-key'), key = String(inp && inp.value || '').trim();
+    if (!/^\d{5,}:[A-Za-z0-9_-]{20,}$/.test(key)) { err(T('That key does not look right. Copy it again from BotFather.')); return; }
+    status(T('Connecting…'));
+    tgApi(key, 'getUpdates').then(function (j) {
+      if (!j.ok) throw new Error(T('Telegram did not accept this key.'));
+      var chat = (j.result || []).map(function (x) { return (x.message || x.edited_message || {}).chat; }).filter(Boolean).pop();
+      if (!chat) throw new Error(T('Send any message to your bot first, then press Connect again.'));
+      return tgApi(key, 'sendMessage', { chat_id: chat.id, text: 'Phka Frame: booking alerts are on ✓' }).then(function () {
+        if (inp) inp.value = '';
+        return save(setOps({ tg_token: key, tg_chat: String(chat.id), tg_on: '1' }));
+      });
+    }).catch(err);
+  });
+
+  Object.assign(KM2, {
+    'No shoots booked yet.': 'មិនទាន់មានការថតដែលបានកក់។', 'Next shoot': 'ការថតបន្ទាប់', 'Open': 'បើក', 'Shoot mode': 'របៀបថត', 'Shoot this week': 'ថតសប្តាហ៍នេះ',
+    'Requests': 'សំណើ', 'Get more requests': 'ទទួលសំណើបន្ថែម', 'Share your booking page on Telegram or Facebook': 'ចែករំលែកទំព័រកក់របស់អ្នកលើ Telegram ឬ Facebook',
+    'NEW': 'ថ្មី', 'Job made': 'បានបង្កើតការងារ', 'Not booked': 'មិនបានកក់', 'Move back to requests': 'ដាក់ត្រឡប់ទៅសំណើវិញ',
+    'Team': 'ក្រុមការងារ', 'Family': 'គ្រួសារ', 'Client': 'អតិថិជន', 'View only': 'មើលតែប៉ុណ្ណោះ', 'Role': 'តួនាទី', 'e.g. Sokha': 'ឧ. សុខា',
+    'Helps at shoots. Sees what you switch on below.': 'ជួយពេលថត។ មើលឃើញអ្វីដែលអ្នកបើកខាងក្រោម។', 'Sees what you switch on below.': 'មើលឃើញអ្វីដែលអ្នកបើកខាងក្រោម។',
+    'Sees only their own shoots and photos.': 'មើលឃើញតែការថត និងរូបរបស់ខ្លួន។', 'Last signed in': 'ចូលចុងក្រោយ', 'Never signed in': 'មិនដែលចូល',
+    'Sign in with': 'ចូលដោយ', 'Email code': 'លេខកូដអ៊ីមែល', 'Phone + 4-digit PIN': 'ទូរស័ព្ទ + PIN ៤ ខ្ទង់', '4-digit PIN': 'PIN ៤ ខ្ទង់',
+    'Prices and client details stay off unless you switch them on.': 'តម្លៃ និងព័ត៌មានអតិថិជននៅបិទ លុះត្រាតែអ្នកបើក។',
+    'Clients see only their own shoots and photos. They sign in with the phone number they booked with.': 'អតិថិជនឃើញតែការថត និងរូបរបស់ខ្លួន។ គេចូលដោយលេខទូរស័ព្ទដែលបានកក់។',
+    'Remove access': 'ដកសិទ្ធិ', 'Tap again to confirm': 'ចុចម្តងទៀតដើម្បីបញ្ជាក់', 'Who can sign in, and what each person sees': 'អ្នកណាអាចចូល និងអ្វីដែលម្នាក់ៗមើលឃើញ',
+    'When off, every booking link shows your paused message.': 'ពេលបិទ គ្រប់តំណកក់បង្ហាញសារផ្អាករបស់អ្នក។', 'Hours': 'ម៉ោង', 'Paused message': 'សារផ្អាក',
+    'What clients see when bookings are off.': 'អ្វីដែលអតិថិជនឃើញពេលបិទការកក់។', 'Preview': 'មើលជាមុន', 'Alerts': 'ការជូនដំណឹង',
+    'An email for each booking request.': 'អ៊ីមែលមួយសម្រាប់សំណើកក់នីមួយៗ។', 'Connected': 'បានភ្ជាប់', 'not connected': 'មិនទាន់ភ្ជាប់',
+    'A Telegram message for each new booking request. Free.': 'សារ Telegram មួយសម្រាប់សំណើកក់ថ្មីនីមួយៗ។ ឥតគិតថ្លៃ។', 'Send a test': 'ផ្ញើសាកល្បង', 'Disconnect': 'ផ្ដាច់',
+    'Get a free Telegram message for each new booking request.': 'ទទួលសារ Telegram ឥតគិតថ្លៃ សម្រាប់សំណើកក់ថ្មីនីមួយៗ។', 'Set up': 'រៀបចំ',
+    'in Telegram, send /newbot and follow the steps. Name it e.g. Phka Frame Alerts.': 'ក្នុង Telegram ផ្ញើ /newbot ហើយធ្វើតាមជំហាន។ ដាក់ឈ្មោះ ឧ. Phka Frame Alerts។',
+    'BotFather sends you a key (numbers, a colon, then letters). Copy it and paste it here:': 'BotFather ផ្ញើកូនសោមួយ (លេខ សញ្ញា : ហើយអក្សរ)។ ចម្លង ហើយបិទភ្ជាប់នៅទីនេះ៖',
+    'Bot key': 'កូនសោ Bot', 'Open your new bot in Telegram and send it any message, e.g. hi.': 'បើក bot ថ្មីក្នុង Telegram ហើយផ្ញើសារអ្វីក៏បាន ឧ. hi។', 'Connect': 'ភ្ជាប់',
+    'Telegram did not accept the message. Connect again.': 'Telegram មិនទទួលសារ។ សូមភ្ជាប់ម្តងទៀត។', 'Sent. Check Telegram.': 'បានផ្ញើ។ ពិនិត្យ Telegram។',
+    'That key does not look right. Copy it again from BotFather.': 'កូនសោនេះមើលទៅមិនត្រឹមត្រូវ។ ចម្លងម្តងទៀតពី BotFather។', 'Connecting…': 'កំពុងភ្ជាប់…',
+    'Telegram did not accept this key.': 'Telegram មិនទទួលកូនសោនេះ។', 'Send any message to your bot first, then press Connect again.': 'ផ្ញើសារទៅ bot របស់អ្នកជាមុនសិន រួចចុច ភ្ជាប់ ម្តងទៀត។'
   });
 
 
