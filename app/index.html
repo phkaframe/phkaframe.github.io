@@ -1621,6 +1621,10 @@ html[data-tiles="l"] .insp-grid { grid-template-columns: repeat(auto-fill, minma
 .ctx-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--g-gold); text-decoration: none; font-weight: 600; margin-bottom: 6px; }
 .density .chip.on { background: var(--g-gold) !important; color: var(--g-on-gold) !important; border-color: var(--g-gold) !important; }
 .density .chip { color: var(--g-text) !important; }
+/* live check fixes */
+.looks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.looks-grid > *, .share-on-grid > * { min-width: 0; }
+@media (max-width: 1199.98px) { .share-on-grid { grid-template-columns: 1fr !important; } }
 
 /* /phase3 */
 </style>
@@ -3748,7 +3752,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       return '<a class="grp-tile' + (grp === g[0] ? ' on' : '') + '" href="' + link('g', grp === g[0] ? '' : g[0]) + '">' + (cover ? '<img src="' + thumb(cover, 500) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<span class="grp-empty"></span>') +
         '<span class="grp-name">' + esc(groupName(g[0])) + '</span><span class="grp-n">' + ps.length + '</span></a>';
     }).join('');
-    return '<div class="page-head"><div><h1>' + t('Poses') + '</h1><p class="lede">' + base.length + ' ' + t('poses') + ' · ' + withPhoto + ' ' + (km() ? 'មានរូបគំរូ' : 'with a reference photo') + '</p></div></div>' +
+    return '<div class="page-head"><div><h1>' + t('Poses') + '</h1><p class="lede">' + base.length + ' ' + (km() ? 'ប៉ូសក្នុងកម្មវិធីរបស់អ្នក' : 'poses in your events') + ' · ' + withPhoto + ' ' + (km() ? 'មានរូបគំរូ' : 'with a reference photo') + ' · <a href="' + href('/poses', { view: 'list' }) + '">' + (km() ? 'មើលប៉ូសទាំងអស់ ' : 'See all ') + D.poses.length + ' →</a>' + '</p></div></div>' +
       '<div class="grp-grid">' + tiles + '</div>' +
       '<form class="filters" data-search="poses2"><input type="hidden" name="g" value="' + esc(grp) + '" /><div class="field field-q"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + t('Search poses (e.g. seated, family, silhouette)') + '" /></div>' +
       '<div class="field"><select name="ev" aria-label="' + T('Events') + '">' + eventOptions(q.ev || '', T('Any event')) + '</select></div><button class="btn" type="submit">' + t('Search') + '</button></form>' +
@@ -4773,6 +4777,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     if (q.view === 'sort') return sortPage(q);
     var h = withLibrary(function () { return photosPageV3(Object.assign({}, q, { n: 9999 })); });
     h = h.replace('<div class="insp-grid">', densityBar() + '<div class="insp-grid">');
+    h = gridThumbs(h);
     if (q.tab === 'sets') return h;
     var n = inboxList().length;
     h = h.split('>' + T('Unsorted') + '<').join('>' + T('Inbox') + ' · ' + n + '<');
@@ -4871,6 +4876,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     q = Object.assign({}, q, { n: 9999 });
     var h = /^(pose|ev):/.test(q.pick || '') ? withLibrary(function () { return inspirationV3(q); }) : inspirationV3(q);
     h = h.replace('<div class="insp-grid">', densityBar() + '<div class="insp-grid">');
+    h = gridThumbs(h);
     var c = ctx(); if (c && q.pick) h = h.replace(/(<div class="pick-bar">[\s\S]*?<a class="btn btn-primary btn-sm" href=")[^"]*(">)[^<]*(<\/a>)/, '$1' + c.hash + '$2' + T('Done') + ' · ← ' + esc(c.name) + '$3');
     return h;
   };
@@ -4880,12 +4886,13 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     return '<div class="density" role="group" aria-label="' + esc(T('Photo size')) + '">' + [['s', T('Small')], ['m', T('Medium')], ['l', T('Large')]].map(function (x) {
       return '<button type="button" class="chip' + (d === x[0] ? ' on' : '') + '" data-tiles="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
   }
+  function gridThumbs(h) { var w = { s: 200, m: 320, l: 480 }[lsGet('phka_tiles', 's')] || 320; return h.replace(/(drive\.google\.com\/thumbnail\?id=[^"&]+&(?:amp;)?sz=w)\d+/g, '$1' + w); }
   function paintTiles() { document.documentElement.setAttribute('data-tiles', lsGet('phka_tiles', 's')); }
   paintTiles();
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('[data-tiles]'); if (!b) return;
-    lsSet('phka_tiles', b.dataset.tiles); paintTiles();
-    document.querySelectorAll('[data-tiles]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    var b = ev.target.closest && ev.target.closest('button[data-tiles]'); if (!b) return;
+    lsSet('phka_tiles', b.dataset.tiles); paintTiles(); route();
+    document.querySelectorAll('button[data-tiles]').forEach(function (x) { x.classList.toggle('on', x === b); });
   });
 
   // ---------- going back to the event you came from ----------
