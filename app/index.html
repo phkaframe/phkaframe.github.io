@@ -1626,6 +1626,53 @@ html[data-tiles="l"] .insp-grid { grid-template-columns: repeat(auto-fill, minma
 .looks-grid > *, .share-on-grid > * { min-width: 0; }
 @media (max-width: 1199.98px) { .share-on-grid { grid-template-columns: 1fr !important; } }
 
+/* ---------- Playwright check fixes (Dec 28) ---------- */
+/* 1. every tap target at least 44 px on phones and tablets */
+@media (max-width: 900px) {
+  .btn, .btn-sm, a.btn, button.btn, .chip, .chips a, .lang-switch, .seg-opt span, .view-toggle a, .density .chip, .role-chip span,
+  .sort-nav a, .req-lost-form button, .ctx-back, .back-link, .crumbs a, .hub-tabs a, .stage-rail a, .tabs a, .tab, .brand,
+  .page-head a.small, a.small, .section-head a, .sub-head a, .see-all, .set-row .btn, .pick-bar a, .pick-bar button {
+    min-height: 44px; box-sizing: border-box;
+  }
+  .btn, .btn-sm, a.btn, button.btn, .chips a, .lang-switch, a.small, .ctx-back, .back-link, .crumbs a, .see-all, .section-head a, .sub-head a, .page-head a.small { display: inline-flex; align-items: center; }
+  .btn-sm { padding-inline: 14px; }
+  .bnav a, .bottom-nav a, nav.bnav a { min-height: 52px; }
+}
+/* 2. nothing smaller than 12 px (13 px Khmer) */
+.eyebrow, .nav-t, .g-brand, small, .small, .muted.small, .date-chip span, .dblock span, .cal span { font-size: max(12px, 1em); }
+.nav-t { font-size: 12px !important; }
+html[lang="km"] .nav-t, html[lang="km"] .eyebrow, html[lang="km"] small, html[lang="km"] .small { font-size: 13px !important; }
+p.eyebrow, .eyebrow { font-size: 12px !important; }
+html[lang="km"] p.eyebrow, html[lang="km"] .eyebrow { font-size: 13px !important; }
+/* 3. readable contrast */
+.dark > .top-body > .top-meta, .top-meta { opacity: 1 !important; color: #C9D2C6 !important; }
+.share-card .eyebrow { opacity: 1 !important; }
+.is-off { opacity: .6 !important; }
+.g-brand, .g-moment h3 span { color: #7A5B2E !important; }
+.callout { background: var(--g-raised) !important; border-color: var(--g-line2) !important; color: var(--g-text) !important; }
+.callout-tip .callout-title, .callout-exercise .callout-title { color: var(--g-gold) !important; }
+.callout-warning, .callout-caution { border-color: rgba(227,155,118,.45) !important; }
+.callout-warning .callout-title, .callout-caution .callout-title { color: #E39B76 !important; }
+@media (max-width: 900px) {
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea { min-height: 44px; box-sizing: border-box; }
+  .brand, .crumbs a, .eyebrow a, .crumb a, nav[aria-label] a, .tag, a.tag, .pose-tags a, .tags a, .viewer button, .lb button, [class*="viewer"] button, .pager button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  .eyebrow a { justify-content: flex-start; min-width: 0; }
+}
+.job-date span, .prio, .badge, .role-badge { font-size: max(12px, .75rem) !important; }
+html[lang="km"] .role-badge, html[lang="km"] .callout-title, html[lang="km"] .g-note, html[lang="km"] .job-date span, html[lang="km"] .badge, html[lang="km"] .prio, html[lang="km"] .moment-meta, html[lang="km"] .meta span { font-size: 13px !important; }
+html[lang="km"] .top-meta, html[lang="km"] .fam-list li span span, html[lang="km"] li a > span > span { font-size: 13px !important; }
+html[lang="km"] .ev-meta span { font-size: 13px !important; }
+.pose-must, .must { font-size: 12px !important; }
+html[lang="km"] .slot-c, html[lang="km"] .set-text b, html[lang="km"] dt, html[lang="km"] .enq-fields b { font-size: 13px !important; }
+dt, .enq-fields b { font-size: max(12px, .75rem); }
+@media (max-width: 900px) {
+  .eyebrow a, .crumbs a, p.eyebrow a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pf-order button, .slot button, .share-pf button, [data-pf-move], [data-pf-del] { min-width: 44px !important; min-height: 44px !important; }
+  .shoot .strip a, .shoot-strip a, .s-strip a { min-height: 44px; display: inline-flex; align-items: center; }
+  .btn-primary, .search-form .btn { min-height: 44px; }
+}
+@media (max-width: 900px) { .breadcrumbs a, .hub-crumbs a, .hub-head .eyebrow a { display: inline-flex; align-items: center; min-height: 44px; } .job-status select, select.is-booked, select[class^="is-"] { min-height: 44px; } }
+
 /* /phase3 */
 </style>
 </head>
@@ -3775,9 +3822,9 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var h = posePageBase(slug);
     var add = '<div class="btn-row add-row">' + (ROLE() === 'view' ? '' : uploadButton('pose:' + p.id, T('Take or choose photos')) + '<a class="btn" href="' + href('/inspiration', { pick: 'pose:' + p.id }) + '">' + T('Choose from my photos') + '</a>') + '</div>';
     h = h.replace('<div class="sub"><h2>' + t('Reference photos') + '</h2></div>', '<div class="sub"><h2>' + t('Reference photos') + ' · ' + p.images.length + '</h2></div>' + add);
-    var side = '<div class="panel" style="margin-top: var(--s4)"><h2>' + T('Pose group') + '</h2><form data-act="pose-group" data-id="' + esc(p.id) + '" class="btn-row"><select name="g">' +
+    var side = '<div class="panel" style="margin-top: var(--s4)"><h2>' + T('Pose group') + '</h2><form data-act="pose-group" data-id="' + esc(p.id) + '" class="btn-row"><select name="g" aria-label="' + esc(T('Pose group')) + '">' +
       GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (p.group === g[0] ? ' selected' : '') + '>' + esc(groupName(g[0])) + '</option>'; }).join('') + '</select><button class="btn btn-sm">' + t('Save') + '</button></form></div>' +
-      '<div class="panel" style="margin-top: var(--s4)"><h2>' + T('Add to an event') + '</h2><form data-act="pose-to-event" data-id="' + esc(p.id) + '" class="edit-form"><select name="event_id" required>' + eventOptions('') + '</select>' +
+      '<div class="panel" style="margin-top: var(--s4)"><h2>' + T('Add to an event') + '</h2><form data-act="pose-to-event" data-id="' + esc(p.id) + '" class="edit-form"><select name="event_id" aria-label="' + esc(T('Add to an event')) + '" required>' + eventOptions('') + '</select>' +
       '<div class="btn-row" style="margin-top: var(--s2)"><button class="btn btn-primary btn-sm">' + T('Add') + '</button></div></form></div>';
     return h.replace(/<\/aside><\/div>$/, side + '</aside></div>');
   };
@@ -3830,7 +3877,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var sec = '<section class="section"><h2>' + T('In events') + '</h2>' + ((im.events || []).length ? '<div class="tags">' + im.events.map(function (e) {
       return '<span class="tag"><a href="' + href('/e/' + e.slug, { view: 'photos' }) + '">' + esc(evName(e)) + '</a> <button type="button" class="tag-x" data-do="ev-unphoto" data-ev="' + esc(e.id) + '" data-id="' + esc(im.id) + '" aria-label="' + T('Remove') + '">×</button></span>';
     }).join('') + '</div>' : '') +
-      '<form data-act="photo-to-event" data-id="' + esc(im.id) + '" class="btn-row" style="margin-top: var(--s3)"><select name="event_id" required style="flex:1 1 12rem; width:auto">' + eventOptions('') + '</select><button class="btn btn-sm btn-primary">' + T('Add to an event') + '</button></form></section>';
+      '<form data-act="photo-to-event" data-id="' + esc(im.id) + '" class="btn-row" style="margin-top: var(--s3)"><select name="event_id" aria-label="' + esc(T('Add to an event')) + '" required style="flex:1 1 12rem; width:auto">' + eventOptions('') + '</select><button class="btn btn-sm btn-primary">' + T('Add to an event') + '</button></form></section>';
     // put "In events" first, right under the photo
     return h.replace('<form data-act="image"', sec + '<form data-act="image"');
   };

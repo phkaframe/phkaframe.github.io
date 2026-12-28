@@ -450,11 +450,18 @@
   .gal-foot { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--stone); }
   .gal-foot a { color: var(--brand); font-weight: 600; }
   .gal-viewer .stage img { max-height: 78vh; margin: 0 auto; }
+  /* Playwright check fixes: 44 px taps, 12 px text */
+  .lang, .pnav a, .brand, .top a { min-height: 44px; }
+  .brand { display: inline-flex; align-items: center; }
+  .bk-place, .pf-place, p.eyebrow, .eyebrow { font-size: 12px !important; }
+  html[lang=km] .steps span, html[lang=km] span.l, html[lang=km] span.sr, html[lang=km] p.eyebrow, html[lang=km] .eyebrow, html[lang=km] .bk-place, html[lang=km] .pf-place { font-size: 13px !important; }
+  html[lang=km] .bk-place, html[lang=km] .pf-place { font-size: 13px; }
+  @media (max-width: 900px) { a[href*="t.me"], .gal-viewer button, .viewer button, .vw button, .pv button, button.nav, .lb button { min-width: 44px; min-height: 44px; } input:not([type=checkbox]):not([type=radio]):not(.hp), select { min-height: 44px; } }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
-<header class="top" id="top"><a class="brand" href="#" aria-label="Phka Frame Photography"><i class="logo" aria-hidden="true"></i><span id="brand-line" aria-hidden="true">Photography</span></a><nav class="pnav" id="pnav" aria-label="Pages" hidden></nav><button class="lang" id="lang" type="button" aria-label="Language / ភាសា"><span data-l="en">EN</span><span data-l="km">ខ្មែរ</span></button></header>
+<header class="top" id="top"><a class="brand" href="#" aria-label="Phka Frame Photography"><i class="logo" aria-hidden="true"></i><span id="brand-line" aria-hidden="true">Photography</span></a><nav class="pnav" id="pnav" aria-label="Pages" hidden></nav><button class="lang" id="lang" type="button" title="Language / ភាសា"><span data-l="en">EN</span><span data-l="km">ខ្មែរ</span></button></header>
 <main id="main" tabindex="-1"><p class="loading-page">Loading<span class="dots"></span></p></main>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>
