@@ -262,7 +262,7 @@
   .bk-split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px); }
   .bk-split .bk-main { max-width: 620px; }
   .bk-hero { position: sticky; top: 0; height: calc(100vh - 70px); background: #2b2520; overflow: hidden; }
-  .bk-hero-img, .bk-hero-empty { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bk-hero-img, .bk-hero-empty { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .bk-hero-empty { background: radial-gradient(120% 90% at 30% 20%, #6d6253 0%, #3b342c 55%, #241f1a 100%); }
   .bk-place { position: absolute; left: 24px; top: 20px; color: #fff; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }
   .bk-work.on-photo { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 26px; background: linear-gradient(transparent, rgba(20, 16, 12, .82)); color: #fff; }
@@ -396,6 +396,7 @@
   .pf-hero { position: relative; min-height: min(calc(var(--pf-vh, 1vh) * 88), 820px); background: #1b1511; color: #fff; display: flex; align-items: flex-end; overflow: hidden; }
   .pf-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease); }
   .pf-hero img.loaded { opacity: .78; }
+  .pf-hero img.below { -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
   .pf-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(15, 11, 8, .78)); }
   .pf-hero-in { position: relative; z-index: 1; width: 100%; padding: 0 var(--pad) clamp(28px, 6vw, 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; max-width: 1280px; margin: 0 auto; }
   .pf-place { grid-column: 1 / -1; margin: 0; font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; opacity: .85; }
@@ -1229,6 +1230,40 @@
       var l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + FONT_CSS[k.font] + '&display=swap'; document.head.appendChild(l);
     }
   }
+  // Where the face is in a photo: [x, y] from 0 to 1. Found (or tapped) in the app; without it, a sensible place for people photos.
+  function pfFocus(id, ratio) {
+    var m = (PV && PV.look ? PV.look : CFG.look || {}).focus;
+    if (typeof m === 'string') { try { m = JSON.parse(m); } catch (e) { m = null; } }
+    var p = m && m[id]; if (Array.isArray(p) && p[0] >= 0 && p[0] <= 1 && p[1] >= 0 && p[1] <= 1) return p;
+    return ratio < 1 ? [0.5, 0.33] : [0.5, 0.42];
+  }
+  // Slide the photo inside its frame so the face lands at (tx, ty) of the frame, without leaving empty edges.
+  function aim(im, tx, ty) {
+    var bw = im.clientWidth, bh = im.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight; if (!bw || !bh || !nw || !nh) return;
+    var z = Math.max(bw / nw, bh / nh), w = nw * z, h = nh * z, p = pfFocus(im.dataset.id, nw / nh);
+    var put = function (box, size, at, to) { return Math.round(Math.min(0, Math.max(box - size, box * to - size * at))); };
+    var y = put(bh, h, p[1], ty);
+    im.style.objectPosition = put(bw, w, p[0], tx) + 'px ' + y + 'px';
+    return { y: y + p[1] * h, r: Math.max(24, 0.08 * h) }; // where the face ended up, and about how big it is
+  }
+  function aimAll() {
+    var hero = main.querySelector('.pf-hero img');
+    if (hero) {
+      var top = 0, ty = 0.42; hero.style.top = hero.style.height = ''; hero.classList.remove('below');
+      if (document.body.dataset.cv === 'full') { // the clear space between the menu and the title
+        var box = hero.getBoundingClientRect(), bot = main.querySelector('.pf-place').getBoundingClientRect().top - box.top; top = document.getElementById('top').getBoundingClientRect().bottom - box.top;
+        if (bot > top) ty = Math.min(0.5, (top + bot) / 2 / box.height);
+      }
+      var at = aim(hero, 0.5, ty);
+      if (at && top > 0 && at.y - at.r < top) { // no room to slide the photo down: start it under the menu, so the menu never covers a face
+        hero.style.top = Math.round(top) + 'px'; hero.style.height = 'calc(100% - ' + Math.round(top) + 'px)'; hero.classList.add('below');
+        aim(hero, 0.5, Math.max(0.3, ty - top / box.height));
+      }
+    }
+    main.querySelectorAll('.pf-tile img').forEach(function (im) { aim(im, 0.5, 0.42); });
+  }
+  var aimT = 0;
+  window.addEventListener('resize', function () { if (!isPf()) return; cancelAnimationFrame(aimT); aimT = requestAnimationFrame(aimAll); });
   function pfRatio(id) { var v = Number(((PV && PV.ratios) || CFG.ratios || {})[id]); return v > 0.2 && v < 5 ? v : 0; }
   // photos per row on this screen: phones 2, tablets up to 3, computers what was chosen
   function pfCols(k) { var w = window.innerWidth, n = Number(k.cols); return w < 600 ? 2 : w < 900 ? Math.min(n, 3) : n; }
@@ -1261,6 +1296,7 @@
       var ok = function () {
         im.classList.add('loaded');
         var t = im.closest('.pf-tile'); if (t && !pfRatio(im.dataset.id)) t.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(3));
+        if (t) aim(im, 0.5, 0.42); else aimAll();
       };
       if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', function () { pfFallback(im); }); }
     });
@@ -1324,6 +1360,7 @@
       '<section class="pf-book"><p class="eyebrow">' + LP.eb + '</p><h2>' + LP.t + '</h2><p>' + LP.p + '</p><a class="btn pf-go" target="_top" href="' + esc(CFG.base || './') + '">' + LP.go + ' →</a></section>' +
       '<footer class="pf-foot"><i class="logo" aria-hidden="true"></i><span>© ' + esc(so.business_name || 'PHKA Photography') + '</span>' + (links ? '<nav>' + links + '</nav>' : '') + '</footer>';
     wirePhotos();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (isPf()) aimAll(); }); // the title moves when its font arrives
   }
   function openPf(at) {
     var list = pfList(), groups = CFG.pf || [];
