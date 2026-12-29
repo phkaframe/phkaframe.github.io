@@ -1723,6 +1723,35 @@ html[lang="km"] p.edit-lang b, html[lang="km"] .edit-lang b { font-size: 13px !i
 .km-accent { font-family: 'Kantumruy Pro', sans-serif !important; }
 html[lang="km"] .set-form .panel .set-h { font-family: var(--font-serif) !important; }
 
+/* ---------- Portfolio look: choices + live preview ---------- */
+.lk { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--g-line); }
+.lk-layout { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 26px; margin-top: 12px; align-items: start; }
+@media (max-width: 1099.98px) { .lk-layout { grid-template-columns: minmax(0, 1fr); } }
+.lk-side { display: grid; gap: 18px; min-width: 0; }
+.lk-group h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--g-text); }
+.lk-group p { margin: 6px 0 0; } .lk-group.is-na { opacity: .45; }
+.lk-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lk-opt { font: inherit; font-size: 13px; line-height: 1.35; min-height: 44px; padding: 8px 6px; display: grid; gap: 6px; justify-items: center; align-content: center; text-align: center; border-radius: 12px; border: 1px solid var(--g-line2); background: var(--g-raised); color: var(--g-text); cursor: pointer; }
+.lk-opt[aria-pressed="true"] { border-color: var(--g-gold); box-shadow: inset 0 0 0 1px var(--g-gold); color: var(--g-gold); }
+.lk-opt:disabled { cursor: default; }
+.lk-opt svg { opacity: .75; } .lk-opt i { width: 48px; height: 26px; border-radius: 6px; border: 1px solid var(--g-line2); background: linear-gradient(90deg, #faf7f2 60%, #24201c 60%); }
+.lk-theme-dark i { background: linear-gradient(90deg, #121010 60%, #f3ece2 60%); } .lk-theme-warm i { background: linear-gradient(90deg, #efe3d0 60%, #33261a 60%); }
+.lk-opt em { font: 400 24px/1 var(--font-serif); } .lk-font-modern em { font: 300 22px/1 'Century Gothic', Futura, 'Avenir Next', sans-serif; } .lk-font-elegant em { font: 400 22px/1 Didot, 'Playfair Display', Georgia, serif; }
+.lk-view { min-width: 0; position: sticky; top: 16px; }
+.lk-bar, .lk-save { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; } .lk-devs { margin-left: auto; display: flex; gap: 6px; }
+.lk-bar .chip { font: inherit; font-size: 13px; cursor: pointer; padding: 6px 14px; min-height: 44px; } .lk-bar .chip.on { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
+.lk-save { margin: 10px 0 0; } .lk-save [data-lkmsg] { margin-right: auto; color: var(--g-muted); } .lk-save .btn:disabled { opacity: .45; }
+.lk-frame { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--g-line2); background: var(--g-side); min-height: 160px; }
+.lk-frame iframe { position: absolute; top: 0; left: 0; border: 0; max-width: none; transform-origin: 0 0; opacity: 0; } .lk-frame iframe.is-ready { opacity: 1; }
+.lk-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 16px; text-align: center; }
+.lk-frame { max-width: 100%; }
+/* phones and tablets: the preview stays in sight above the choices */
+@media (max-width: 1099.98px) {
+  .lk-view { order: -1; top: var(--lk-top, 56px); z-index: 5; background: var(--g-surface); padding: 8px 0 10px; border-bottom: 1px solid var(--g-line); }
+  .lk-opt { scroll-margin: calc(var(--lk-top, 56px) + var(--lk-h, 420px) + 12px) 0 90px; }
+  .lk-bar { margin-bottom: 6px; } .lk-save { margin-top: 6px; }
+}
+
 /* /phase3 */
 </style>
 </head>
@@ -1882,15 +1911,22 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
 
   // ---------- photos: Drive links only work for people signed in to Google, so fall back to the server ----------
   var queue = [], active = 0, memo = {};
+  // a photo that did not come back is asked for again (twice), so it does not stay an empty dark box
+  function again(j) {
+    delete memo[j.key]; j.n = (j.n || 0) + 1; if (j.n > 2) return;
+    setTimeout(function () { if (document.contains(j.img)) { queue.push(j); pump(); } }, 1500 * j.n);
+  }
   function pump() {
     while (active < 4 && queue.length) {
       var job = queue.shift(); active++;
-      (memo[job.key] || (memo[job.key] = post('photo', [job.id, job.w]))).then(function (j) { return function (u) { if (u) j.img.src = u; }; }(job), function () { })
+      (memo[job.key] || (memo[job.key] = post('photo', [job.id, job.w]))).then(function (j) { return function (u) { if (u) j.img.src = u; else again(j); }; }(job), (function (j) { return function () { again(j); }; })(job))
         .then(function () { active--; pump(); });
     }
   }
   document.addEventListener('error', function (ev) {
     var im = ev.target; if (!im || im.tagName !== 'IMG' || im.dataset.px || !localStorage.getItem(TK)) return;
+    var pub = /lh3\.googleusercontent\.com\/d\/([^=]+)=w(\d+)/.exec(im.src || '');
+    if (pub) { im.src = 'https://drive.google.com/thumbnail?id=' + pub[1] + '&sz=w' + pub[2]; return; }
     if (Api.me && Api.me.role === 'client') return;
     var m = /drive\.google\.com\/thumbnail\?id=([^&]+)&sz=w(\d+)/.exec(im.src || ''); if (!m) return;
     im.dataset.px = '1';
@@ -4256,6 +4292,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   var SET_PICKS = { booking_photo_id: 'Booking page photo' };
   LOOK_KEYS.forEach(function (l) { SET_PICKS[l[0]] = 'Look: ' + l[1]; });
   function pfList() { return D.activeImages.filter(function (i) { return num(i.on_portfolio) && isOwn(i); }).sort(function (a, b) { return (num(a.portfolio_order) || 9999) - (num(b.portfolio_order) || 9999); }); }
+  // portfolio photos are public, so use the fast public address first (Drive and the server are the back-up)
+  function pubThumb(i, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(i.thumb_file_id || i.large_file_id) + '=w' + w; }
   function setImg(key) { var id = getSet(key), im = id && D.imgById[id]; return im && isOwn(im) ? im : null; }
   function publish(ids, on) {
     if (!ids.length) return Promise.resolve();
@@ -4353,15 +4391,100 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var pf = '<section class="panel share-pf"><div class="pk-bar"><div><h2 class="pk-title">' + T('Public portfolio') + '</h2><p class="small muted">' + T('One gallery') + ' · ' + list.length + ' ' + T('of your photos') + ' · ' + T('drag or use the arrows to change the order') + '</p></div>' +
       '<form class="set-one" data-act="set-one" data-key="portfolio_on"><label class="pk-sw"><span class="switch"><input type="checkbox" role="switch" name="v" value="1"' + (pfOn ? ' checked' : '') + ' aria-label="' + T('Portfolio page is public') + '" /><i aria-hidden="true"></i></span><span>' + (pfOn ? T('On') : T('Off')) + '</span></label></form></div>' +
       (list.length ? '<ol class="pf-order">' + list.map(function (i, n) {
-        return '<li draggable="true" data-pf="' + esc(i.id) + '"><img src="' + thumb(i, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" /><span class="pf-n">' + (n + 1) + '</span><span class="pf-tools">' +
+        return '<li draggable="true" data-pf="' + esc(i.id) + '"><img src="' + pubThumb(i, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" /><span class="pf-n">' + (n + 1) + '</span><span class="pf-tools">' +
           (n ? '<button type="button" data-pfmove="-1" aria-label="' + T('Move earlier') + '">‹</button>' : '') + (n < list.length - 1 ? '<button type="button" data-pfmove="1" aria-label="' + T('Move later') + '">›</button>' : '') +
           '<button type="button" data-pfout="1" aria-label="' + T('Remove from portfolio') + '">×</button></span></li>';
       }).join('') + '</ol>' : '<p class="muted">' + T('No photos on your portfolio yet.') + '</p>') +
       '<div class="btn-row"><a class="btn btn-sm btn-primary" href="' + href('/inspiration', { pick: 'pf' }) + '">+ ' + T('Add photos') + '</a><button type="button" class="btn btn-sm" data-copy-url="' + esc(pfUrl) + '">' + T('Copy portfolio link') + '</button>' +
-      '<a class="btn btn-sm btn-ghost" href="' + esc(pfUrl) + '" target="_blank" rel="noopener">' + T('Open website') + ' ↗</a></div></section>';
+      '<a class="btn btn-sm btn-ghost" href="' + esc(pfUrl) + '" target="_blank" rel="noopener">' + T('Open website') + ' ↗</a></div>' + (r === 'owner' ? lookPanel(list) : '') + '</section>';
     var at = h.indexOf('<div class="share-links">');
     return at >= 0 ? h.slice(0, at) + onBook + pf + h.slice(at) : h + onBook + pf;
   };
+  // ---------- How the portfolio looks: choices + live preview. Nothing changes on the website until Save. ----------
+  var LOOKS = [
+    ['grid', 'Grid style', [['mixed', 'Mixed sizes'], ['masonry', 'Masonry'], ['square', 'Even squares'], ['justified', 'Full rows'], ['single', 'One big photo']]],
+    ['gap', 'Space between photos', [['none', 'None'], ['small', 'Small'], ['large', 'Large']]],
+    ['cols', 'Photos per row', [['2', '2'], ['3', '3'], ['4', '4']]],
+    ['cover', 'Cover', [['full', 'Full photo'], ['split', 'Photo and text'], ['text', 'Text only']]],
+    ['theme', 'Colours', [['light', 'Light'], ['dark', 'Dark'], ['warm', 'Warm']]],
+    ['font', 'Fonts', [['classic', 'Classic'], ['modern', 'Modern'], ['elegant', 'Elegant']]]
+  ];
+  var LOOK_FIRST = { grid: 'mixed', gap: 'small', cols: '4', cover: 'full', theme: 'light', font: 'classic' };
+  var lookDraft = {}, lookDevice = window.innerWidth < 700 ? 'phone' : 'desktop', lookReady = false;
+  function lookSaved(k) { var v = getSet('pf_' + k), o = LOOKS.filter(function (l) { return l[0] === k; })[0][2]; return o.some(function (x) { return x[0] === v; }) ? v : LOOK_FIRST[k]; }
+  function lookNow(k) { return lookDraft[k] || lookSaved(k); }
+  function lookChanged() { return LOOKS.map(function (l) { return l[0]; }).filter(function (k) { return lookNow(k) !== lookSaved(k); }); }
+  var bx = function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1"/>'; };
+  var LOOK_ART = {
+    'grid:mixed': bx(1, 1, 21, 26) + bx(24, 1, 9, 12) + bx(35, 1, 12, 12) + bx(24, 15, 23, 12), 'grid:masonry': bx(1, 1, 14, 16) + bx(1, 19, 14, 8) + bx(17, 1, 14, 8) + bx(17, 11, 14, 16) + bx(33, 1, 14, 12) + bx(33, 15, 14, 12),
+    'grid:square': [1, 13, 25, 37].map(function (x) { return bx(x, 3, 10, 10) + bx(x, 15, 10, 10); }).join(''), 'grid:justified': bx(1, 1, 18, 12) + bx(21, 1, 8, 12) + bx(31, 1, 16, 12) + bx(1, 15, 9, 12) + bx(12, 15, 18, 12) + bx(32, 15, 15, 12),
+    'grid:single': bx(5, 1, 38, 12) + bx(5, 15, 38, 12),
+    'cover:full': bx(1, 1, 46, 26), 'cover:split': bx(25, 1, 22, 26) + bx(4, 10, 15, 3) + bx(4, 16, 10, 2), 'cover:text': bx(12, 10, 24, 4) + bx(17, 17, 14, 2)
+  };
+  function lookPanel() {
+    lookReady = false;
+    var groups = LOOKS.map(function (l) {
+      var k = l[0], now = lookNow(k);
+      return '<div class="lk-group" role="group" aria-label="' + esc(T(l[1])) + '" data-lkg="' + k + '"><h4>' + T(l[1]) + '</h4><div class="lk-opts">' + l[2].map(function (o) {
+        var art = LOOK_ART[k + ':' + o[0]];
+        return '<button type="button" class="lk-opt lk-' + k + ' lk-' + k + '-' + o[0] + '" data-lk="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (now === o[0]) + '">' +
+          (art ? '<svg viewBox="0 0 48 28" width="48" height="28" fill="currentColor" aria-hidden="true">' + art + '</svg>' : k === 'theme' ? '<i aria-hidden="true"></i>' : k === 'font' ? '<em aria-hidden="true">Aa</em>' : '') + '<span>' + T(o[1]) + '</span></button>';
+      }).join('') + '</div>' + (k === 'cols' ? '<p class="small muted">' + T('Phones always show 2, so photos stay big enough.') + '</p>' : '') + '</div>';
+    }).join('');
+    var dev = function (d, label) { return '<button type="button" class="chip' + (lookDevice === d ? ' on' : '') + '" data-lkdev="' + d + '" aria-pressed="' + (lookDevice === d) + '">' + T(label) + '</button>'; };
+    setTimeout(lookPaint, 0);
+    return '<div class="lk" id="lk"><h3 class="pk-title">' + T('How it looks') + '</h3><p class="small muted">' + T('Tap to try. Your website changes only when you save.') + '</p><div class="lk-layout"><div class="lk-side">' + groups + '</div>' +
+      '<div class="lk-view"><div class="lk-bar"><b>' + T('Live preview') + '</b><span class="lk-devs">' + dev('desktop', 'Computer') + dev('phone', 'Phone') + '</span></div>' +
+      '<div class="lk-frame"><p class="lk-wait small muted">' + T('Loading preview…') + '</p><iframe id="lk-if" title="' + esc(T('Live preview')) + '" loading="lazy" sandbox="allow-scripts allow-same-origin" src="' + esc(CLIENT_URL.replace(/\/?$/, '/') + '?page=portfolio&pv=1') + '"></iframe></div>' +
+      '<div class="lk-save"><span class="small" role="status" data-lkmsg="1"></span><button type="button" class="btn btn-sm" data-lkundo="1">' + T('Undo') + '</button><button type="button" class="btn btn-sm btn-primary" data-lksave="1">' + T('Save to website') + '</button></div></div></div></div>';
+  }
+  function lookPaint() {
+    var root = document.getElementById('lk'); if (!root) return;
+    root.querySelectorAll('[data-lk]').forEach(function (b) { b.setAttribute('aria-pressed', String(lookNow(b.dataset.lk) === b.dataset.v)); });
+    root.querySelector('[data-lkg=cols]').classList.toggle('is-na', lookNow('grid') === 'single');
+    root.querySelectorAll('[data-lk=cols]').forEach(function (b) { b.disabled = lookNow('grid') === 'single'; });
+    root.querySelectorAll('[data-lkdev]').forEach(function (b) { b.classList.toggle('on', b.dataset.lkdev === lookDevice); b.setAttribute('aria-pressed', String(b.dataset.lkdev === lookDevice)); });
+    var ch = lookChanged().length;
+    root.querySelector('[data-lkmsg]').textContent = ch ? T('Not saved yet') : T('This is what your website shows');
+    root.querySelector('[data-lkundo]').hidden = !ch; root.querySelector('[data-lksave]').disabled = !ch;
+    // the preview is the real page at real size, scaled down to fit
+    var box = root.querySelector('.lk-frame'), f = document.getElementById('lk-if'), w = lookDevice === 'phone' ? 390 : 1280, h = lookDevice === 'phone' ? 780 : 860;
+    var s = Math.min(lookDevice === 'phone' ? 0.8 : 1, box.clientWidth / w);
+    if (window.innerWidth < 1100) { // small screens: a shorter window onto the page, kept in sight while choosing
+      h = Math.min(h, Math.round(window.innerHeight * 0.34 / s));
+      var bar = document.querySelector('.topbar, header'), bs = bar && getComputedStyle(bar).position; if (bar && bar.offsetWidth < window.innerWidth / 2) bs = ''; // tablets: a side menu, not a top bar
+      root.style.setProperty('--lk-top', (bs === 'sticky' || bs === 'fixed' ? Math.round(bar.offsetHeight) : 0) + 'px');
+    }
+    f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')'; f.style.left = Math.max(0, (box.clientWidth - w * s) / 2) + 'px'; box.style.height = Math.round(h * s) + 'px';
+    root.style.setProperty('--lk-h', root.querySelector('.lk-view').offsetHeight + 'px');
+  }
+  function lookSend(show) {
+    var f = document.getElementById('lk-if'); if (!f || !lookReady || !f.contentWindow) return;
+    var look = {}, ratios = {}, ids = [];
+    LOOKS.forEach(function (l) { look[l[0]] = lookNow(l[0]); });
+    pfList().forEach(function (i) { var id = i.large_file_id || i.thumb_file_id, w = num(i.width), h = num(i.height); if (!id) return; ids.push(id); if (w && h) ratios[id] = w / h; });
+    f.contentWindow.postMessage({ phka: 'pf-look', look: look, ratios: ratios, ids: ids, show: show || '', vh: lookDevice === 'phone' ? 780 : 860 }, new URL(CLIENT_URL).origin);
+  }
+  window.addEventListener('message', function (ev) {
+    var f = document.getElementById('lk-if'); if (!f || ev.source !== f.contentWindow || !ev.data || ev.data.phka !== 'pf-ready') return;
+    lookReady = true; f.classList.add('is-ready'); lookSend('cover');
+  });
+  document.addEventListener('load', function (ev) {
+    if (!ev.target || ev.target.id !== 'lk-if') return;
+    setTimeout(function () { var w = document.querySelector('.lk-wait'); if (w && !lookReady) w.textContent = T('The preview could not load. You can still choose and save.'); }, 6000);
+  }, true);
+  window.addEventListener('resize', lookPaint);
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-lk],[data-lkdev],[data-lkundo],[data-lksave]'); if (!b) return;
+    if (b.dataset.lk) { lookDraft[b.dataset.lk] = b.dataset.v; lookPaint(); lookSend({ cover: 'cover', grid: 'grid', gap: 'grid', cols: 'grid' }[b.dataset.lk]); return; }
+    if (b.dataset.lkdev) { lookDevice = b.dataset.lkdev; lookPaint(); lookSend('cover'); return; }
+    if (b.dataset.lkundo) { lookDraft = {}; lookPaint(); lookSend(); return; }
+    var ops = lookChanged().map(function (k) { return { t: 'upsert', table: 'settings', row: { key: 'pf_' + k, value: lookNow(k) } }; }); if (!ops.length) return;
+    ensureSettings(); var keepY = window.scrollY, p = save(ops); lookDraft = {}; window.scrollTo(0, keepY);
+    // on failure the app itself shows "Not saved" and reloads the real data
+    p.then(function () { toast(T('Saved. Your website shows it in about a minute.')); }, function () { });
+  });
+
   function pfReorder(ids) {
     var ops = ids.map(function (id, n) { return { t: 'upsert', table: 'images', row: { id: id, portfolio_order: String(n + 1) } }; })
       .filter(function (op) { var i = D.imgById[op.row.id]; return i && String(i.portfolio_order) !== op.row.portfolio_order; });
@@ -4414,6 +4537,11 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'One photo, edited by you four ways. Shown to clients only when all four are chosen.': 'រូបមួយ ដែលអ្នកកែបួនបែប។ បង្ហាញដល់អតិថិជន តែពេលជ្រើសគ្រប់ទាំងបួន។',
     'poses clients can pick': 'ប៉ូសដែលអតិថិជនអាចជ្រើស', 'only poses with your own photo': 'តែប៉ូសដែលមានរូបរបស់អ្នក', 'One gallery': 'វិចិត្រសាលតែមួយ', 'of your photos': 'រូបរបស់អ្នក',
     'drag or use the arrows to change the order': 'អូស ឬប្រើព្រួញ ដើម្បីប្ដូរលំដាប់', 'Off': 'បិទ', 'Move earlier': 'ទៅមុន', 'Move later': 'ទៅក្រោយ', 'Remove from portfolio': 'ដកចេញពីស្នាដៃ',
+    'How it looks': 'រូបរាង', 'Tap to try. Your website changes only when you save.': 'ចុចដើម្បីសាកល្បង។ គេហទំព័រប្ដូរតែពេលអ្នករក្សាទុក។', 'Grid style': 'របៀបតម្រៀបរូប', 'Mixed sizes': 'ទំហំចម្រុះ', 'Masonry': 'តម្រៀបដូចឥដ្ឋ', 'Even squares': 'ការ៉េស្មើគ្នា', 'Full rows': 'ជួរពេញ', 'One big photo': 'រូបធំមួយ',
+    'Space between photos': 'គម្លាតរវាងរូប', 'None': 'គ្មាន', 'Photos per row': 'ចំនួនរូបក្នុងមួយជួរ', 'Phones always show 2, so photos stay big enough.': 'ទូរស័ព្ទបង្ហាញ ២ ជានិច្ច ដើម្បីឲ្យរូបធំល្មម។', 'Cover': 'ផ្នែកខាងលើ', 'Full photo': 'រូបពេញ', 'Photo and text': 'រូប និងអក្សរ', 'Text only': 'តែអក្សរ',
+    'Colours': 'ពណ៌', 'Light': 'ភ្លឺ', 'Dark': 'ងងឹត', 'Warm': 'កក់ក្ដៅ', 'Fonts': 'ពុម្ពអក្សរ', 'Classic': 'បុរាណ', 'Modern': 'ទំនើប', 'Elegant': 'ប្រណីត', 'Live preview': 'មើលជាមុន', 'Computer': 'កុំព្យូទ័រ', 'Phone': 'ទូរស័ព្ទ',
+    'Loading preview…': 'កំពុងបើក…', 'The preview could not load. You can still choose and save.': 'មិនអាចបើកការមើលជាមុនបានទេ។ អ្នកនៅតែអាចជ្រើស និងរក្សាទុកបាន។', 'Undo': 'ត្រឡប់វិញ', 'Save to website': 'រក្សាទុកលើគេហទំព័រ', 'Not saved yet': 'មិនទាន់រក្សាទុក',
+    'This is what your website shows': 'នេះជាអ្វីដែលគេហទំព័របង្ហាញ', 'Saved. Your website shows it in about a minute.': 'បានរក្សាទុក។ គេហទំព័រនឹងបង្ហាញក្នុងរយៈពេលប្រហែលមួយនាទី។',
     'No photos on your portfolio yet.': 'មិនទាន់មានរូបនៅលើស្នាដៃ។', 'Add photos': 'បន្ថែមរូប', 'Copy portfolio link': 'ចម្លងតំណស្នាដៃ', 'Open website': 'បើកគេហទំព័រ'
   });
 
