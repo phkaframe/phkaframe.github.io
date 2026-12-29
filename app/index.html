@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Kantumruy+Pro:wght@400;500;600;700&family=Siemreap&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Fonts are bundled with the app so they look the same on every computer. */
 
@@ -28,7 +28,7 @@
 
   --font-sans: 'Kantumruy Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Kantumruy Pro', system-ui, sans-serif; /* headings use Kantumruy too (owner: ~90% Kantumruy) */
-  --font-accent: 'Siemreap', 'Kantumruy Pro', sans-serif; /* small Khmer accents only */
+  --font-accent: 'Kantumruy Pro', sans-serif;
 
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem;
   --radius: 4px;
@@ -694,9 +694,8 @@ h1 { font-weight: 500; font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem); line-height
 .brand-desc { letter-spacing: 0.24em; font-size: 0.66rem; }
 :lang(km) h1, :lang(km) .block-head h2, :lang(km) .pose-cta h2, :lang(km) .section-head h2, :lang(km) .prose h2, :lang(km) .top-name,
 html[lang=km] h1, html[lang=km] .block-head h2, html[lang=km] .pose-cta h2, html[lang=km] .section-head h2, html[lang=km] .prose h2, html[lang=km] .top-name {
-  font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; line-height: 1.4;
+  letter-spacing: 0; line-height: 1.4;
 }
-html[lang=km] h1 { font-size: clamp(1.6rem, 1.3rem + 1.6vw, 2.3rem); }
 .eyebrow { letter-spacing: 0.22em; font-size: 0.7rem; }
 html[lang=km] .eyebrow { letter-spacing: 0.02em; font-size: 0.8rem; }
 
@@ -732,7 +731,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 /* Home */
 .hero { gap: var(--s4); padding: var(--s5) 0 var(--s4); }
 .hero h1 { line-height: 1.05; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); }
-html[lang=km] .hero h1 { line-height: 1.35; font-size: clamp(1.7rem, 1.3rem + 2vw, 2.5rem); }
+html[lang=km] .hero h1 { line-height: 1.35; }
 .hero-search { border-radius: 999px; padding: 6px 6px 6px 18px; box-shadow: var(--shadow-soft); border-color: var(--border); }
 .hero-search .btn { min-height: 2.6rem; }
 .top-card { position: relative; overflow: hidden; padding: 0; min-height: 0; }
@@ -837,7 +836,7 @@ html[lang="km"] .brand-desc, body.km .brand-desc { display: none; }
 .set-form { display: grid; gap: var(--s4); }
 .set-form .panel { padding: var(--s4) var(--s5, 1.5rem); }
 .set-form .panel .set-h, .set-h { font-family: var(--font-serif); font-weight: 500; font-size: 1.65rem; margin: 0 0 var(--s2); }
-html[lang=km] .set-form .panel .set-h { font-family: var(--font-sans); font-weight: 600; font-size: 1.15rem; }
+html[lang=km] .set-form .panel .set-h { font-size: 1.15rem; }
 .set-row .set-text { font-weight: 400; cursor: pointer; }
 .set-row .set-text b { font-weight: 600; font-size: 0.98rem; }
 .set-row .set-text span { font-weight: 400; line-height: 1.45; margin-top: 2px; }
@@ -1084,7 +1083,7 @@ a { color: inherit; }
 
 /* Khmer: never spaced out or in capitals, never tiny */
 .km, html[lang="km"] body { letter-spacing: 0; }
-.km { text-transform: none !important; letter-spacing: 0 !important; font-size: max(13px, 1em); }
+.km { text-transform: none !important; letter-spacing: 0 !important; }
 
 /* Cards, panels, fields: no white, hairlines instead of shadows */
 .card, .panel, .top-card, .cat-tile, .stat, .job-card, .tile, .box, .enq, .modal, dialog { background: var(--g-surface) !important; border-color: var(--g-line) !important; box-shadow: none !important; color: var(--g-text); }
@@ -1193,7 +1192,7 @@ html[lang="km"] .enq-tile span, html[lang="km"] .eyebrow, html[lang="km"] dt { f
 html[lang="km"] .mainnav .nav-t { font-size: 13px !important; }
 .stage-rail a[aria-current] { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
 .stage-rail a { background: transparent; }
-html[lang="km"] :is(.pose-meta, .d, .must, .pose-must, .prio, .badge, .tag, .chip, .pill, small, .eyebrow, label, th) { font-size: max(13px, 1em) !important; letter-spacing: 0 !important; text-transform: none !important; }
+html[lang="km"] :is(.pose-meta, .d, .must, .pose-must, .prio, .badge, .tag, .pill, small, .eyebrow, th) { font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
 /* old "dark pill" pieces: gold on green now */
 .must, .pose-must, .prio-1, .blk .must, .edit-lang b, .pickable.on .pick-mark, .save-status { background: var(--g-gold) !important; color: var(--g-on-gold) !important; }
 .toast { background: var(--g-raised) !important; color: var(--g-text) !important; border: 1px solid var(--g-line2); }
@@ -1233,7 +1232,7 @@ body.is-login .topbar-tools, body.role-client .topbar-tools { flex: none !import
 }
 body.is-login .topbar .mainnav, body.role-client .topbar .mainnav, body.is-login .topbar .side-share, body.role-client .topbar .side-share { display: none !important; }
 .login-side .login-logo { width: 150px; -webkit-mask-position: left center; mask-position: left center; }
-html[lang="km"] .login-tag { font-style: normal; font-family: 'Kantumruy Pro', sans-serif; font-size: 1.2rem; }
+html[lang="km"] .login-tag { font-style: normal; }
 @media (min-width: 768px) and (max-width: 1099.98px) { body.is-login .brand-logo, body.role-client .topbar .brand-logo { width: 120px !important; height: 26px !important; } }
 /* ---------- 11 Settings ---------- */
 .set-form .panel { margin-bottom: 16px; }
@@ -1454,7 +1453,7 @@ html[lang="km"] .s-label { letter-spacing: 0; text-transform: none; font-size: 1
 .shoot.v2 .s-body { padding: clamp(16px, 3vw, 32px); max-width: 900px; width: 100%; margin: 0 auto; display: block; }
 .s-now { color: var(--g-gold); font-weight: 600; margin: 0; letter-spacing: .06em; }
 .shoot.v2 h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem); margin: 4px 0; line-height: 1.05; }
-html[lang="km"] .shoot.v2 h1 { font-family: 'Kantumruy Pro', sans-serif; font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 2vw, 2.6rem); }
+html[lang="km"] .shoot.v2 h1 { line-height: 1.45; }
 .s-left { color: var(--g-muted); margin: 0 0 8px; }
 .shoot.v2 .s-bar { height: 6px; background: var(--g-raised); border-radius: 99px; overflow: hidden; margin: 6px 0 18px; }
 .shoot.v2 .s-bar div { height: 100%; background: var(--g-gold); border-radius: 99px; }
@@ -1489,7 +1488,7 @@ html[lang="km"] .s-now { letter-spacing: 0; } html[lang="km"] .s-must { font-siz
 .shoot.v2 .s-btn { max-width: none !important; width: 100% !important; padding: 0 12px !important; }
 .job-owed, .job-owed b { color: var(--g-warm) !important; background: transparent !important; }
 .job-paid { color: var(--g-gold) !important; background: transparent !important; }
-html[lang="km"] .job-card span, html[lang="km"] .job-meta span, html[lang="km"] .job-status { font-size: max(13px, 1em); letter-spacing: 0; text-transform: none; }
+html[lang="km"] .job-card span, html[lang="km"] .job-meta span, html[lang="km"] .job-status { font-size: 13px; letter-spacing: 0; text-transform: none; }
 html[lang="km"] .job-date span { font-size: 13px !important; letter-spacing: 0; }
 
 /* ---------- v3: handoff screens 2, 10, 11, 12 ---------- */
@@ -1639,7 +1638,7 @@ html[data-tiles="l"] .insp-grid { grid-template-columns: repeat(auto-fill, minma
   .bnav a, .bottom-nav a, nav.bnav a { min-height: 52px; }
 }
 /* 2. nothing smaller than 12 px (13 px Khmer) */
-.eyebrow, .nav-t, .g-brand, small, .small, .muted.small, .date-chip span, .dblock span, .cal span { font-size: max(12px, 1em); }
+.nav-t, .g-brand, .date-chip span, .dblock span, .cal span { font-size: 12px; }
 .nav-t { font-size: 12px !important; }
 html[lang="km"] .nav-t, html[lang="km"] .eyebrow, html[lang="km"] small, html[lang="km"] .small { font-size: 13px !important; }
 p.eyebrow, .eyebrow { font-size: 12px !important; }
@@ -1672,6 +1671,57 @@ dt, .enq-fields b { font-size: max(12px, .75rem); }
   .btn-primary, .search-form .btn { min-height: 44px; }
 }
 @media (max-width: 900px) { .breadcrumbs a, .hub-crumbs a, .hub-head .eyebrow a { display: inline-flex; align-items: center; min-height: 44px; } .job-status select, select.is-booked, select[class^="is-"] { min-height: 44px; } }
+@media (max-width: 599.98px) { .looks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+
+/* ---------- independent Khmer audit fixes (Dec 29) ---------- */
+/* 1-2 small labels stay small in Khmer; must-have badge */
+html[lang="km"] .must, html[lang="km"] .pose-must { font-size: 13px !important; line-height: 1.6; padding-block: 1px; }
+html[lang="km"] label { font-size: inherit; }
+/* 3 comfortable line height for Khmer (and Khmer names inside English) */
+.shoot.v2 h1 { line-height: 1.2; }
+html[lang="km"] :is(.grp-name, .next-shoot h3, .today-hello, .pose-name, .sp-t b, h1, h2, h3) { line-height: 1.5; }
+/* 5 setup heading on small phones */
+.setup-head > :last-child { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 399.98px) { html[lang="km"] .setup-head h2 { font-size: 1.3rem; } }
+/* 6 no strike-through in Khmer: dim instead */
+html[lang="km"] :is(.setup-list li.is-done b, .tl-row.done .tl-title, .s-shots .done, .s-shots li.on) { text-decoration: none !important; opacity: .6; }
+/* 7 Jobs count tiles on phones: number above label, 3 per row */
+@media (max-width: 599.98px) {
+  .enq-tiles, .job-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .enq-tiles .enq-tile, .job-tiles .enq-tile { display: grid !important; grid-template-columns: 1fr !important; gap: 2px; align-content: start; }
+  .enq-tiles .enq-tile span, .job-tiles .enq-tile span { line-height: 1.5 !important; overflow-wrap: normal !important; word-break: normal !important; white-space: normal; hyphens: none; }
+}
+/* 8 buttons and fields use the app font */
+button, input, select, textarea { font-family: inherit; }
+/* 10 Khmer headings: one weight */
+/* 12 sign-in choice: full-width rows instead of an oval */
+.seg { display: flex !important; width: 100%; max-width: 520px; border-radius: 16px !important; flex-wrap: wrap; }
+.seg-opt { flex: 1 1 140px; }
+.seg-opt span { display: block !important; text-align: center; border-radius: 12px !important; }
+/* 13 breadcrumbs line up */
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; }
+.breadcrumbs li { display: inline-flex; align-items: center; }
+/* 14 iPhone does not zoom into fields */
+@media (max-width: 900px) { input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; } }
+/* 15 small Khmer labels */
+html[lang="km"] p.edit-lang b, html[lang="km"] .edit-lang b { font-size: 13px !important; }
+
+/* recheck: sign-in choice options same height, no wrapping inside */
+.seg-opt { flex: 1 1 160px; display: flex; }
+.seg-opt span { flex: 1; display: flex !important; align-items: center; justify-content: center; white-space: normal; line-height: 1.35; min-height: 48px; }
+@media (max-width: 420px) { .seg { flex-direction: column; } .seg-opt { flex: 1 1 auto; } }
+#pk-from { max-width: 100%; text-overflow: ellipsis; padding-right: 2.2rem; }
+#pk-from { min-width: 16rem; }
+
+/* ---------- fonts (Dec 29): no Siemreap; a title that isn't translated keeps the same look in both languages ----------
+   Headings use Cormorant for Latin letters and a Khmer-only face (Kantumruy Pro semibold, scaled to sit with Cormorant)
+   for Khmer letters, so switching language changes only the words that are translated. */
+@font-face { font-family: 'PF Khmer'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/kantumruy-pro@5/files/kantumruy-pro-khmer-600-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; size-adjust: 82%; font-display: swap; }
+@font-face { font-family: 'PF Khmer'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/kantumruy-pro@5/files/kantumruy-pro-khmer-600-normal.woff2') format('woff2'); font-weight: 100 900; font-style: italic; unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; size-adjust: 82%; font-display: swap; }
+:root { --font-serif: 'Cormorant Garamond', 'PF Khmer', Georgia, serif; --font-accent: 'Kantumruy Pro', sans-serif; }
+.km-accent { font-family: 'Kantumruy Pro', sans-serif !important; }
+html[lang="km"] .set-form .panel .set-h { font-family: var(--font-serif) !important; }
 
 /* /phase3 */
 </style>
@@ -2095,7 +2145,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function poseCard(p, opts) {
     opts = opts || {};
     var name = P(p, 'name'), initials = p.name.split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase();
-    var meta = [p.difficulty, opts.note].filter(Boolean).join(' · ');
+    var meta = [p.difficulty ? T(p.difficulty) : '', opts.note].filter(Boolean).join(' · ');
     return '<a class="pose-card" href="' + href('/p/' + p.slug) + '"><span class="pose-media">' +
       (p.cover ? '<img src="' + img(p.cover.thumb_file_id || p.cover.large_file_id, 400) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />'
         : '<span class="pose-empty"><span class="pose-initials">' + esc(initials) + '</span><span class="pose-add">' + t('Add a reference') + '</span></span>') +
@@ -2218,7 +2268,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
         tl.map(function (g) {
           return '<div class="tl"><div class="tl-day">' + esc(P(g.day, 'title')) + '</div>' + g.blocks.map(function (b) {
             var end = endTime(b.start_time, b.duration_min);
-            return '<div class="tl-row' + (b.must_have ? ' is-must' : '') + '"><label class="tl-check"><input type="checkbox" data-shot="' + esc(b.id) + '" /><span class="sr-only">Done</span></label>' +
+            return '<div class="tl-row' + (b.must_have ? ' is-must' : '') + '"><label class="tl-check"><input type="checkbox" data-shot="' + esc(b.id) + '" /><span class="sr-only">' + T('Done') + '</span></label>' +
               '<div class="tl-time">' + (b.start_time ? '<span class="t">' + esc(b.start_time) + '</span>' : '<span class="t muted">—</span>') +
               (b.duration_min ? '<span class="d">' + dur(b.duration_min) + (end ? ' · ' + t('until') + ' ' + end : '') + '</span>' : '') + '</div>' +
               '<div class="tl-main"><div class="tl-title">' + esc(P(b, 'title')) + (b.must_have ? '<span class="must">' + t('Must-have') + '</span>' : '') + '</div>' +
@@ -2309,7 +2359,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var seen = {}, uses = p.uses.filter(function (u) { var k = u.event.id + (u.block ? u.block.id : ''); if (seen[k]) return false; seen[k] = 1; return true; });
     return '<nav class="breadcrumbs"><ol><li><a href="' + href('/poses') + '">' + t('Pose library') + '</a></li></ol></nav>' +
       '<div class="page-head"><div><h1>' + esc(P(p, 'name')) + '</h1>' + (p.summary ? '<p class="lede">' + esc(P(p, 'summary')) + '</p>' : '') +
-      '<div class="btn-row" style="margin-top: var(--s2)">' + (p.difficulty ? '<span class="badge">' + esc(p.difficulty) + '</span>' : '') + (p.people ? '<span class="badge">' + esc(P(p, 'people')) + '</span>' : '') + '</div></div>' +
+      '<div class="btn-row" style="margin-top: var(--s2)">' + (p.difficulty ? '<span class="badge">' + esc(T(p.difficulty)) + '</span>' : '') + (p.people ? '<span class="badge">' + esc(P(p, 'people')) + '</span>' : '') + '</div></div>' +
       '<div class="btn-row"><a class="btn btn-primary" href="' + href('/p/' + p.slug + '/edit') + '">✎ ' + t('Edit pose') + '</a></div></div>' +
       '<div class="split"><div><section><div class="sub"><h2>' + t('Reference photos') + '</h2></div>' +
       (p.images.length ? '<div class="refs">' + p.images.map(function (im) { return '<figure><a href="' + img(im.large_file_id, 2000) + '" target="_blank" rel="noopener"><img src="' + img(im.large_file_id || im.thumb_file_id, 1000) + '" alt="' + esc(im.title || '') + '" loading="lazy" referrerpolicy="no-referrer" /></a></figure>'; }).join('') + '</div>'
@@ -4596,6 +4646,10 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   greetName = function () { var n = greetNameBase(); return !n || n === 'Owner' ? 'Ponlouk' : n; };
   SET_DEFAULT.tg_on = '1';
 
+  function kmDate(d) {
+    var days = ['អាទិត្យ', 'ចន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហស្បតិ៍', 'សុក្រ', 'សៅរ៍'], months = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
+    return 'ថ្ងៃ' + days[d.getDay()] + ' ទី' + d.getDate() + ' ' + months[d.getMonth()];
+  }
   // ---------- Today (2): one Next shoot card ----------
   function nextShootCard() {
     var now = today();
@@ -4614,7 +4668,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   }
   home = function () {
     var all = jobsAll(), now = today(), name = greetName();
-    var dateLine = '<p class="eyebrow today-date">' + esc(new Date().toLocaleDateString(km() ? 'km-KH' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</p>';
+    var dateLine = '<p class="eyebrow today-date">' + esc(km() ? kmDate(new Date()) : new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</p>';
     var hello = '<h1 class="today-hello">' + greeting() + (name ? ', <em>' + esc(name) + '</em>' : '') + '</h1>';
     if (!D.events.length && !all.length) {
       return '<section class="today today-first"><p class="eyebrow">' + T('First day') + '</p>' + hello + setupCard(false) +
@@ -5046,7 +5100,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   window.addEventListener('hashchange', guideClass); guideClass();
 
   Object.assign(KM2, {
-    'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Photo size': 'ទំហំរូប', 'Small': 'តូច', 'Medium': 'មធ្យម', 'Large': 'ធំ', 'Back to': 'ត្រឡប់ទៅ', 'Added to': 'បានបន្ថែមទៅ', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលប៉ូសពេលអ្នកទំនេរ។',
+    'Easy': 'ងាយ', 'Medium': 'មធ្យម', 'Hard': 'ពិបាក', 'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Photo size': 'ទំហំរូប', 'Small': 'តូច', 'Medium': 'មធ្យម', 'Large': 'ធំ', 'Back to': 'ត្រឡប់ទៅ', 'Added to': 'បានបន្ថែមទៅ', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលប៉ូសពេលអ្នកទំនេរ។',
     'My own photos': 'រូបផ្ទាល់ខ្លួន', 'Ideas from others': 'គំនិតពីអ្នកដទៃ', 'Choose photos': 'ជ្រើសរូប', 'Sort Inbox': 'ចាត់រូបក្នុងប្រអប់', 'Sort photos': 'ចាត់រូប',
     'Your Inbox is empty. Every photo has a pose.': 'ប្រអប់ទទួលទទេ។ រូបទាំងអស់មានប៉ូសហើយ។', 'Back to photos': 'ត្រឡប់ទៅរូបថត', 'Which pose is this?': 'រូបនេះជាប៉ូសណា?',
     'Already sorted': 'បានចាត់រួច', 'Previous': 'មុន', 'Skip': 'រំលង', 'Photo details': 'ព័ត៌មានរូប', 'This is my own photo': 'នេះជារូបផ្ទាល់ខ្លួនខ្ញុំ', 'Find a pose…': 'ស្វែងរកប៉ូស…',
