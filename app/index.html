@@ -1765,6 +1765,82 @@ html[lang="km"] .set-form .panel .set-h { font-family: var(--font-serif) !import
 @media (max-width: 379.98px) { .mainnav { padding-left: 0 !important; padding-right: 0 !important; } .mainnav a { padding: 4px 0 !important; } .mainnav .nav-t { letter-spacing: -.03em; } }
 @media (min-width: 1100px) { .topbar-tools { margin-top: auto !important; } }
 
+/* ===== v5: clients in one place, portfolio, share ===== */
+.c5-head { align-items: flex-end; } .c5-head h1 { font-size: clamp(2.4rem, 5vw, 3.25rem); line-height: 1.05; }
+.btn-soft { background: #2C4A3B; font-weight: 600; } .btn-warm { background: transparent; color: #E9A98A; }
+.c5-tabs { display: flex; gap: 6px 26px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--g-line2); margin: 6px 0 20px; }
+.c5-tabs > * { flex: none; min-height: 48px; display: inline-flex; align-items: center; gap: 6px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--g-muted); font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.c5-tabs [aria-current], .c5-tabs [aria-pressed="true"] { color: var(--g-text); border-color: var(--g-gold); } .c5-tabs span { font-weight: 400; font-size: 14px; }
+.c5-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.c5-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid rgba(239, 233, 220, .28); font-size: 14px; font-weight: 500; text-decoration: none; }
+.c5-chip[aria-current] { background: #EFE9DC; color: #13241D; border-color: #EFE9DC; }
+.c5-list { display: grid; gap: 12px; }
+.c5-row { background: var(--g-surface); border-radius: 18px; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1.5fr) auto; gap: 14px 28px; align-items: center; }
+.c5-row.is-new { box-shadow: inset 0 0 0 1.5px #E9A98A; }
+.c5-row h3 { margin: 0; font: 600 18px/1.35 inherit; font-family: inherit; font-size: 18px; } .c5-row h3 a { text-decoration: none; } .c5-row p { margin: 2px 0 0; color: var(--g-muted); font-size: 14px; }
+.c5-bar { display: flex; gap: 4px; margin-bottom: 8px; } .c5-bar i { flex: 1; height: 5px; border-radius: 9px; background: #38503F; } .c5-bar i.on { background: var(--g-gold); } .c5-bar i.is-new { background: #E9A98A; }
+.c5-at b { font-size: 14px; font-weight: 600; } .c5-at > span { display: block; font-size: 14px; color: var(--g-muted); } .c5-at > .warn, .warn { color: #E9A98A !important; }
+.c5-link { min-width: 0; font-size: 14px; color: var(--g-muted); } .c5-link span { display: block; } .c5-url { overflow-wrap: anywhere; color: #E2C48E !important; } .c5-owed { color: var(--g-text); }
+.c5-act { display: flex; gap: 8px; justify-content: flex-end; } .c5-act .btn { min-height: 44px; white-space: nowrap; }
+.c5-none { padding: 28px !important; color: var(--g-muted); } .c5-total { margin-top: 14px; }
+.c5-lost { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 14px 18px; border-radius: 14px; background: var(--g-surface); text-decoration: none; } .c5-lost span { color: var(--g-muted); font-size: 14px; }
+@media (max-width: 1099.98px) { .c5-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .c5-act { justify-content: flex-start; } }
+@media (max-width: 599.98px) { .c5-row { grid-template-columns: minmax(0, 1fr); padding: 18px; } .c5-act .btn { flex: 1; justify-content: center; } .c5-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .c5-chip { flex: none; } }
+.c5-steps { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.c5-steps button, .c5-steps span { display: block; width: 100%; min-height: 44px; padding: 6px 0 0; border: 0; background: none; font: inherit; font-size: 14px; line-height: 1.3; color: var(--g-muted); text-align: left; } .c5-steps button { cursor: pointer; } .c5-steps button:hover { color: var(--g-text); }
+.c5-steps i { display: block; height: 5px; border-radius: 9px; margin-bottom: 7px; background: #38503F; } .c5-steps .on i { background: var(--g-gold); } .c5-steps .at button, .c5-steps .at span { color: var(--g-text); font-weight: 600; }
+@media (max-width: 599.98px) { .c5-steps { gap: 5px; } .c5-steps button, .c5-steps span { font-size: 13px; } }
+.c5-now { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: 20px; background: #243B31; margin-bottom: 18px; } .c5-now h2 { margin: 0; font: 500 28px/1.15 var(--font-serif); } .c5-now p { margin: 4px 0 0; color: #C9D2C6; } .c5-now .btn { min-height: 48px; }
+.c5-ask { padding: 24px 26px !important; display: grid; gap: 20px; } .c5-ask .enq-facts { margin: 0; } .c5-poses h3 { margin: 0 0 8px; font: 400 13px/1.4 inherit; font-size: 13px; font-family: inherit; color: var(--g-muted); }
+.c5-poses > div { display: flex; flex-wrap: wrap; gap: 10px; } .c5-poses a { width: 96px; text-decoration: none; font-size: 13px; line-height: 1.3; } .c5-poses img, .c5-poses i { display: grid; place-items: center; width: 96px; height: 128px; object-fit: cover; border-radius: 10px; margin-bottom: 5px; background: var(--g-raised); font-style: normal; }
+.c5-card { background: #EFE9DC; color: #1D2B23; border-radius: 20px; padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; margin-bottom: 24px; }
+.c5-card-t { flex: 1 1 320px; min-width: 0; } .c5-card h2 { margin: 0; font: 500 28px/1.15 var(--font-serif); color: #1D2B23; } .c5-card p { margin: 4px 0 0; color: #4F5E54; font-size: 14px; } .c5-card .c5-u { margin-top: 6px; font-size: 17px; font-weight: 600; color: #1D2B23; overflow-wrap: anywhere; } .c5-miss { color: #9A3B1C; }
+.c5-card .btn { min-height: 48px; font-weight: 600; } .on-ivory, .on-ivory:hover { background: #17391F !important; color: #F6EFE4 !important; } .ln-ivory, .ln-ivory:hover { background: transparent !important; border: 1px solid #17391F !important; color: #17391F !important; }
+@media (max-width: 599.98px) { .c5-card { padding: 20px 18px; } .c5-card .btn-row { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; } .c5-card .btn { justify-content: center; padding: 6px 10px; text-align: center; } }
+.c5-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 340px); gap: 24px 32px; align-items: start; } @media (max-width: 1023.98px) { .c5-cols { grid-template-columns: minmax(0, 1fr); } }
+.c5-photos { min-width: 0; } .c5-photos .c5-tabs { margin-top: 0; margin-bottom: 14px; }
+.c5-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: 14px; } .c5-tools p { margin: 0; color: #C9D2C6; } .c5-tools .btn { min-height: 44px; }
+.c5-tools.has-sel { position: sticky; top: 0; z-index: 6; padding: 10px 0; background: var(--g-bg); }
+@media (max-width: 767.98px) { .c5-tools.has-sel { position: fixed; top: auto; left: 0; right: 0; bottom: calc(72px + env(safe-area-inset-bottom)); margin: 0; padding: 12px 16px; background: var(--g-raised); box-shadow: 0 -14px 40px rgba(0, 0, 0, .5); z-index: 39; } .c5-tools.has-sel .btn-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; } .c5-tools.has-sel .btn { flex: none; background: var(--g-surface); } }
+.c5-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; } @media (max-width: 599.98px) { .c5-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
+.c5-ph, .p5-t { position: relative; padding: 0; border: 0; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--g-surface); cursor: pointer; } .c5-ph img, .p5-t img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.c5-ph[aria-pressed="true"], .p5-t[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--g-gold); }
+.c5-heart { position: absolute; left: 8px; bottom: 8px; padding: 2px 9px; border-radius: 99px; background: rgba(15, 30, 24, .86); color: #F0B7A0; font-size: 13px; } .c5-tick { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 99px; background: var(--g-gold); color: var(--g-on-gold); display: grid; place-items: center; font-weight: 600; }
+.c5-side { background: var(--g-surface); border-radius: 18px; padding: 22px; display: grid; gap: 26px; min-width: 0; grid-template-columns: minmax(0, 1fr); } .c5-side h2, .c5-h { margin: 0 0 12px; font: 500 24px/1.2 var(--font-serif) !important; } .c5-h { display: block; margin: 0; }
+.c5-opts { display: grid; gap: 8px; } .c5-opt { text-align: left; padding: 13px 14px; border-radius: 14px; border: 2px solid transparent; background: var(--g-raised); color: var(--g-text); display: flex; gap: 12px; font: inherit; font-size: 14px; line-height: 1.45; cursor: pointer; } .c5-opt[aria-pressed="true"] { border-color: var(--g-gold); }
+.c5-opt i { flex: none; width: 20px; height: 20px; margin-top: 1px; box-sizing: border-box; border-radius: 99px; border: 2px solid var(--g-muted); } .c5-opt[aria-pressed="true"] i { border: 6px solid var(--g-gold); } .c5-opt b { display: block; font-size: 15px; font-weight: 600; } .c5-opt span span { color: #C9D2C6; }
+.c5-who2 { display: grid; gap: 12px; margin-top: 14px; } .c5-side input:not([type=checkbox]), .c5-side textarea { width: 100%; box-sizing: border-box; min-height: 44px; }
+.c5-pay { margin: 0 0 12px; display: grid; gap: 8px; } .c5-pay div { display: flex; justify-content: space-between; } .c5-pay dt { color: var(--g-muted); } .c5-pay dd { margin: 0; font-weight: 600; } .c5-side section > .btn { width: 100%; justify-content: center; min-height: 44px; } .c5-add label { font-size: 14px; } .c5-add div { display: flex; gap: 8px; margin-top: 6px; } .c5-add input { flex: 1; min-width: 0; }
+.c5-coffee { margin: 0 -22px; padding: 20px 22px; background: var(--g-raised); } .c5-coffee input, .c5-coffee textarea { background: var(--g-surface) !important; } .c5-coffee .set-row { border: 0; padding: 0; } .c5-coffee .set-text > span { color: #C9D2C6; }
+.c5-qr { display: flex; gap: 14px; margin: 14px 0; } .c5-qr img, .c5-qr > span { flex: none; width: 96px; height: 96px; border-radius: 10px; background: #fff; object-fit: contain; } .c5-qr > span { background: #EFE9DC; color: #1D2B23; display: grid; place-items: center; text-align: center; font-size: 13px; line-height: 1.2; padding: 6px; box-sizing: border-box; } .c5-qr p { margin: 8px 0 0; } .c5-qr .btn { background: var(--g-surface); min-height: 44px; cursor: pointer; }
+.c5-side .set-row input[type=date] { width: auto; max-width: 160px; } .c5-notes { white-space: pre-line; margin: 0; color: #C9D2C6; }
+.c5-open { padding: 16px 22px !important; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-bottom: 22px; } .c5-open form { display: flex; gap: 14px; align-items: center; } .c5-open label span { display: block; color: var(--g-muted); font-size: 14px; } .c5-open label b { font-weight: 600; } .c5-open .btn { min-height: 44px; }
+.c5-parts { display: grid; gap: 10px; min-width: 0; } .c5-part { background: var(--g-surface); border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .c5-part > div:first-child { flex: 1 1 200px; } .c5-part h2 { margin: 0; font: 600 17px/1.35 inherit; font-size: 17px; font-family: inherit; } .c5-part p { margin: 2px 0 0; font-size: 14px; color: var(--g-muted); } .c5-part .btn { min-height: 44px; min-width: 96px; justify-content: center; }
+.c5-bp { order: -1; width: 92px; height: 70px; object-fit: cover; border-radius: 10px; } .c5-looks { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 460px; } .c5-looks a { text-decoration: none; font-size: 13px; line-height: 1.3; text-align: center; } .c5-looks img, .c5-looks i { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; margin-bottom: 5px; background: var(--g-raised); color: var(--g-gold); font: 400 24px/1 inherit; }
+.c5-see p { margin: 0 0 10px; color: var(--g-muted); } .c5-see > div { position: relative; width: 312px; max-width: 100%; height: 600px; border-radius: 20px; overflow: hidden; background: #FBF8F3; } .c5-see iframe { width: 390px; height: 750px; border: 0; transform: scale(.8); transform-origin: 0 0; pointer-events: none; } .c5-foot { margin-top: 10px; }
+/* portfolio */
+.p5-bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-bottom: 18px; } .p5-bar .btn { min-height: 48px; padding: 0 24px; } .p5-bar p { margin: 0; flex: 1 1 240px; color: #C9D2C6; }
+.p5-cols { display: grid; gap: 24px 28px; align-items: start; } .p5-cols.has-sel { grid-template-columns: minmax(0, 1fr) 320px; } .p5-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.p5-t { border-radius: 14px; } .p5-t.is-drag { opacity: .4; } .p5-t > span { position: absolute; left: 10px; top: 10px; min-width: 28px; height: 28px; padding: 0 9px; box-sizing: border-box; border-radius: 99px; background: rgba(15, 30, 24, .86); color: var(--g-text); display: grid; place-items: center; font-size: 13px; font-weight: 600; } .p5-t > .is-c { background: var(--g-gold); color: var(--g-on-gold); }
+.p5-side { position: sticky; top: 16px; background: var(--g-surface); border-radius: 20px; padding: 20px; display: grid; gap: 14px; } .p5-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .p5-top h2 { margin: 0; font: 500 26px/1.2 var(--font-serif); } .p5-side .btn, .s5 .btn { min-height: 44px; justify-content: center; text-align: center; } .p5-side .btn:disabled { opacity: .45; } .p5-side .btn-primary:disabled { opacity: 1; background: #38503F !important; color: var(--g-text) !important; }
+.p5-pic { padding: 0; border: 0; height: 280px; border-radius: 14px; overflow: hidden; background: #0F1E18; cursor: zoom-in; } .p5-pic img { width: 100%; height: 100%; object-fit: contain; display: block; background: none; } .p5-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .p5-two .btn { padding: 6px 10px; } .p5-move { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; } .p5-move .btn { padding: 0; } .p5-side p { margin: 0; }
+.p5-look .lk { margin-top: 0; padding-top: 0; border-top: 0; } .p5-look .lk-view { background: var(--g-bg); }
+@media (max-width: 767.98px) { .p5-cols.has-sel { grid-template-columns: minmax(0, 1fr); padding-bottom: 330px; } .p5-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .p5-side { position: fixed; left: 0; right: 0; bottom: calc(66px + env(safe-area-inset-bottom)); top: auto; z-index: 39; border-radius: 20px 20px 0 0; padding: 14px 16px; gap: 10px; box-shadow: 0 -14px 40px rgba(0, 0, 0, .5); background: var(--g-raised); } .p5-side .btn:not(.btn-primary) { background: var(--g-surface); } .p5-pic { display: none; } }
+/* share, full screen, big photo */
+.o5-lock, .o5-lock body { overflow: hidden; } .o5 { position: fixed; inset: 0; z-index: 90; background: rgba(8, 15, 11, .86); color: var(--g-text); overflow-y: auto; } .o5 [hidden] { display: none !important; }
+.o5.sheet { display: grid; place-items: center; padding: 24px 12px; } .s5 { width: 100%; max-width: 780px; box-sizing: border-box; background: var(--g-surface); border-radius: 24px; padding: 24px 28px 30px; } .s5 .p5-top h2 { font-size: 30px; } .s5-in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; } .s5-q, .s5-p { background: #fff; border-radius: 18px; padding: 8px; } .qr5 { display: block; width: 100%; height: auto; } .s5-p { padding: 0; overflow: hidden; background: var(--g-raised); aspect-ratio: 1748 / 2480; display: grid; place-items: center; } .s5-p img { width: 100%; display: block; }
+.s5-t { display: grid; gap: 12px; } .s5-t p { margin: 0; } .btn-big { min-height: 52px !important; font-size: 16px; width: 100%; }
+@media (max-width: 599.98px) { .s5 { padding: 18px 18px 24px; } .s5-in { grid-template-columns: minmax(0, 1fr); gap: 18px; } .s5-q, .s5-p { width: 100%; max-width: 270px; margin: 0 auto; box-sizing: border-box; } }
+.o5.full { background: #EFE9DC; color: #1D2B23; z-index: 95; display: grid; place-items: center; } .f5 { display: grid; gap: 20px; justify-items: center; text-align: center; padding: 24px 16px; } .f5 p { margin: 0; font-size: 19px; } .f5 .f5-n { font: 400 40px/1 var(--font-serif); } .f5-q { width: min(82vw, 62vh, 520px); background: #fff; border-radius: 22px; padding: 10px; box-sizing: border-box; } .f5 > img { max-width: 94vw; max-height: 82vh; border-radius: 10px; } .f5 .btn { min-height: 48px; min-width: 140px; justify-content: center; background: #17391F !important; color: #F6EFE4 !important; border: 0 !important; }
+.o5.v5 { background: #0B1510; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; } .v5-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; } .v5-mid { position: relative; min-height: 0; display: grid; place-items: center; padding: 0 0 18px; } .v5-mid img { max-width: 100%; max-height: 100%; object-fit: contain; background: none; min-height: 0; } .v5-n { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -26px; padding: 0; justify-content: center; font-size: 24px; left: 14px; } .v5-n:last-child { left: auto; right: 14px; }
+.nav-n { min-width: 20px; padding: 0 7px; box-sizing: border-box; border-radius: 99px; background: #E9A98A; color: #13241D; font-size: 13px; line-height: 20px; font-weight: 600; text-align: center; } .mainnav a .nav-n { margin-left: auto; } .mainnav a[aria-current="page"] .nav-n { background: #13241D; color: #EFE9DC; }
+@media (max-width: 1023.98px) { .mainnav a { position: relative; } .mainnav a .nav-n { position: absolute; top: 2px; right: 50%; margin: 0 -26px 0 0; } .mainnav a[aria-current="page"] .nav-n { background: #E9A98A; color: #13241D; } }
+
+.c5-steps button, .c5-steps li > span { display: flex !important; flex-direction: column; justify-content: flex-start; align-items: stretch; } .c5-steps li > span i, .c5-steps button i { flex: none; }
+.c5-head { justify-content: space-between; } .c5-head > .btn-row { margin-left: auto; justify-content: flex-end; flex: none; } .c5-head > div:first-child { flex: 1 1 320px; }
+@media (max-width: 767.98px) { .c5-head > .btn-row { margin-left: 0; justify-content: flex-start; } .p5-t { scroll-margin-top: 72px; } }
+@media (min-width: 1100px) { .c5-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1.5fr) 236px; } }
+
 /* /phase3 */
 </style>
 </head>
@@ -1784,7 +1860,6 @@ html[lang="km"] .set-form .panel .set-h { font-family: var(--font-serif) !import
         <a href="#/photos" target="_self" data-key="photos"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="nav-t" data-t="Photos">Photos</span></a>
         <a href="#/clients" target="_self" data-key="clients"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 3 3.5 6"/></svg><span class="nav-t" data-t="Clients">Clients</span></a>
         <a href="#/portfolio" target="_self" data-key="portfolio"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="11" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="16" width="8" height="5" rx="1.5"/></svg><span class="nav-t" data-t="Portfolio">Portfolio</span></a>
-        <a href="#/booking" target="_self" data-key="booking"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L12 6.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.1-1.1"/></svg><span class="nav-t" data-t="Booking">Booking</span></a>
         <a href="#/search" target="_self" data-key="search" class="only-mobile"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="nav-t" data-t="Search">Search</span></a>
         <a href="#/settings" target="_self" data-key="settings" class="only-mobile"><svg class="nav-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="nav-t" data-t="Settings">Settings</span></a>
       </nav>
@@ -2140,6 +2215,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       else if (p[0] === 'people') { html = peoplePage(); section = 'settings'; }
       else if (!p.length) { html = home(); section = 'home'; }
       else if (p[0] === 'photos') { html = photosPage(r.q); section = 'photos'; }
+      else if (p[0] === 'r' && p[1]) { html = requestPage(p[1]); section = 'clients'; }
       else if (p[0] === 'clients') { html = clientsPage(r.q); section = 'clients'; }
       else if (p[0] === 'inspiration' && !r.q.pick) { html = photosPage(r.q); section = 'photos'; }
       else if (p[0] === 'collections') { html = photosPage({ tab: 'sets' }); section = 'photos'; }
@@ -2179,7 +2255,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       if (section === 'events' && r.q && r.q.view === 'packages' && !canSee('packages')) html = '<div class="empty"><h3>' + (km() ? 'អ្នកមិនមានសិទ្ធិមើលកញ្ចប់ទេ។' : 'You don\'t have access to packages.') + '</h3></div>';
     } catch (err) { html = '<div class="empty"><h3>Something went wrong</h3><p>' + esc(err.message) + '</p></div>'; }
     $main().innerHTML = html;
-    var navKey = { share: 'booking', inspiration: 'photos', collections: 'photos', enquiries: 'clients', jobs: 'clients', families: 'events', mine: 'home' }[section] || section;
+    var navKey = { share: 'clients', booking: 'clients', inspiration: 'photos', collections: 'photos', enquiries: 'clients', jobs: 'clients', families: 'events', mine: 'home' }[section] || section;
     document.querySelectorAll('.mainnav a').forEach(function (a) { if (a.dataset.key === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('shell').removeAttribute('data-nav-open');
     paintChrome();
@@ -3790,7 +3866,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function shareCard() {
     var u = CLIENT_URL, eu = encodeURIComponent(u);
     return '<section class="share-card"><div><p class="eyebrow">' + T('Share your booking page') + '</p><p class="share-url">' + esc(u.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</p></div><div class="btn-row">' +
-      '<button type="button" class="btn btn-sm" data-copy-book="1">' + T('Copy link') + '</button><a class="btn btn-sm" href="' + href('/booking') + '">' + T('QR code') + '</a>' +
+      '<button type="button" class="btn btn-sm" data-copy-book="1">' + T('Copy link') + '</button><button type="button" class="btn btn-sm" data-qr5="book">' + T('QR code') + '</button>' +
       '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + eu + '">Telegram</a><a class="btn btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">Facebook</a></div></section>';
   }
   document.addEventListener('click', function (ev) {
@@ -4322,10 +4398,18 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     return [{ t: 'upsert', table: 'images', row: row }];
   }
 
+  // put one photo in another one's place: same position, and still the cover if it was the cover
+  function pfSwapOps(old, im) {
+    var ops = [{ t: 'upsert', table: 'images', row: { id: old.id, on_portfolio: '' } }, { t: 'upsert', table: 'images', row: { id: im.id, on_portfolio: '1', portfolio_order: String(old.portfolio_order || '') } }];
+    if (ROLE() === 'owner' && im.large_file_id && getSet('pf_coverid') === (old.large_file_id || old.thumb_file_id)) { ensureSettings(); ops.push({ t: 'upsert', table: 'settings', row: { key: 'pf_coverid', value: im.large_file_id } }); }
+    P5.sel = im.id; return ops;
+  }
   // where picked photos go: "pf" (portfolio, many) or "set:<setting key>" (one photo)
   var pickTargetPf = pickTarget;
   pickTarget = function (pick) {
     if (pick === 'pf') return { own: 1, label: T('Public portfolio'), hint: T('Only your own photos are shown here. Tap to add or remove.'), back: href('/portfolio'), has: function (id) { var i = D.imgById[id]; return !!(i && num(i.on_portfolio)); } };
+    var rp = /^pfr:(.+)$/.exec(pick || '');
+    if (rp) return { own: 1, label: T('Replace this photo'), hint: T('Tap the photo that should take its place.'), back: href('/portfolio'), has: function (id) { return id === rp[1]; } };
     var m = /^set:([a-z_]+)$/.exec(pick || '');
     if (m && SET_PICKS[m[1]]) return { own: 1, label: T(SET_PICKS[m[1]]), hint: T('Tap one of your own photos.'), back: href('/booking'), has: function (id) { return getSet(m[1]) === id; } };
     return pickTargetPf(pick);
@@ -4337,6 +4421,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       var on = !num(im.on_portfolio), keepY = window.scrollY;
       var p = save(pfOps(im, on)); window.scrollTo(0, keepY); publish([im.id], on); return p;
     }
+    var rp = /^pfr:(.+)$/.exec(pick || '');
+    if (rp && im) { var old = D.imgById[rp[1]]; if (!old || old.id === im.id) return; var q0 = save(pfSwapOps(old, im), href('/portfolio')); publish([im.id], true); publish([old.id], false); return q0; }
     var m = /^set:([a-z_]+)$/.exec(pick || '');
     if (m && im) { ensureSettings(); return save([{ t: 'upsert', table: 'settings', row: { key: m[1], value: im.id } }], href('/booking')); }
     return pickPf(el);
@@ -4344,7 +4430,12 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   // uploads from the "own photo" pickers are marked as your own
   document.addEventListener('change', function (ev) {
     var el = ev.target; if (!el.matches || !el.matches('input[data-upload^="own:"]')) return;
-    var pick = el.dataset.upload.slice(4), files = el.files, made = [];
+    var pick = el.dataset.upload.slice(4), files = el.files, made = [], rp = /^pfr:(.+)$/.exec(pick);
+    if (rp) { // one new photo takes the old one's place
+      var got = '', old = D.imgById[rp[1]]; uploadFiles([].slice.call(files, 0, 1), { is_own: '1' }, function (id) { got = id; return []; }).then(function () {
+        if (!got || !old) return; save(pfSwapOps(old, D.imgById[got]), href('/portfolio')); saveChain.then(function () { publish([got], true); publish([old.id], false); }); });
+      el.value = ''; return;
+    }
     uploadFiles(files, { is_own: '1' }, function (id) {
       if (pick === 'pf') { made.push(id); var l = pfList(); return [{ t: 'upsert', table: 'images', row: { id: id, on_portfolio: '1', portfolio_order: String(l.length + 1) } }]; }
       var m = /^set:([a-z_]+)$/.exec(pick); return m ? [{ t: 'upsert', table: 'settings', row: { key: m[1], value: id } }] : [];
@@ -4486,24 +4577,24 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   }
   function focusPaint() {
     var root = document.getElementById('lk'), box = root && root.querySelector('.fx'); if (!box) return;
-    var list = pfList(), i = list.filter(function (x) { return fileOf(x) === focusSel; })[0] || list[0]; if (!i) { box.hidden = true; return; }
+    var list = pfList(), i = list.filter(function (x) { return fileOf(x) === focusSel; })[0] || coverImg(); if (!i) { box.hidden = true; return; }
     focusSel = fileOf(i); var v = focusNow()[focusSel], im = box.querySelector('.fx-photo img'), dot = box.querySelector('.fx-dot'), src = pubThumb(i, 800);
     if (im.getAttribute('src') !== src) { delete im.dataset.px; im.src = src; }
     var p = Array.isArray(v) ? v : [0.5, num(i.width) > num(i.height) ? 0.42 : 0.33]; dot.style.left = p[0] * 100 + '%'; dot.style.top = p[1] * 100 + '%'; dot.classList.toggle('is-set', Array.isArray(v));
     box.querySelector('[data-fxmsg]').textContent = focusBusy ? T('Looking for faces…') : Array.isArray(v) ? T('The gold ring marks what stays in view.') : T('No face found. Tap the most important part of the photo.');
     box.querySelectorAll('[data-fx]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.fx === focusSel)); });
-    var up = num(list[0].width) && num(list[0].width) < num(list[0].height);
+    var cv = coverImg(), up = num(cv.width) && num(cv.width) < num(cv.height);
     box.querySelector('[data-fxtip]').hidden = !(up && lookNow('cover') === 'full');
   }
   function focusPanel() {
     var list = pfList(); if (!list.length) return '';
     return '<div class="lk-group fx" role="group" aria-label="' + esc(T('Keep the face in view')) + '"><h4>' + T('Keep the face in view') + '</h4><p class="small muted">' + T('Faces are found for you. Tap the photo to change the spot.') + '</p>' +
-      '<div class="fx-row">' + list.map(function (i, n) { return '<button type="button" class="fx-th" data-fx="' + esc(fileOf(i)) + '" aria-pressed="false" aria-label="' + (n ? T('Photo') + ' ' + (n + 1) : T('Cover')) + '"><img src="' + pubThumb(i, 120) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' + (n ? '' : '<span>' + T('Cover') + '</span>') + '</button>'; }).join('') + '</div>' +
+      '<div class="fx-row">' + list.map(function (i, n) { return '<button type="button" class="fx-th" data-fx="' + esc(fileOf(i)) + '" aria-pressed="false" aria-label="' + (i !== coverImg() ? T('Photo') + ' ' + (n + 1) : T('Cover')) + '"><img src="' + pubThumb(i, 120) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' + (i !== coverImg() ? '' : '<span>' + T('Cover') + '</span>') + '</button>'; }).join('') + '</div>' +
       '<div class="fx-photo" data-fxtap="1" tabindex="0" role="application" aria-label="' + esc(T('Tap the face, or use the arrow keys')) + '"><img alt="" referrerpolicy="no-referrer" draggable="false" /><i class="fx-dot" aria-hidden="true"></i></div>' +
       '<div class="fx-foot"><span class="small" data-fxmsg="1" role="status"></span><button type="button" class="btn btn-sm" data-fxfind="1">' + T('Find the face again') + '</button></div>' +
       '<p class="small fx-tip" data-fxtip="1" hidden>' + T('This cover photo is upright, so a wide computer screen shows only part of it. "Photo and text" shows more.') + '</p></div>';
   }
-  function focusMove(x, y) { var c = function (v) { return Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000; }; focusSet(focusSel, [c(x), c(y)]); lookPaint(); var l = pfList(); lookSend(l[0] && fileOf(l[0]) === focusSel ? 'cover' : 'grid'); }
+  function focusMove(x, y) { var c = function (v) { return Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000; }; focusSet(focusSel, [c(x), c(y)]); lookPaint(); var c0 = coverImg(); lookSend(c0 && fileOf(c0) === focusSel ? 'cover' : 'grid'); }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-fx],[data-fxtap],[data-fxfind]'); if (!b) return;
     if (b.dataset.fx) { focusSel = b.dataset.fx; focusPaint(); return; }
@@ -4563,7 +4654,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function lookSend(show) {
     var f = document.getElementById('lk-if'); if (!f || !lookReady || !f.contentWindow) return;
     var look = {}, ratios = {}, ids = [];
-    LOOKS.forEach(function (l) { look[l[0]] = lookNow(l[0]); }); look.focus = focusNow();
+    LOOKS.forEach(function (l) { look[l[0]] = lookNow(l[0]); }); look.focus = focusNow(); look.coverid = getSet('pf_coverid') || '';
     pfList().forEach(function (i) { var id = i.large_file_id || i.thumb_file_id, w = num(i.width), h = num(i.height); if (!id) return; ids.push(id); if (w && h) ratios[id] = w / h; });
     f.contentWindow.postMessage({ phka: 'pf-look', look: look, ratios: ratios, ids: ids, show: show || '', vh: lookDevice === 'phone' ? 780 : 860 }, new URL(CLIENT_URL).origin);
   }
@@ -4896,7 +4987,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       '<h3>' + esc(j.client_name || T('No name')) + ' · <span>' + esc(ev ? evName(ev) : (j.event_name || T('Event not chosen'))) + '</span></h3>' +
       (j.place ? '<p class="muted">' + esc(j.place) + '</p>' : '') +
       (m.owed ? '<p class="next-owed">' + T('Still owes') + ' <b>' + usd(m.owed) + '</b></p>' : m.price ? '<p class="next-paid">✓ ' + T('Paid in full') + '</p>' : '') +
-      '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/j/' + esc(j.id) + '">' + T('Open') + '</a>' +
+      '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/j/' + esc(j.id) + '/delivery">' + T('Open') + '</a>' +
       (ev ? '<a class="btn btn-sm" href="' + href('/e/' + ev.slug + '/shoot') + '">▶ ' + T('Shoot mode') + '</a>' : '') + '</div></div></article>';
   }
   home = function () {
@@ -4914,10 +5005,10 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var due = all.filter(function (j) { return jobOpen(j) && isDate(j.delivery_due) && dayDiff(now, j.delivery_due) >= 0 && dayDiff(now, j.delivery_due) <= 7; }).length;
     var tile = function (n, label, link, cls) { return '<a class="today-tile' + (cls ? ' ' + cls : '') + '" href="' + link + '"><b>' + n + '</b><span>' + esc(label) + '</span></a>'; };
     var req = newList[0], ev = req && D.evById[req.event_id];
-    var reqCard = req ? '<a class="req-card panel" href="' + href('/clients') + '"><p class="eyebrow">' + T('New request') + (req.created_at ? ' · ' + esc(ago(req.created_at)) : '') + '</p>' +
+    var reqCard = req ? '<a class="req-card panel" href="' + href('/r/' + req.id) + '"><p class="eyebrow">' + T('New request') + (req.created_at ? ' · ' + esc(ago(req.created_at)) : '') + '</p>' +
       '<b>' + esc(req.name || '') + (ev || req.event_name ? ' · ' + esc(ev ? evName(ev) : req.event_name) : '') + '</b><span class="muted">' + esc([req.shoot_date, req.place].filter(Boolean).join(' · ')) + '</span><span class="req-go">' + T('See request') + ' →</span></a>' : '';
     var h = '<section class="today"><div class="today-head">' + dateLine + hello + '</div>' +
-      '<div class="today-tiles">' + tile(soon.length, T('Shoot this week'), href('/clients', { tab: 'jobs' }), 'is-gold') + tile(newReq, T('New request'), href('/clients'), newReq ? 'is-warn' : '') +
+      '<div class="today-tiles">' + tile(soon.length, T('Shoot this week'), href('/clients', { tab: 'jobs' }), 'is-gold') + tile(newReq, T('New request'), href('/clients', { f: 'ask' }), newReq ? 'is-warn' : '') +
       tile(due, T('Photos due'), href('/clients', { tab: 'jobs', view: 'deliver' })) + tile(late, T('Late'), href('/clients', { tab: 'jobs', view: 'late' }), late ? 'is-warn' : '') + '</div>' +
       '<div class="today-grid"><div class="today-main">' + nextShootCard() + '</div>' +
       '<div class="today-side">' + shareCard() + reqCard + '</div></div>' + setupCard(true) + '</section>';
@@ -5347,6 +5438,438 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'No poses with a photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានប៉ូសដែលមានរូប។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញប៉ូសដែលគ្មានរូប។', 'Save as PDF / Print': 'រក្សាជា PDF / បោះពុម្ព', 'Pose guide': 'ការណែនាំប៉ូស',
     'Send the PDF to your client on Telegram. Only your own photos are shown; ideas from others never appear here.': 'ផ្ញើ PDF ទៅអតិថិជនតាម Telegram។ បង្ហាញតែរូបផ្ទាល់ខ្លួន គំនិតពីអ្នកដទៃមិនបង្ហាញនៅទីនេះទេ។',
     'No poses with your own photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានប៉ូសដែលមានរូបផ្ទាល់ខ្លួន។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញប៉ូសដែលគ្មានរូប។'
+  });
+
+  // QR maker (qrcode-generator 1.4.4, MIT licence, (c) 2009 Kazuhiko Arase, http://www.d-project.com/). Runs on your own device: links are never sent to another website.
+  var QRMAKE = (function () { var module, exports, define;
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+  return qrcode; })();
+
+  // ---------- v5: Clients + booking in one place, one page per client, new Portfolio, QR code and poster ----------
+  function base() { return CLIENT_URL.replace(/\/?$/, '/'); }
+  function shortUrl(u) { return String(u).replace(/^https?:\/\//, '').replace(/\/(\?|$)/, '/$1').replace(/\/$/, ''); }
+  function isOwner() { return ROLE() === 'owner'; }
+  // save without jumping to the top of the page
+  function stay(ops, msg) { var y = window.scrollY, p = save(ops); window.scrollTo(0, y); if (msg) toastFor(msg); return p; }
+  function redraw() { var y = window.scrollY; route(); window.scrollTo(0, y); }
+  function toastFor(m) { toast(m); setTimeout(function () { var el = document.getElementById('toast'); if (el && el.textContent === m) toast(''); }, 3000); }
+  function setRow(k, v) { return { t: 'upsert', table: 'settings', row: { key: k, value: v } }; }
+
+  // ---------- where a client is: asked, booked, shot, editing, photos sent ----------
+  var STEP5 = [['ask', 'Asked'], ['booked', 'Booked'], ['shot', 'Shot'], ['editing', 'Editing'], ['delivered', 'Photos sent']];
+  function stepNo(s) { for (var i = 0; i < STEP5.length; i++) if (STEP5[i][0] === s) return i; return 0; }
+  function askList() { return (D.enqs || []).filter(function (x) { return x.status !== 'lost' && !jobFor(x.id); }); }
+  function telOf(raw) {
+    raw = String(raw || '').trim(); var tel = raw.replace(/[^\d+]/g, ''), intl = tel.charAt(0) === '+' ? tel : tel.slice(0, 3) === '855' ? '+' + tel : tel.charAt(0) === '0' ? '+855' + tel.slice(1) : tel;
+    var user = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(raw) ? raw.replace(/^@/, '') : '';
+    return { tel: !user && raw.indexOf('@') < 0 && tel.replace(/\D/g, '').length >= 8 ? intl : '', user: user };
+  }
+  function reachBtns(raws, ask) {
+    var a = raws.map(telOf), tel = a.map(function (x) { return x.tel; }).filter(Boolean)[0], user = a.map(function (x) { return x.user; }).filter(Boolean)[0], d = ask ? ' data-replied="' + esc(ask) + '"' : '';
+    return (tel ? '<a class="btn" href="tel:' + esc(tel) + '"' + d + '>' + T('Call') + '</a>' : '') + (tel || user ? '<a class="btn" href="https://t.me/' + esc(user || tel) + '" target="_blank" rel="noopener"' + d + '>Telegram</a>' : '');
+  }
+
+  // ---------- gallery choices for one client. Kept in Settings under a private name: only the owner and the server read it. ----------
+  function galKey(j) { return 'tg_gal_' + j.id; }
+  function galSet(j) { try { var o = JSON.parse(getSet(galKey(j)) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function galSave(j, change, msg) { ensureSettings(); return stay([setRow(galKey(j), JSON.stringify(Object.assign({}, galSet(j), change)))], msg || ''); }
+  var shareMsgV4 = shareMsg;
+  shareMsg = function (j, stage) {
+    var n = firstName(j), u = galleryUrl(j), g = galSet(j), sn = stage === 'sneak';
+    if (!g.all && !g.email) return shareMsgV4(j, stage);
+    if (km()) return 'សួស្ដី ' + n + '! ' + (sn ? 'រូបមើលមុនរួចរាល់ហើយ!' : 'រូបថតរួចរាល់ហើយ!') + ' បើក ' + u + (g.all ? ' ។ អ្នកអាចផ្ញើតំណនេះទៅគ្រួសារ និងភ្ញៀវបាន។' : ' ហើយចូលដោយលេខទូរស័ព្ទ ឬអ៊ីមែលរបស់អ្នក។');
+    return 'Hi ' + n + ', ' + (sn ? 'your sneak peek is ready!' : 'your photos are ready!') + ' Open ' + u + (g.all ? ' . You can share this link with family and guests.' : ' and sign in with your phone number or email.');
+  };
+
+  // ---------- Clients: one list from the first message to the finished photos ----------
+  var PF5 = [['', 'All'], ['ask', 'New requests'], ['soon', 'Booked'], ['edit', 'Editing'], ['done', 'Photos sent']];
+  function people() {
+    var out = askList().map(function (x) {
+      var ev = D.evById[x.event_id], pk = (D.packages || []).filter(function (p) { return p.id === x.package_id; })[0], note = x.must_have || x.notes || x.feeling || x.needs || '';
+      return { kind: 'ask', id: x.id, name: x.name, ev: ev ? evName(ev) : x.event_name, date: fmtDate(x.shoot_date) || x.shoot_date, place: x.place, step: 0, k: 'ask', isNew: (x.status || 'new') === 'new', stage: (x.status || 'new') === 'new' ? T('New request') : T('Talking'),
+        due: T('Asked') + ' ' + ago(x.created_at), info: [pk ? pkName(pk) + ' · ' + svcLabel(pk.service) : '', note ? '“' + (note.length > 90 ? note.slice(0, 90) + '…' : note) + '”' : ''].filter(Boolean).join('. '), hay: [x.contact, x.phone, x.notes].join(' '), at: String(x.created_at) };
+    });
+    jobsAll().forEach(function (j) {
+      if (j.status === 'cancelled') return;
+      var ev = D.evById[j.event_id], n = jobImages(j).length, m = jobMoney(j), late = jobLate(j), due = '', d = isDate(j.delivery_due) ? dayDiff(today(), j.delivery_due) : null;
+      var k = j.status === 'delivered' ? 'done' : j.status === 'booked' ? 'soon' : 'edit';
+      if (late) due = T('Photos due') + ' ' + fmtDate(j.delivery_due) + ' · ' + (-d) + ' ' + T('days late');
+      else if (k === 'soon') due = isDate(j.shoot_date) ? T('Shoot') + ' ' + whenText(j.shoot_date) : T('No date');
+      else if (k === 'edit') due = d == null ? '' : T('Photos due') + ' ' + whenText(j.delivery_due);
+      else due = isDate(j.gallery_open_until) ? T('Link closes') + ' ' + fmtDate(j.gallery_open_until) : '';
+      var fav = jobFavs(j).length, op = num(j.opened_count) || 0;
+      out.push({ kind: 'job', id: j.id, name: j.client_name, ev: ev ? evName(ev) : j.event_name, date: fmtDate(j.shoot_date), place: j.place, step: stepNo(j.status), k: k, stage: T(STEP5[stepNo(j.status)][1]), due: due, late: late, owed: m.owed,
+        link: n && j.gallery_token ? galleryUrl(j) : '', seen: op ? T('Opened') + ' ' + op + ' ' + (op === 1 ? T('time') : T('times')) + (fav ? ' · ' + fav + ' ' + T('favourites') : '') : T('Not opened yet'), info: n ? '' : T('Their private link is ready when you add photos.'), hay: [j.contact, j.phone, j.notes].join(' '), act: n ? 'Open' : k === 'soon' ? 'Open' : 'Add photos',
+        at: k === 'done' ? String(j.shoot_date) : String((k === 'edit' ? j.delivery_due : j.shoot_date) || '9999') });
+    });
+    var rank = function (r) { return r.isNew ? 0 : r.late ? 1 : r.k === 'ask' ? 2 : r.k === 'edit' ? 3 : r.k === 'soon' ? 4 : 5; };
+    return out.sort(function (a, b) { return rank(a) - rank(b) || (a.k === 'done' || a.k === 'ask' ? b.at.localeCompare(a.at) : a.at.localeCompare(b.at)); });
+  }
+  function bar5(step, isNew) { return '<div class="c5-bar" aria-hidden="true">' + STEP5.map(function (s, i) { return '<i class="' + (i <= step ? isNew ? 'on is-new' : 'on' : '') + '"></i>'; }).join('') + '</div>'; }
+  function personRow(r) {
+    var to = r.kind === 'ask' ? '#/r/' + esc(r.id) : '#/j/' + esc(r.id) + '/delivery';
+    return '<article class="c5-row' + (r.isNew ? ' is-new' : '') + '" data-row="' + esc(r.id) + '"><div class="c5-who"><h3><a href="' + to + '">' + esc(r.name || T('No name')) + '</a></h3><p>' + esc(r.ev || T('Event not chosen')) + '<br>' + esc([r.date, r.place].filter(Boolean).join(' · ')) + '</p></div>' +
+      '<div class="c5-at">' + bar5(r.step, r.isNew) + '<b>' + esc(r.stage) + '</b><span class="' + (r.late ? 'warn' : '') + '">' + esc(r.due) + '</span></div>' +
+      '<div class="c5-link">' + (r.link ? '<span class="c5-url">' + esc(shortUrl(r.link)) + '</span><span>' + esc(r.seen) + '</span>' : '<span>' + esc(r.info) + '</span>') + (r.owed ? '<span class="c5-owed">' + T('Still owes') + ' ' + usd(r.owed) + '</span>' : '') + '</div>' +
+      '<div class="c5-act">' + (r.link ? '<button type="button" class="btn" data-copy-url="' + esc(r.link) + '">' + T('Copy link') + '</button>' : '') + '<a class="btn' + (r.isNew ? ' btn-primary' : ' btn-soft') + '" href="' + to + '">' + (r.kind === 'ask' ? T('See request') : T(r.act)) + '</a></div></article>';
+  }
+  function tabs5(list, label) { return '<nav class="c5-tabs" aria-label="' + esc(label) + '">' + list.map(function (x) { return '<a href="' + x[1] + '"' + (x[2] ? ' aria-current="true"' : '') + '>' + esc(x[0]) + '</a>'; }).join('') + '</nav>'; }
+  function clientsHead(tab) {
+    return '<div class="page-head c5-head"><div><h1>' + T('Clients') + '</h1><p class="lede">' + T('Everyone in one place, from the first message to the finished photos.') + '</p></div>' + (ROLE() === 'view' || !canSee('clients') ? '' : '<a class="btn btn-primary" href="#/jobs/new">+ ' + T('Add client') + '</a>') + '</div>' +
+      (canSee('share') && ROLE() !== 'view' && canSee('clients') ? tabs5([[T('People'), '#/clients', tab === 'people'], [T('Booking page'), '#/booking', tab === 'page']], T('Clients')) : '');
+  }
+  clientsPage = function (q) {
+    if (q.tab === 'page') return bookingTab();
+    // old addresses keep working
+    var f = q.f != null ? q.f : q.view === 'late' ? 'late' : q.view === 'deliver' ? 'edit' : q.view === 'done' ? 'done' : q.tab === 'jobs' ? 'soon' : '';
+    var all = people(), text = lc(q.q || ''), owed = all.reduce(function (s, r) { return s + (r.owed || 0); }, 0), late = all.filter(function (r) { return r.late; }).length;
+    if (!all.length && !(D.enqs || []).length && !jobsAll().length) return clientsHead('people') + '<div class="empty-card c5-none"><p>' + T('No clients yet. Share your booking page, or add a client yourself.') + '</p><a class="btn btn-sm" href="#/booking">' + T('Share booking page') + '</a></div>';
+    var chips = PF5.concat(late ? [['late', 'Late']] : []).map(function (x) {
+      var n = all.filter(function (r) { return !x[0] || (x[0] === 'late' ? r.late : r.k === x[0]); }).length;
+      return '<a class="c5-chip" href="' + href('/clients', { f: x[0], q: q.q }) + '"' + (f === x[0] ? ' aria-current="true"' : '') + '>' + T(x[1]) + ' <span>' + n + '</span></a>';
+    }).join('');
+    var list = all.filter(function (r) { return (!f || (f === 'late' ? r.late : r.k === f)) && (!text || lc([r.name, r.ev, r.place, r.hay].join(' ')).indexOf(text) >= 0); });
+    var lost = (D.enqs || []).filter(function (x) { return x.status === 'lost' && !jobFor(x.id); }), off = jobsAll().filter(function (j) { return j.status === 'cancelled'; });
+    var small = function (name, sub, to) { return '<a class="c5-lost" href="' + to + '"><b>' + esc(name || T('No name')) + '</b><span>' + esc(sub) + '</span></a>'; };
+    return clientsHead('people') + '<div class="c5-chips" role="group" aria-label="' + esc(T('Show')) + '">' + chips + '</div>' +
+      (all.length > 6 || text ? '<form class="enq-search" data-search="people5" role="search"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + esc(T('Search name, phone, event or place')) + '" aria-label="' + esc(T('Search name, phone, event or place')) + '" /></form>' : '') +
+      (list.length ? '<div class="c5-list">' + list.map(personRow).join('') + '</div>' : '<p class="c5-none panel">' + (text ? T('Nothing matches') : T('No clients here right now.')) + '</p>') +
+      (owed ? '<p class="small muted c5-total">' + T('Still owed') + ': <b>' + usd(owed) + '</b></p>' : '') +
+      (lost.length || off.length ? '<details class="req-lost"><summary>' + T('Not booked') + ' · ' + (lost.length + off.length) + '</summary><div class="c5-list">' + lost.map(function (x) { var e = D.evById[x.event_id]; return small(x.name, (e ? evName(e) : x.event_name || '') + ' · ' + T('Asked') + ' ' + ago(x.created_at), '#/r/' + esc(x.id)); }).join('') + off.map(function (j) { return small(j.client_name, T('Cancelled') + ' · ' + fmtDate(j.shoot_date), '#/j/' + esc(j.id)); }).join('') + '</div></details>' : '');
+  };
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f.dataset || f.dataset.search !== 'people5') return;
+    ev.preventDefault(); ev.stopPropagation(); var q = parseHash().q; location.hash = href('/clients', { f: q.f, q: new FormData(f).get('q') });
+  }, true);
+
+  function stepsBar(cur, jobId) {
+    return '<ol class="c5-steps" aria-label="' + esc(T('Where this client is')) + '">' + STEP5.map(function (s, i) {
+      var can = jobId && i > 0, at = i === cur;
+      return '<li class="' + (i <= cur ? 'on' : '') + (at ? ' at' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (can ? '<button type="button" data-step5="' + s[0] + '" data-id="' + esc(jobId) + '"><i></i>' + T(s[1]) + '</button>' : '<span><i></i>' + T(s[1]) + '</span>') + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  // ---------- One request ----------
+  function requestPage(id) {
+    var x = (D.enqs || []).filter(function (e) { return e.id === id; })[0];
+    if (!x) return '<h1>' + T('Not found') + '</h1><p><a class="btn" href="#/clients">' + T('All clients') + '</a></p>';
+    var j = jobFor(x.id), ev = D.evById[x.event_id], view = ROLE() === 'view', lost = x.status === 'lost', n = esc(String(x.name || '').trim().split(/\s+/)[0] || T('the client'));
+    var card = enqCardBase(x), dl = (/<dl class="enq-facts">[\s\S]*?<\/dl>/.exec(card) || [''])[0], notes = (/<div class="enq-notes">[\s\S]*?<\/div>/.exec(card) || [''])[0];
+    var poses = String(x.pose_ids || '').split(',').map(function (p) { return D.poseById[p]; }).filter(Boolean), ups = String(x.own_uploads || '').split(',').filter(Boolean);
+    var band = j ? '<div><h2>✓ ' + n + ' ' + T('is booked') + '</h2><p>' + T('Everything was copied to their client page.') + '</p></div><div class="btn-row"><a class="btn btn-primary" href="#/j/' + esc(j.id) + '/delivery">' + T('Open client page') + '</a></div>'
+      : lost ? '<div><h2>' + T('Not booked') + '</h2><p>' + T('Kept here in case they come back.') + '</p></div>' + (view ? '' : '<div class="btn-row"><button type="button" class="btn" data-ask5="new" data-id="' + esc(x.id) + '">' + T('Move back to requests') + '</button></div>')
+      : '<div><h2>' + T('Reply, then choose') + '</h2><p>' + T('When they say yes, this becomes their client page with a private photo link.') + '</p></div>' + (view ? '' : '<div class="btn-row"><button type="button" class="btn btn-primary" data-ask5="booked" data-id="' + esc(x.id) + '">' + T('They booked me') + '</button><button type="button" class="btn btn-ghost" data-ask5="lost" data-id="' + esc(x.id) + '">' + T('Not booked') + '</button></div>');
+    return '<a class="back-link" href="#/clients">← ' + T('All clients') + '</a><div class="page-head c5-head"><div><h1>' + esc(x.name || T('No name')) + '</h1><p class="lede">' + esc([ev ? evName(ev) : x.event_name, T('Asked') + ' ' + ago(x.created_at), x.contact || x.phone].filter(Boolean).join(' · ')) + (x.lang === 'km' ? ' · <span class="km">ខ្មែរ</span>' : '') + '</p></div><div class="btn-row">' + reachBtns([x.contact, x.phone], (x.status || 'new') === 'new' && !view ? x.id : '') + '</div></div>' +
+      stepsBar(j ? stepNo(j.status) : 0) + '<section class="c5-now" aria-label="' + esc(T('What to do now')) + '">' + band + '</section>' +
+      '<section class="panel c5-ask">' + dl + notes + (poses.length || ups.length ? '<div class="c5-poses"><h3>' + T('Poses they picked') + ' · ' + (poses.length + ups.length) + '</h3><div>' + poses.map(function (p) { return '<a href="' + href('/p/' + p.slug) + '">' + (p.cover ? '<img src="' + thumb(p.cover, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<i></i>') + '<span>' + esc(P(p, 'name')) + '</span></a>'; }).join('') +
+        ups.map(function (f, i) { return '<a href="https://drive.google.com/open?id=' + encodeURIComponent(f) + '" target="_blank" rel="noopener"><i>↗</i><span>' + T('Their photo') + ' ' + (i + 1) + '</span></a>'; }).join('') + '</div></div>' : '') + '</section>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-ask5],[data-step5],[data-replied]'); if (!b) return;
+    if (b.dataset.replied) { var rid = b.dataset.replied; setTimeout(function () { stay([{ t: 'upsert', table: 'enquiries', row: { id: rid, status: 'talking' } }]); }, 600); return; }
+    if (b.dataset.step5) { stay([{ t: 'upsert', table: 'jobs', row: { id: b.dataset.id, status: b.dataset.step5, updated_at: new Date().toISOString() } }]); return; }
+    var x = (D.enqs || []).filter(function (e) { return e.id === b.dataset.id; })[0]; if (!x || b.disabled) return;
+    if (b.dataset.ask5 !== 'booked') { stay([{ t: 'upsert', table: 'enquiries', row: { id: x.id, status: b.dataset.ask5 } }]); return; }
+    if (jobFor(x.id)) return; b.disabled = true; ensureJobs();
+    var pk = (D.packages || []).filter(function (p) { return p.id === x.package_id; })[0], e = D.evById[x.event_id], date = isDate(x.shoot_date) ? x.shoot_date : '', id = uuid(), now = new Date().toISOString();
+    var row = { id: id, client_name: x.name, contact: x.contact || x.phone, event_id: e ? e.id : '', event_name: e ? e.name : x.event_name || '', shoot_date: date, start_time: /^\d{1,2}:\d{2}$/.test(x.start_time || '') ? x.start_time : '', place: x.place || '',
+      price: pk && pk.price_usd != null ? String(pk.price_usd) : '', paid: '', status: 'booked', delivery_due: date ? addDays(date, 30) : '', notes: [x.must_have, x.notes, x.payment_q ? 'Payment question: ' + x.payment_q : ''].filter(Boolean).join('\n'), enquiry_id: x.id, created_at: now, updated_at: now };
+    Object.assign(row, deliveryFields(null, pk ? pk.id : '', x.phone || x.contact, date, ''));
+    save([{ t: 'upsert', table: 'jobs', row: row }, { t: 'upsert', table: 'enquiries', row: { id: x.id, status: 'booked' } }], '#/j/' + id + '/delivery');
+    toastFor('✓ ' + (firstName(row) || T('the client')) + ' ' + T('is booked'));
+  });
+
+  // ---------- One client: link, photos, who can open, payment, coffee ----------
+  var C5 = { id: '', tab: '', sel: [], pay: false };
+  var COFFEE_EN = 'I photographed this event for free. If you like the photos, you can buy me a coffee.', COFFEE_KM = 'ខ្ញុំបានថតកម្មវិធីនេះដោយឥតគិតថ្លៃ។ បើអ្នកចូលចិត្តរូប អ្នកអាចជូនកាហ្វេខ្ញុំមួយកែវបាន។';
+  function hid(j) { return D.activeImages.filter(function (i) { return i.job_id === j.id && i.delivery_stage === 'hidden'; }); }
+  deliveryPage = function (id) {
+    var j = jobsAll().filter(function (x) { return x.id === id; })[0];
+    if (!j) return '<h1>' + T('Client not found') + '</h1><p><a class="btn" href="#/clients">' + T('All clients') + '</a></p>';
+    if (C5.id !== id) C5 = { id: id, tab: '', sel: [], pay: false };
+    var ev = D.evById[j.event_id], pk = jobPk(j), view = ROLE() === 'view', own = isOwner(), n = firstName(j) || T('the client'), g = galSet(j), url = galleryUrl(j);
+    var head = '<a class="back-link" href="#/clients">← ' + T('All clients') + '</a><div class="page-head c5-head"><div><h1>' + esc(j.client_name || T('No name')) + '</h1><p class="lede">' + esc([ev ? evName(ev) : j.event_name, fmtDate(j.shoot_date), j.start_time, j.place, pk ? pkName(pk) + ' · ' + svcLabel(pk.service) : ''].filter(Boolean).join(' · ')) + '</p></div><div class="btn-row">' + reachBtns([j.contact, j.phone]) + (view ? '' : '<a class="btn" href="#/j/' + esc(j.id) + '">' + T('Edit details') + '</a>') + '</div></div>' +
+      (j.status === 'cancelled' ? '<p class="panel warn">' + T('This booking is cancelled, so the photo link is closed.') + '</p>' : stepsBar(stepNo(j.status), view ? '' : j.id));
+    if (!j.gallery_token) return head + '<div class="empty-card"><p>' + T('Save the details once to make the photo link.') + '</p><a class="btn btn-sm" href="#/j/' + esc(j.id) + '">' + T('Edit details') + '</a></div>';
+    var favs = jobFavs(j), op = num(j.opened_count) || 0, sneakReady = jobImages(j, 'sneak').length && !jobImages(j, 'full').length, msg = shareMsg(j, sneakReady ? 'sneak' : 'full');
+    var who = !own ? '' : g.all ? T('Anyone with the link can open it.') : j.phone && g.email ? T('Only they can open it, with a phone number or email.') : j.phone ? T('Only they can open it, with their phone number.') : g.email ? T('Only they can open it, with their email.') : '<b class="c5-miss">' + T('Nobody can open it yet: add a phone number or email below.') + '</b>';
+    var link = '<section class="c5-card" aria-label="' + esc(T('Personal link')) + '"><div class="c5-card-t"><h2>' + esc(n) + (km() ? ' · ' : '’s ') + T('personal gallery') + '</h2><p class="c5-u">' + esc(shortUrl(url)) + '</p><p>' + who + ' ' + (op ? T('Opened') + ' ' + op + ' ' + (op === 1 ? T('time') : T('times')) + (favs.length ? ' · ' + favs.length + ' ' + T('favourites') : '') + (j.last_opened ? ' · ' + T('last') + ' ' + esc(ago(j.last_opened)) : '') : T('Not opened yet')) + '.</p></div>' +
+      '<div class="btn-row"><button type="button" class="btn on-ivory" data-copy-url="' + esc(url) + '">' + T('Copy link') + '</button><a class="btn ln-ivory" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(msg.replace(url, '').replace(/\s+/g, ' ')) + '">' + T('Send on Telegram') + '</a><button type="button" class="btn ln-ivory" data-qr5="gal" data-id="' + esc(j.id) + '">' + T('QR code') + '</button><a class="btn ln-ivory" href="' + esc(url) + '" target="_blank" rel="noopener">' + T('See what they see') + '</a></div></section>';
+    // photos
+    var st = jobStages(j), hidden = hid(j), tabs = [];
+    st.forEach(function (s) {
+      var target = /(\d+)\+?/.exec(s.what || ''), goal = target ? ' ' + T('of') + ' ' + target[1] : '';
+      if (s.key === 'prints') return;
+      tabs.push([s.key, stageName(s.key), s.key === 'sneak' || s.key === 'full' ? jobImages(j, s.key).length + goal : '', s]);
+    });
+    tabs.push(['fav', T('Favourites'), String(favs.length)]); if (hidden.length) tabs.push(['hidden', T('Hidden'), String(hidden.length)]);
+    if (!tabs.some(function (x) { return x[0] === C5.tab; })) C5.tab = tabs[0][0];
+    var cur = tabs.filter(function (x) { return x[0] === C5.tab; })[0], s = cur[3], isPh = ['sneak', 'full', 'fav', 'hidden'].indexOf(cur[0]) >= 0;
+    var ph = cur[0] === 'fav' ? jobImages(j).filter(function (i) { return i.delivery_stage !== 'hidden' && favs.some(function (f) { return f.image_id === i.id; }); }) : cur[0] === 'hidden' ? hidden : isPh ? jobImages(j, cur[0]) : [];
+    C5.sel = C5.sel.filter(function (x) { return ph.some(function (i) { return i.id === x; }); });
+    var k = C5.sel.length, b = function (a, label, cls) { return '<button type="button" class="btn btn-sm ' + (cls || '') + '" data-c5="' + a + '">' + label + '</button>'; };
+    var add = view || (cur[0] !== 'sneak' && cur[0] !== 'full') ? '' : '<label class="btn btn-primary upload-btn">+ ' + T('Add photos') + '<input type="file" accept="image/*" multiple hidden data-upload="job:' + esc(j.id) + ':' + cur[0] + '" /></label>';
+    var prints = st.filter(function (x) { return x.key === 'prints'; })[0], hasSneak = st.some(function (x) { return x.key === 'sneak'; });
+    var note = k ? k + ' ' + T('selected') : cur[0] === 'fav' ? (prints ? T('Photos they marked for their prints') + (prints.what ? ' (' + esc(prints.what) + ')' : '') + '.' : T('Photos they marked with ♥.')) : cur[0] === 'hidden' ? T('Only you can see these.') : (s && s.due ? T('Due') + ' ' + fmtDate(s.due) + '. ' : '') + (ph.length && !view ? T('Tap photos to select them.') : '');
+    var tools = k && !view ? '<div class="btn-row">' + b('view', T('View big')) + (cur[0] === 'hidden' ? b('full', T('Show in full gallery'), 'btn-soft') + (hasSneak ? b('sneak', T('Show in sneak peek'), 'btn-soft') : '') : (cur[0] === 'sneak' ? b('full', T('Move to full gallery')) : cur[0] === 'full' && hasSneak ? b('sneak', T('Move to sneak peek')) : '') + b('ask', T('Ask to use in portfolio')) + b('hidden', T('Hide from client'))) + b('del', T('Remove'), 'btn-warm') + b('clear', T('Cancel'), 'btn-ghost') + '</div>' : k ? b('view', T('View big')) : add;
+    var linkBox5 = function (name, label, val, hint) { return '<p class="muted small">' + hint + '</p><form data-act="job-field" data-id="' + esc(j.id) + '" class="dl-link"><input name="' + name + '" value="' + esc(val || '') + '" placeholder="https://…" aria-label="' + esc(label) + '"' + (view ? ' disabled' : '') + ' />' + (view ? '' : '<button class="btn btn-sm">' + t('Save') + '</button>') + '</form>'; };
+    var photos = '<section class="c5-photos"><nav class="c5-tabs" aria-label="' + esc(T('Photos')) + '">' + tabs.map(function (x) { return '<button type="button" data-c5tab="' + x[0] + '" aria-pressed="' + (x[0] === cur[0]) + '">' + esc(x[1]) + (x[2] !== '' ? ' <span>' + esc(x[2]) + '</span>' : '') + '</button>'; }).join('') + '</nav>' +
+      (isPh ? '<div class="c5-tools' + (k ? ' has-sel' : '') + '"><p role="status">' + note + '</p>' + tools + '</div>' + (ph.length ? '<div class="c5-grid">' + ph.map(function (i, x) {
+          var on = C5.sel.indexOf(i.id) >= 0; return '<button type="button" class="c5-ph" data-c5ph="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="' + esc(T('Photo') + ' ' + (x + 1)) + '"><img src="' + thumb(i, 400) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' + (favs.some(function (f) { return f.image_id === i.id; }) ? '<span class="c5-heart" title="' + esc(T('Client favourite')) + '">♥</span>' : '') + (on ? '<span class="c5-tick">✓</span>' : '') + '</button>';
+        }).join('') + '</div>' : '<p class="c5-none panel">' + (cur[0] === 'fav' ? T('Waiting for the client to tap ♥ on their favourites.') : T('No photos here yet.')) + '</p>')
+        : cur[0] === 'video' ? linkBox5('video_link', T('Video link'), j.video_link, T('YouTube (unlisted) or Google Drive link')) : linkBox5('originals_link', T('Originals link'), j.originals_link, T('Included · share a Google Drive folder link'))) + '</section>';
+    // side: access, payment, coffee, settings
+    var opt = function (v, title, sub) { var on = !!g.all === v; return '<button type="button" class="c5-opt" data-c5all="' + (v ? 1 : 0) + '" aria-pressed="' + on + '"><i aria-hidden="true"></i><span><b>' + title + '</b><span>' + sub + '</span></span></button>'; };
+    var access = !own ? '' : '<section><h2>' + T('Who can open this gallery') + '</h2><div class="c5-opts">' + opt(false, T('Only my client'), T('They type their phone number or email to open it.')) + opt(true, T('Anyone with the link'), T('No sign-in. The client, family and guests can all see the photos.')) + '</div>' +
+      (g.all ? '' : '<form data-c5auto="access" class="c5-who2">' + field(T('Phone number'), 'phone', j.phone || '', { attrs: ' inputmode="tel" autocomplete="off"', idSuffix: 'c5', placeholder: '012 345 678' }) + field(T('Email (if they have one)'), 'email', g.email || '', { attrs: ' inputmode="email" autocapitalize="off" autocomplete="off"', idSuffix: 'c5', placeholder: 'name@gmail.com' }) + '</form>') + '</section>';
+    var m = jobMoney(j), pay = '<section><h2>' + T('Payment') + '</h2><dl class="c5-pay"><div><dt>' + T('Price') + '</dt><dd>' + (m.price ? usd(m.price) : '–') + '</dd></div><div><dt>' + T('Paid') + '</dt><dd>' + usd(m.paid) + '</dd></div>' + (m.price ? '<div><dt>' + (m.owed ? T('Still owes') : T('Paid in full')) + '</dt><dd class="' + (m.owed ? 'warn' : '') + '">' + (m.owed ? usd(m.owed) : '✓') + '</dd></div>' : '') + '</dl>' +
+      (view ? '' : C5.pay ? '<form class="c5-add" data-c5form="pay"><label for="c5-amt">' + T('Amount they paid now (USD)') + '</label><div><input id="c5-amt" name="amt" type="number" min="0" step="any" inputmode="decimal" required /><button class="btn btn-primary btn-sm">' + T('Add') + '</button><button type="button" class="btn btn-sm btn-ghost" data-c5="nopay">' + T('Cancel') + '</button></div></form>' : '<button type="button" class="btn btn-soft" data-c5="pay">' + T('Add a payment') + '</button>') + '</section>';
+    var qr = getSet('coffee_qr'), sw = function (name, label, on) { return '<div class="set-row"><label class="set-text" for="c5-' + name + '"><b>' + label + '</b></label><span class="switch"><input type="checkbox" role="switch" id="c5-' + name + '" name="' + name + '" value="1"' + (on ? ' checked' : '') + (view ? ' disabled' : '') + ' /><i aria-hidden="true"></i></span></div>'; };
+    var qrPick = '<label class="btn btn-sm">' + (qr ? T('Change QR') : '+ ' + T('Add your bank QR')) + '<input type="file" accept="image/*" hidden data-coffeeqr="1" /></label>';
+    var coffee = !own ? '' : '<section class="c5-coffee"><form data-c5auto="coffee"><div class="set-row"><label class="set-text" for="c5-coffee"><b class="c5-h">' + T('Buy me a coffee') + '</b><span>' + (g.coffee ? qr ? T('Showing under the photos in this gallery only.') : T('Add your bank QR and it will show to guests.') : T('Off. Turn it on for events you shoot for free.')) + '</span></label><span class="switch"><input type="checkbox" role="switch" id="c5-coffee" name="coffee" value="1"' + (g.coffee ? ' checked' : '') + ' /><i aria-hidden="true"></i></span></div>' +
+      (g.coffee ? '<div class="c5-qr">' + (qr ? '<img src="' + img(qr, 400) + '" alt="' + esc(T('Your bank QR')) + '" referrerpolicy="no-referrer" />' : '<span>' + T('Your bank QR') + '</span>') + '<div>' + qrPick + '<p class="small muted">' + T('One QR for all your galleries. Guests scan it with their own bank app, so please scan it once yourself to check it.') + '</p></div></div>' + field(T('Your message'), 'msg', g.msg || (km() ? COFFEE_KM : COFFEE_EN), { type: 'textarea', rows: 4, idSuffix: 'c5' }) : '') + '</form></section>';
+    var sets = '<section><h2>' + T('Gallery settings') + '</h2><form data-c5auto="gallery" class="set-group">' + sw('allow_downloads', T('Can download photos'), j.allow_downloads !== '0') + sw('allow_favs', T('Can choose favourites'), j.allow_favs !== '0') +
+      '<div class="set-row"><label class="set-text" for="g-until"><b>' + T('Link closes') + '</b></label><input type="date" id="g-until" name="gallery_open_until" value="' + esc(j.gallery_open_until || '') + '"' + (view ? ' disabled' : '') + ' /></div>' +
+      field(T('“Download all” link'), 'zip_link', j.zip_link || '', { idSuffix: 'c5', placeholder: 'https://drive.google.com/…', hint: T('Optional: a zip file in your Google Drive.'), attrs: view ? ' disabled' : '' }) + '</form></section>';
+    return head + link + '<div class="c5-cols">' + photos + '<aside class="c5-side" data-job="' + esc(j.id) + '">' + access + pay + coffee + sets + (j.notes ? '<section><h2>' + T('Notes') + '</h2><p class="c5-notes">' + esc(j.notes) + '</p></section>' : '') + '</aside></div>';
+  };
+  function c5job() { return jobsAll().filter(function (x) { return x.id === C5.id; })[0]; }
+  function jobRow(change) { return { t: 'upsert', table: 'jobs', row: Object.assign({ id: C5.id, updated_at: new Date().toISOString() }, change) }; }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-c5tab],[data-c5ph],[data-c5],[data-c5all]'); if (!b) return; var j = c5job(); if (!j) return;
+    if (b.dataset.c5tab) { C5.tab = b.dataset.c5tab; C5.sel = []; redraw(); return; }
+    if (b.dataset.c5ph) { var id = b.dataset.c5ph, at = C5.sel.indexOf(id); if (at < 0) C5.sel.push(id); else C5.sel.splice(at, 1); redraw(); var again = document.querySelector('[data-c5ph="' + id + '"]'); if (again) again.focus({ preventScroll: true }); return; }
+    if (b.dataset.c5all) { var all = b.dataset.c5all === '1'; if (!!galSet(j).all !== all) galSave(j, { all: all ? 1 : 0 }, all ? T('Anyone with the link can open it now.') : T('Now only your client can open it.')); return; }
+    var a = b.dataset.c5, sel = C5.sel.slice(), list = [].slice.call(document.querySelectorAll('[data-c5ph]')).map(function (x) { return D.imgById[x.dataset.c5ph]; }).filter(Boolean);
+    if (a === 'clear') { C5.sel = []; redraw(); }
+    else if (a === 'pay' || a === 'nopay') { C5.pay = a === 'pay'; redraw(); var i = document.getElementById('c5-amt'); if (i) i.focus(); }
+    else if (a === 'view') { bigView(list.map(function (x) { return thumbBig(x); }), list.findIndex(function (x) { return x.id === sel[0]; })); }
+    else if (a === 'full' || a === 'sneak' || a === 'hidden') { C5.sel = []; stay(sel.map(function (x) { return { t: 'upsert', table: 'images', row: { id: x, delivery_stage: a } }; }), a === 'hidden' ? T('Hidden. Your client no longer sees them.') : T('Moved')); }
+    else if (a === 'del') { if (!armed(b)) return; C5.sel = []; stay(sel.map(function (x) { return { t: 'upsert', table: 'images', row: { id: x, status: 'archived' } }; })); }
+    else if (a === 'ask') {
+      var n = firstName(j), txt = km() ? 'សួស្ដី ' + n + '! ខ្ញុំចូលចិត្តរូប ' + sel.length + ' សន្លឹករបស់អ្នក។ តើខ្ញុំអាចបង្ហាញវានៅលើគេហទំព័រស្នាដៃរបស់ខ្ញុំបានទេ? បើមិនបាន ក៏មិនអីដែរ។' : 'Hi ' + n + ', I love ' + sel.length + ' of your photos. May I show ' + (sel.length === 1 ? 'it' : 'them') + ' on my portfolio website? It is fine to say no.';
+      var c = telOf(j.contact), c2 = telOf(j.phone), to = c.user || c.tel || c2.tel;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toastFor(T('Message copied. Paste it to your client.')); }, function () { });
+      if (to) window.open('https://t.me/' + encodeURIComponent(to).replace('%2B', '+') + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (el.matches && el.matches('[data-coffeeqr]')) {
+      var file = el.files && el.files[0]; el.value = ''; if (!file) return; status(T('Uploading') + '…');
+      resize(file, 1400, 0.95).then(function (l) { return resize(file, 700, 0.92).then(function (s) { return call('uploadPhoto', { id: 'coffee-qr-' + Date.now(), large: l.b64, thumb: s.b64 }); }); })
+        .then(function (r) { ensureSettings(); return stay([setRow('coffee_qr', r.large_file_id)], T('Bank QR saved. Scan it once with your phone to check it.')); }).catch(function (e) { status('⚠ ' + (e && e.message || e), 'err'); });
+      return;
+    }
+    var f = el.closest && el.closest('[data-c5auto]'), j = f && c5job(); if (!j) return; var fd = new FormData(f), kind = f.dataset.c5auto;
+    if (kind === 'coffee') { var m = String(fd.get('msg') || '').trim(); galSave(j, el.name === 'msg' ? { msg: m === COFFEE_EN || m === COFFEE_KM ? '' : m } : { coffee: fd.get('coffee') ? 1 : 0 }, T('Saved')); return; }
+    if (kind === 'access') {
+      if (el.name === 'phone') { stay([jobRow({ phone: normPhone(fd.get('phone')) })], T('Saved')); return; }
+      var em = String(fd.get('email') || '').trim().toLowerCase(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { toastFor(T('That email does not look right.')); el.focus(); return; }
+      galSave(j, { email: em }, T('Saved')); return;
+    }
+    var until = String(fd.get('gallery_open_until') || ''), zip = String(fd.get('zip_link') || '').trim(); if (zip && !/^https:\/\//i.test(zip)) { toastFor(T('The link must start with https://')); return; }
+    stay([jobRow({ gallery_open_until: isDate(until) ? until : '', allow_downloads: fd.get('allow_downloads') === '1' ? '1' : '0', allow_favs: fd.get('allow_favs') === '1' ? '1' : '0', zip_link: zip })], T('Saved'));
+  });
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!f.dataset) return;
+    if (f.dataset.c5auto) { ev.preventDefault(); ev.stopPropagation(); if (document.activeElement) document.activeElement.blur(); return; }
+    if (f.dataset.c5form !== 'pay') return; ev.preventDefault(); ev.stopPropagation();
+    var j = c5job(), amt = Number(new FormData(f).get('amt')); if (!j || !(amt > 0)) return;
+    C5.pay = false; stay([jobRow({ paid: String(Math.round((jnum(j.paid) + amt) * 100) / 100) })], T('Payment added'));
+  }, true);
+  // edit form: same form, new words, and it leads back to the client page
+  var jobEditV4 = jobEdit;
+  jobEdit = function (id, q) {
+    var h = jobEditV4(id, q), back = id ? '#/j/' + esc(id) + '/delivery' : '#/clients';
+    return h.replace(/<nav class="breadcrumbs">[\s\S]*?<\/nav>/, '<a class="back-link" href="' + back + '">← ' + (id ? T('Back to client') : T('All clients')) + '</a>').replace('<h1>' + T('New job') + '</h1>', '<h1>' + T('Add client') + '</h1>')
+      .replace(T('Save job') + '</button><a class="btn btn-ghost" href="#/jobs">', T('Save') + '</button><a class="btn btn-ghost" href="' + back + '">').replace('>' + T('Delete job') + '<', '>' + T('Delete client') + '<').replace(esc(T('Delete this job? This cannot be undone.')), esc(T('Delete this client? Their photo link stops working. This cannot be undone.')));
+  };
+  var saveJobV4 = ACT.job; // the old save goes to the list; send it to the client page instead
+  ACT.job = function (fd, f) { var keep = save, id; save = function (ops) { save = keep; id = ops[0].row.id; return keep(ops, '#/j/' + id + '/delivery'); }; try { return saveJobV4(fd, f); } finally { save = keep; } };
+  ACT['job-delete'] = function (fd, f) { var ops = [{ t: 'delete', table: 'jobs', where: { id: f.dataset.id } }]; if (isOwner() && getSet('tg_gal_' + f.dataset.id)) ops.push({ t: 'delete', table: 'settings', where: { key: 'tg_gal_' + f.dataset.id } }); return save(ops, '#/clients'); };
+
+  // ---------- Booking page tab ----------
+  function bookingTab() {
+    var on = getSet('booking_on') !== '0', bp = setImg('booking_photo_id'), looks = LOOK_KEYS.filter(function (l) { return setImg(l[0]); }).length, own = isOwner();
+    var poses = D.poses.filter(function (p) { return p.images.some(isOwn); }).length, evs = D.events.filter(function (e) { return e.show_on_booking !== '0' && e.show_on_booking !== 'FALSE'; }).length, noPrice = (D.packages || []).filter(function (p) { return !String(p.price_usd == null ? '' : p.price_usd).trim(); }).length;
+    var part = function (name, state, act, link, todo, extra) { return '<article class="c5-part"><div><h2>' + name + '</h2><p class="' + (todo ? 'warn' : '') + '">' + state + '</p></div>' + (link ? '<a class="btn' + (todo ? ' btn-primary' : '') + '" href="' + link + '" aria-label="' + esc(act + ': ' + name) + '">' + act + '</a>' : '') + (extra || '') + '</article>'; };
+    var pickL = function (k) { return href('/inspiration', { pick: 'set:' + k }); };
+    var lookRow = '<div class="c5-looks">' + LOOK_KEYS.map(function (l) { var im = setImg(l[0]); return '<a href="' + pickL(l[0]) + '">' + (im ? '<img src="' + thumb(im, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<i>+</i>') + '<span>' + T(l[1]) + '</span></a>'; }).join('') + '</div>';
+    return clientsHead('page') + '<section class="panel c5-open"><form class="set-one" data-act="set-one" data-key="booking_on"><span class="switch"><input type="checkbox" role="switch" id="one-booking_on" name="v" value="1"' + (on ? ' checked' : '') + (own ? '' : ' disabled') + ' /><i aria-hidden="true"></i></span><label for="one-booking_on"><b>' + (on ? T('Taking new bookings') : T('Bookings are paused')) + '</b><span>' + (on ? esc(shortUrl(CLIENT_URL)) : T('Clients see your “short break” message.')) + '</span></label></form>' +
+      '<div class="btn-row"><a class="btn" href="' + esc(CLIENT_URL) + '" target="_blank" rel="noopener">' + T('Open page') + '</a><button type="button" class="btn btn-primary" data-qr5="book">' + T('Share or show QR') + '</button></div></section>' +
+      '<div class="c5-cols"><section class="c5-parts" aria-label="' + esc(T('Parts of your booking page')) + '">' +
+      part(T('Booking photo'), bp ? T('The big photo clients see first.') : T('Not chosen yet. This is the big photo clients see first.'), bp ? T('Change') : T('Choose'), pickL('booking_photo_id'), !bp, bp ? '<img class="c5-bp" src="' + thumb(bp, 500) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '') +
+      part(T('Your four looks'), looks === 4 ? T('One photo, edited by you four ways.') : looks + ' ' + T('of') + ' 4. ' + T('Hidden from clients until all four are ready.'), '', '', looks < 4, lookRow) +
+      part(T('Events clients can book'), evs + ' ' + t('events'), T('Edit'), '#/events') + part(T('Packages and prices'), noPrice ? T('A blank price shows as “Price on request”') + ' (' + noPrice + ')' : T('Set inside each event'), T('Edit'), '#/events') +
+      part(T('Poses clients can pick'), poses + ' · ' + T('only poses with your own photo'), T('Edit'), '#/poses') +
+      (own ? part(T('Words and reply time'), T('We reply within') + ' ' + esc(getSet('reply_hours') || '24') + ' ' + T('hours'), T('Edit'), '#/settings') + part(T('Paused message'), T('Shown when bookings are off'), T('Edit'), '#/settings') : '') +
+      '<div class="btn-row c5-foot">' + (own ? '<a class="btn btn-sm btn-ghost" href="#/people">' + T('People & access') + '</a>' : '') + '<button class="btn btn-sm btn-ghost" type="button" data-signout="1">' + T('Sign out') + '</button></div></section>' +
+      '<section class="c5-see" aria-label="' + esc(T('What clients see')) + '"><p>' + T('What clients see first') + '</p><div><iframe title="' + esc(T('What clients see first')) + '" loading="lazy" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" src="' + esc(CLIENT_URL) + '"></iframe></div></section></div>';
+  }
+
+  // ---------- Portfolio ----------
+  var P5 = { sel: '', view: false };
+  function coverImg() { var l = pfList(), id = getSet('pf_coverid'); return l.filter(function (i) { return fileOf(i) === id; })[0] || l[0] || null; }
+  function pfUrlOf() { return base() + '?page=portfolio'; }
+  function portfolioPage(q) {
+    var list = pfList(), tab = q.tab === 'look' && isOwner() ? 'look' : 'photos', on = getSet('portfolio_on') !== '0', cov = coverImg(), own = isOwner(), n = list.length;
+    var h = '<div class="page-head c5-head"><div><h1>' + T('Portfolio') + '</h1><p class="lede">' + n + ' ' + T('photos') + ' · ' + (on ? T('public at') + ' ' + esc(shortUrl(CLIENT_URL)) : '<span class="warn">' + T('hidden from the public') + '</span>') + '</p></div><div class="btn-row"><a class="btn" href="' + esc(pfUrlOf()) + '" target="_blank" rel="noopener">' + T('Open website') + '</a><button type="button" class="btn btn-primary" data-qr5="pf">' + T('Share') + '</button></div></div>' +
+      (own ? tabs5([[T('Photos'), '#/portfolio', tab === 'photos'], [T('Website design'), href('/portfolio', { tab: 'look' }), tab === 'look']], T('Portfolio')) : '');
+    if (tab === 'look') return h + '<section class="panel c5-open"><form class="set-one" data-act="set-one" data-key="portfolio_on"><span class="switch"><input type="checkbox" role="switch" id="one-portfolio_on" name="v" value="1"' + (on ? ' checked' : '') + ' /><i aria-hidden="true"></i></span><label for="one-portfolio_on"><b>' + (on ? T('Portfolio page is public') : T('Portfolio page is hidden')) + '</b><span>' + T('Turn it off to hide the whole page.') + '</span></label></form></section><div class="p5-look">' + lookPanel() + '</div>';
+    if (own) setTimeout(faceQuiet, 400);
+    var i = list.filter(function (x) { return x.id === P5.sel; })[0], at = list.indexOf(i), isC = i === cov, b = function (a, label, cls, aria, off) { return '<button type="button" class="btn ' + (cls || '') + '" data-p5="' + a + '"' + (aria ? ' aria-label="' + esc(aria) + '"' : '') + (off ? ' disabled' : '') + '>' + label + '</button>'; };
+    var side = !i ? '' : '<aside class="p5-side" aria-label="' + esc(T('Selected photo')) + '"><div class="p5-top"><h2>' + T('Photo') + ' ' + (at + 1) + '</h2>' + b('close', T('Close')) + '</div><button type="button" class="p5-pic" data-p5="view" aria-label="' + esc(T('View big')) + '"><img src="' + pubThumb(i, 700) + '" alt="" referrerpolicy="no-referrer" /></button>' +
+      '<div class="p5-two">' + b('view', T('View big'), 'btn-soft') + '<a class="btn btn-soft" href="' + href('/inspiration', { pick: 'pfr:' + i.id }) + '">' + T('Replace') + '</a></div>' + (own ? b('cover', isC ? '✓ ' + T('This is your cover') : T('Use as cover'), 'btn-primary', '', isC) : '') +
+      '<div><p class="small muted">' + T('Move this photo') + '</p><div class="p5-move">' + b('first', T('First'), '', '', !at) + b('back', '‹', '', T('Move earlier'), !at) + b('fwd', '›', '', T('Move later'), at === n - 1) + b('last', T('Last'), '', '', at === n - 1) + '</div></div>' +
+      '<div class="p5-two">' + (own ? b('face', T('Keep the face in view')) : '') + b('remove', T('Remove'), 'btn-warm') + '</div></aside>';
+    return h + '<div class="p5-bar"><a class="btn btn-primary" href="' + href('/inspiration', { pick: 'pf' }) + '">+ ' + T('Add photos') + '</a><p>' + (n ? T(matchMedia('(hover: hover)').matches ? 'Drag a photo to move it. Tap a photo to see what you can do.' : 'Tap a photo to move it, change it or make it your cover.') : T('No photos on your portfolio yet.')) + '</p></div>' +
+      '<div class="p5-cols' + (i ? ' has-sel' : '') + '"><div class="p5-grid">' + list.map(function (x, k) {
+        var c = x === cov; return '<button type="button" class="p5-t" draggable="true" data-pf="' + esc(x.id) + '" aria-pressed="' + (x === i) + '" aria-label="' + esc(T('Photo') + ' ' + (k + 1) + (c ? ', ' + T('Cover') : '')) + '"><img src="' + pubThumb(x, 500) + '" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false" /><span class="' + (c ? 'is-c' : '') + '">' + (c ? T('Cover') : k + 1) + '</span></button>';
+      }).join('') + '</div>' + side + '</div>';
+  }
+  // new photos: find the face by itself, so nothing has to be saved by hand
+  var quietBusy = false;
+  function faceQuiet() {
+    if (quietBusy || focusBusy || focusDraft) return; var m = focusSaved(), got = {}, todo = pfList().filter(function (i) { var id = fileOf(i); return id && m[id] == null && !focusTried[id]; }); if (!todo.length) return;
+    quietBusy = true;
+    (function next() {
+      var i = todo.shift();
+      if (!i) { quietBusy = false; if (Object.keys(got).length) { ensureSettings(); var keep = {}, now = Object.assign({}, focusSaved()); pfList().forEach(function (x) { var id = fileOf(x); if (now[id] != null) keep[id] = now[id]; else if (got[id] != null) keep[id] = got[id]; }); var o = [setRow('pf_focus', JSON.stringify(keep))]; if (/^#\/portfolio/.test(location.hash)) stay(o); else { applyLocal(o); D = index(RAW); persistLocal(); saveChain = saveChain.then(function () { return call('mutate', o); }).catch(function () { }); } } return; }
+      var id = fileOf(i); focusTried[id] = 1; findFace(i).then(function (v) { got[id] = v; }, function () { if (!faceP) todo = []; }).then(next);
+    })();
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.p5-t,[data-p5]'); if (!b) return;
+    if (b.dataset.pf) { P5.sel = P5.sel === b.dataset.pf ? '' : b.dataset.pf; redraw(); var a0 = document.querySelector('.p5-t[data-pf="' + b.dataset.pf + '"]'); if (a0) { a0.focus({ preventScroll: true }); if (P5.sel && window.innerWidth < 768) a0.scrollIntoView({ block: 'start', behavior: 'smooth' }); } return; }
+    var list = pfList(), i = list.filter(function (x) { return x.id === P5.sel; })[0], a = b.dataset.p5; if (!i) return; var at = list.indexOf(i);
+    if (a === 'close') { P5.sel = ''; redraw(); }
+    else if (a === 'view') bigView(list.map(function (x) { return pubThumb(x, 2000).replace(encodeURIComponent(x.thumb_file_id || ''), encodeURIComponent(fileOf(x))); }), at);
+    else if (a === 'cover') { ensureSettings(); stay([setRow('pf_coverid', fileOf(i))], T('This is your cover now. Your website shows it in about a minute.')); }
+    else if (a === 'face') { focusSel = fileOf(i); location.hash = '#/portfolio?tab=look'; setTimeout(function () { var fx = document.querySelector('.fx'); if (fx) { focusPaint(); fx.scrollIntoView({ block: 'start' }); } }, 120); }
+    else if (a === 'remove') { if (!armed(b)) return; P5.sel = ''; stay(pfOps(i, false), T('Removed from your portfolio. The photo is still in Photos.')); publish([i.id], false); }
+    else { var ids = list.map(function (x) { return x.id; }), to = { first: 0, back: at - 1, fwd: at + 1, last: ids.length - 1 }[a]; if (to == null || to < 0 || to >= ids.length) return; ids.splice(to, 0, ids.splice(at, 1)[0]); pfReorder(ids); var f2 = document.querySelector('[data-p5="' + a + '"]'); if (f2) f2.focus({ preventScroll: true }); }
+  });
+  sharePage = function (only) { return only === 'portfolio' ? portfolioPage(parseHash().q) : bookingTab(); };
+
+  // a photo from a client's private gallery never goes public by accident
+  var pickV5 = DO.pick;
+  DO.pick = function (el) {
+    var im = D.imgById[el.dataset.id], pk = el.dataset.pick || '', pub = pk === 'pf' ? im && !num(im.on_portfolio) : /^(pfr|set):/.test(pk);
+    if (im && im.job_id && pub && el.dataset.sure !== '1') { var j = jobsAll().filter(function (x) { return x.id === im.job_id; })[0]; el.dataset.sure = '1'; setTimeout(function () { el.dataset.sure = ''; }, 6000); toastFor(T('This photo is from a client gallery') + (j && firstName(j) ? ' (' + firstName(j) + ')' : '') + '. ' + T('Ask them first. Tap again to make it public.')); return; }
+    return pickV5(el);
+  };
+
+  // ---------- See a photo big ----------
+  function thumbBig(i) { return img(i.large_file_id || i.thumb_file_id, 1600); }
+  function overlay(html, label, cls) {
+    var from = document.activeElement, d = document.createElement('div'); d.className = 'o5 ' + (cls || ''); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', label); d.innerHTML = html; document.body.appendChild(d); document.documentElement.classList.add('o5-lock');
+    d.shut = function () { window.removeEventListener('hashchange', d.shut); d.remove(); if (!document.querySelector('.o5')) document.documentElement.classList.remove('o5-lock'); if (from && from.isConnected) from.focus({ preventScroll: true }); };
+    window.addEventListener('hashchange', d.shut);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-shut]')) d.shut(); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); d.shut(); return; }
+      if (e.key !== 'Tab') return; var f = [].slice.call(d.querySelectorAll('button:not(:disabled),a[href],input')).filter(function (x) { return x.offsetWidth; }); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    var s = d.querySelector('[data-shut]'); if (s) s.focus(); return d;
+  }
+  function bigView(urls, at) {
+    if (!urls.length) return; at = Math.max(0, at);
+    var d = overlay('<div class="v5-top"><span></span><button type="button" class="btn" data-shut="1">' + T('Close') + '</button></div><div class="v5-mid"><button type="button" class="btn v5-n" data-v5="-1" aria-label="' + esc(T('Previous photo')) + '">‹</button><img alt="" referrerpolicy="no-referrer" /><button type="button" class="btn v5-n" data-v5="1" aria-label="' + esc(T('Next photo')) + '">›</button></div>', T('Photo'), 'v5');
+    var im = d.querySelector('img'), show = function (s) { at = (at + s + urls.length) % urls.length; delete im.dataset.px; im.src = urls[at]; d.querySelector('.v5-top span').textContent = (at + 1) + ' ' + T('of') + ' ' + urls.length; }; show(0);
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-v5]'); if (b) show(Number(b.dataset.v5)); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(-1); if (e.key === 'ArrowRight') show(1); });
+    var x0 = null; d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true }); d.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(dx < 0 ? 1 : -1); });
+  }
+
+  // ---------- QR code and poster, made on this device ----------
+  function qrMake(text) { var q = QRMAKE(0, 'M'); q.addData(text); q.make(); return q; }
+  function qrSvg(text) { var q = qrMake(text), n = q.getModuleCount(), p = ''; for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) p += 'M' + x + ' ' + y + 'h1v1h-1z'; return '<svg class="qr5" role="img" aria-label="' + esc(T('QR code')) + '" viewBox="-4 -4 ' + (n + 8) + ' ' + (n + 8) + '" shape-rendering="crispEdges"><rect x="-4" y="-4" width="' + (n + 8) + '" height="' + (n + 8) + '" fill="#fff"/><path fill="#13241D" d="' + p + '"/></svg>'; }
+  function qrDraw(g, text, x, y, size) { var q = qrMake(text), n = q.getModuleCount(), c = Math.floor(size / (n + 8)), off = Math.floor((size - c * n) / 2); g.fillStyle = '#fff'; g.fillRect(x, y, size, size); g.fillStyle = '#13241D'; for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) if (q.isDark(a, b)) g.fillRect(x + off + b * c, y + off + a * c, c, c); }
+  function qrCanvas(text) { var c = document.createElement('canvas'); c.width = c.height = 1200; qrDraw(c.getContext('2d'), text, 0, 0, 1200); return c; }
+  // A5 page at print quality: cover photo, name, QR
+  function posterCanvas() {
+    var W = 1748, H = 2480, PH = 1690, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d'), i = coverImg();
+    var photo = !i ? Promise.resolve(null) : [pubThumb(i, 2000).replace(encodeURIComponent(i.thumb_file_id || ''), encodeURIComponent(fileOf(i))), pubThumb(i, 1200)].reduce(function (p, u) { return p.then(function (ok) { if (ok) return ok; var im = new Image(); im.crossOrigin = 'anonymous'; im.src = u; return im.decode().then(function () { return im; }, function () { return null; }); }); }, Promise.resolve(null));
+    var fonts = document.fonts && document.fonts.load ? Promise.all(['400 150px "Cormorant Garamond"', 'italic 400 150px "Cormorant Garamond"', '500 46px "Kantumruy Pro"'].map(function (f) { return document.fonts.load(f).catch(function () { }); })) : Promise.resolve();
+    return Promise.all([photo, fonts]).then(function (r) {
+      var im = r[0]; g.fillStyle = '#13241D'; g.fillRect(0, 0, W, H);
+      if (im) { var z = Math.max(W / im.naturalWidth, PH / im.naturalHeight), w = im.naturalWidth * z, h = im.naturalHeight * z, f = focusNow()[fileOf(i)]; f = Array.isArray(f) ? f : [0.5, w > h ? 0.42 : 0.33]; var put = function (box, size, a, to) { return Math.min(0, Math.max(box - size, box * to - size * a)); }; g.drawImage(im, put(W, w, f[0], 0.5), put(PH, h, f[1], 0.42), w, h); }
+      g.fillStyle = '#EFE9DC'; g.fillRect(0, PH, W, H - PH); var qs = 560, qx = W - qs - 110, qy = PH + (H - PH - qs) / 2; qrDraw(g, pfUrlOf(), qx, qy, qs);
+      g.fillStyle = '#1D2B23'; g.textBaseline = 'alphabetic'; g.font = '400 178px "Cormorant Garamond", Georgia, serif'; g.fillText('PHKA', 110, PH + 300); g.font = 'italic 400 150px "Cormorant Garamond", Georgia, serif'; g.fillText('Photography', 110, PH + 440);
+      g.font = '500 48px "Kantumruy Pro", sans-serif'; g.fillStyle = '#4F5E54'; g.fillText('Scan to see my work', 114, PH + 560); g.font = '400 38px "Kantumruy Pro", sans-serif'; g.fillText(shortUrl(CLIENT_URL), 114, PH + 626);
+      return c;
+    });
+  }
+  function saveCanvas(c, name, type) {
+    return new Promise(function (res) { c.toBlob(res, type, 0.94); }).then(function (blob) {
+      var file; try { file = new File([blob], name, { type: type }); } catch (e) { }
+      if (file && window.matchMedia && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(function (e) { if (e && e.name === 'AbortError') return; throw e; });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    });
+  }
+  function fullQr(url, title, sub, picUrl) { overlay('<div class="f5"><p class="f5-n">' + title + '</p>' + (picUrl ? '<img src="' + picUrl + '" alt="" />' : '<div class="f5-q">' + qrSvg(url) + '</div>') + '<p>' + esc(sub) + '</p><button type="button" class="btn btn-primary" data-shut="1">' + T('Done') + '</button></div>', T('QR code'), 'full'); }
+  var BRAND5 = 'PHKA <em>Photography</em>';
+  function shareBox(o) {
+    var eu = encodeURIComponent(o.url), pc = null, posterP = null;
+    var d = overlay('<section class="s5"><div class="p5-top"><h2>' + esc(o.title) + '</h2><button type="button" class="btn" data-shut="1">' + T('Close') + '</button></div>' +
+      (o.poster ? '<div class="c5-tabs" role="group" aria-label="' + esc(T('What to share')) + '"><button type="button" data-s5="qr" aria-pressed="true">' + T('QR code') + '</button><button type="button" data-s5="poster" aria-pressed="false">' + T('Poster') + '</button></div>' : '') +
+      '<div class="s5-in" data-pane="qr"><div class="s5-q">' + qrSvg(o.url) + '</div><div class="s5-t"><p>' + esc(o.text) + '</p><p class="c5-url">' + esc(shortUrl(o.url)) + '</p><button type="button" class="btn btn-primary btn-big" data-s5="full">' + T('Show it full screen') + '</button><div class="p5-two"><button type="button" class="btn btn-soft" data-s5="saveqr">' + T('Save QR') + '</button><button type="button" class="btn btn-soft" data-copy-url="' + esc(o.url) + '">' + T('Copy link') + '</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + eu + '">Telegram</a>' + (o.priv ? '' : '<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '">Facebook</a>') + '</div></div></div>' +
+      (o.poster ? '<div class="s5-in" data-pane="poster" hidden><div class="s5-p"><p class="small muted">' + T('Making your poster…') + '</p></div><div class="s5-t"><p>' + T('One picture with your cover photo and QR. Post it, send it, or print it for your table.') + '</p><button type="button" class="btn btn-primary btn-big" data-s5="savep">' + T('Save poster') + '</button><div class="p5-two"><button type="button" class="btn btn-soft" data-s5="fullp">' + T('Show it full screen') + '</button><button type="button" class="btn btn-soft" data-s5="print">' + T('Print A5') + '</button></div><p class="small muted">' + T('Change the photo with “Use as cover” in Photos.') + '</p></div></div>' : '') + '</section>', o.title, 'sheet');
+    var poster = function () { if (!posterP) posterP = posterCanvas().then(function (c) { pc = c; var im = new Image(); im.alt = T('Poster'); im.src = c.toDataURL('image/jpeg', 0.9); var box = d.querySelector('.s5-p'); box.innerHTML = ''; box.appendChild(im); return c; }).catch(function () { posterP = null; d.querySelector('.s5-p').innerHTML = '<p class="warn">' + T('The poster could not be made. Please try again.') + '</p>'; }); return posterP; };
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-s5]'); if (!b) return; var a = b.dataset.s5, fail = function () { toastFor(T('Could not save. Please try again.')); };
+      if (a === 'qr' || a === 'poster') { d.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== a; }); d.querySelectorAll('.c5-tabs [data-s5]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); if (a === 'poster') poster(); }
+      else if (a === 'full') fullQr(o.url, o.name || BRAND5, o.scan); else if (a === 'saveqr') saveCanvas(qrCanvas(o.url), o.file + '-qr.png', 'image/png').catch(fail);
+      else poster().then(function (c) {
+        if (!c) return; if (a === 'savep') return saveCanvas(c, 'phka-poster.jpg', 'image/jpeg').catch(fail);
+        var u = c.toDataURL('image/jpeg', 0.94); if (a === 'fullp') { fullQr(o.url, '', '', u); return; }
+        var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; f.srcdoc = '<style>@page{size:A5 portrait;margin:0}html,body{margin:0}img{display:block;width:148mm;height:209.5mm}</style><img src="' + u + '">'; f.onload = function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 60000); }; document.body.appendChild(f);
+      });
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-qr5]'); if (!b) return; var k = b.dataset.qr5;
+    if (k === 'pf') shareBox({ title: T('Share your portfolio'), url: pfUrlOf(), text: T('Guests point their phone camera at it and your portfolio opens.'), scan: T('Scan to see my work'), poster: true, file: 'phka-portfolio' });
+    else if (k === 'book') { try { localStorage.setItem('phka_shared', '1'); } catch (e) { } shareBox({ title: T('Share your booking page'), url: CLIENT_URL, text: T('Clients point their phone camera at it and your booking page opens.'), scan: T('Scan to book a photoshoot'), file: 'phka-booking' }); }
+    else { var j = jobsAll().filter(function (x) { return x.id === b.dataset.id; })[0]; if (!j) return; var all = galSet(j).all; shareBox({ title: T('QR code for') + ' ' + (firstName(j) || T('the client')), url: galleryUrl(j), text: !isOwner() ? T('Show it to your client.') : all ? T('Show this on your phone. Anyone who scans it can see the photos.') : T('Show this to your client. After scanning, they type their phone number or email to open it.'), scan: T('Scan to see the photos'), priv: true, file: 'phka-gallery' }); }
+  });
+
+  // new requests counted on the Clients menu button
+  var paintChromeV5 = paintChrome;
+  paintChrome = function () {
+    var r = paintChromeV5.apply(this, arguments), a = document.querySelector('.mainnav a[data-key="clients"]'); if (!a || !D) return r;
+    var n = canSee('clients') ? askList().filter(function (x) { return (x.status || 'new') === 'new'; }).length : 0, s = a.querySelector('.nav-n');
+    if (n && !s) { s = document.createElement('span'); s.className = 'nav-n'; a.appendChild(s); } if (s) { s.hidden = !n; s.textContent = n; s.setAttribute('aria-label', n + ' ' + T('New requests')); } return r;
+  };
+
+  Object.assign(KM2, {
+    'Asked': 'បានសួរ', 'Booked': 'បានកក់', 'Shot': 'បានថត', 'Editing': 'កំពុងកែ', 'Photos sent': 'បានផ្ញើរូប', 'New request': 'សំណើថ្មី', 'New requests': 'សំណើថ្មី', 'Talking': 'កំពុងនិយាយ', 'Late': 'យឺត', 'Cancelled': 'បានលុបចោល', 'Show': 'បង្ហាញ',
+    'Everyone in one place, from the first message to the finished photos.': 'គ្រប់គ្នានៅកន្លែងតែមួយ ពីសារដំបូងរហូតដល់រូបរួចរាល់។', 'Add client': 'បន្ថែមអតិថិជន', 'All clients': 'អតិថិជនទាំងអស់', 'Back to client': 'ត្រឡប់ទៅអតិថិជន', 'No clients here right now.': 'គ្មានអតិថិជននៅទីនេះទេឥឡូវ។',
+    'No clients yet. Share your booking page, or add a client yourself.': 'មិនទាន់មានអតិថិជន។ ចែករំលែកទំព័រកក់ ឬបន្ថែមអតិថិជនដោយខ្លួនឯង។', 'Opened': 'បានបើក', 'Not opened yet': 'មិនទាន់បើក', 'Link closes': 'តំណបិទ', 'Their private link is ready when you add photos.': 'តំណឯកជនរួចរាល់ពេលអ្នកបន្ថែមរូប។', 'See request': 'មើលសំណើ',
+    'Where this client is': 'អតិថិជននេះដល់ណាហើយ', 'the client': 'អតិថិជន', 'is booked': 'បានកក់ហើយ', 'Everything was copied to their client page.': 'អ្វីៗបានចម្លងទៅទំព័រអតិថិជនហើយ។', 'Open client page': 'បើកទំព័រអតិថិជន', 'Kept here in case they come back.': 'រក្សាទុកទីនេះ ក្រែងគេត្រឡប់មកវិញ។',
+    'Reply, then choose': 'ឆ្លើយតប រួចជ្រើស', 'When they say yes, this becomes their client page with a private photo link.': 'ពេលគេយល់ព្រម ទំព័រនេះក្លាយជាទំព័រអតិថិជន ដែលមានតំណរូបឯកជន។', 'They booked me': 'គេបានកក់ខ្ញុំ', 'What to do now': 'ត្រូវធ្វើអ្វីឥឡូវ', 'Not found': 'រកមិនឃើញ', 'Client not found': 'រកមិនឃើញអតិថិជន',
+    'Edit details': 'កែព័ត៌មាន', 'This booking is cancelled, so the photo link is closed.': 'ការកក់នេះត្រូវបានលុបចោល ដូច្នេះតំណរូបត្រូវបិទ។', 'Save the details once to make the photo link.': 'រក្សាទុកព័ត៌មានម្ដង ដើម្បីបង្កើតតំណរូប។', 'Personal link': 'តំណផ្ទាល់ខ្លួន', 'personal gallery': 'វិចិត្រសាលផ្ទាល់ខ្លួន',
+    'Anyone with the link can open it.': 'អ្នកណាមានតំណក៏បើកបាន។', 'Only they can open it, with a phone number or email.': 'មានតែគេទេបើកបាន ដោយលេខទូរស័ព្ទ ឬអ៊ីមែល។', 'Only they can open it, with their phone number.': 'មានតែគេទេបើកបាន ដោយលេខទូរស័ព្ទ។', 'Only they can open it, with their email.': 'មានតែគេទេបើកបាន ដោយអ៊ីមែល។',
+    'Nobody can open it yet: add a phone number or email below.': 'មិនទាន់មានអ្នកណាបើកបានទេ៖ បន្ថែមលេខទូរស័ព្ទ ឬអ៊ីមែលខាងក្រោម។', 'See what they see': 'មើលអ្វីដែលគេឃើញ', 'Hidden': 'បានលាក់', 'selected': 'បានជ្រើស', 'Photos they marked for their prints': 'រូបដែលគេជ្រើសសម្រាប់បោះពុម្ព', 'Photos they marked with ♥.': 'រូបដែលគេចុច ♥។',
+    'Only you can see these.': 'មានតែអ្នកទេដែលឃើញរូបទាំងនេះ។', 'Due': 'កំណត់', 'Tap photos to select them.': 'ចុចលើរូបដើម្បីជ្រើស។', 'View big': 'មើលធំ', 'Show in full gallery': 'បង្ហាញក្នុងវិចិត្រសាលពេញ', 'Show in sneak peek': 'បង្ហាញក្នុងរូបមើលមុន', 'Move to full gallery': 'ផ្លាស់ទៅវិចិត្រសាលពេញ', 'Move to sneak peek': 'ផ្លាស់ទៅរូបមើលមុន',
+    'Ask to use in portfolio': 'សុំប្រើក្នុងស្នាដៃ', 'Hide from client': 'លាក់ពីអតិថិជន', 'No photos here yet.': 'មិនទាន់មានរូបនៅទីនេះ។', 'Who can open this gallery': 'អ្នកណាអាចបើកវិចិត្រសាលនេះ', 'Only my client': 'តែអតិថិជនរបស់ខ្ញុំ', 'They type their phone number or email to open it.': 'គេវាយលេខទូរស័ព្ទ ឬអ៊ីមែលដើម្បីបើក។',
+    'Anyone with the link': 'អ្នកណាដែលមានតំណ', 'No sign-in. The client, family and guests can all see the photos.': 'មិនបាច់ចូលគណនី។ អតិថិជន គ្រួសារ និងភ្ញៀវអាចមើលរូបបានទាំងអស់គ្នា។', 'Email (if they have one)': 'អ៊ីមែល (បើគេមាន)', 'Payment': 'ការបង់ប្រាក់', 'Amount they paid now (USD)': 'ចំនួនដែលគេបង់ឥឡូវ (ដុល្លារ)', 'Add a payment': 'បន្ថែមការបង់ប្រាក់', 'Payment added': 'បានបន្ថែមការបង់ប្រាក់',
+    'Change QR': 'ប្ដូរ QR', 'Add your bank QR': 'បន្ថែម QR ធនាគាររបស់អ្នក', 'Buy me a coffee': 'ជូនកាហ្វេខ្ញុំមួយកែវ', 'Showing under the photos in this gallery only.': 'បង្ហាញក្រោមរូបក្នុងវិចិត្រសាលនេះប៉ុណ្ណោះ។', 'Add your bank QR and it will show to guests.': 'បន្ថែម QR ធនាគាររបស់អ្នក ទើបវាបង្ហាញដល់ភ្ញៀវ។', 'Off. Turn it on for events you shoot for free.': 'បិទ។ បើកវាសម្រាប់កម្មវិធីដែលអ្នកថតឥតគិតថ្លៃ។',
+    'Your bank QR': 'QR ធនាគាររបស់អ្នក', 'One QR for all your galleries. Guests scan it with their own bank app, so please scan it once yourself to check it.': 'QR មួយសម្រាប់វិចិត្រសាលទាំងអស់។ ភ្ញៀវស្កេនដោយកម្មវិធីធនាគាររបស់គេ ដូច្នេះសូមស្កេនសាកម្ដងដោយខ្លួនឯង។', 'Your message': 'សាររបស់អ្នក', 'Bank QR saved. Scan it once with your phone to check it.': 'បានរក្សាទុក QR ធនាគារ។ សូមស្កេនសាកម្ដងដោយទូរស័ព្ទ។',
+    'Can download photos': 'អាចទាញយករូប', 'Can choose favourites': 'អាចជ្រើសរូបចូលចិត្ត', 'Anyone with the link can open it now.': 'ឥឡូវអ្នកណាមានតំណក៏បើកបាន។', 'Now only your client can open it.': 'ឥឡូវមានតែអតិថិជនរបស់អ្នកទេបើកបាន។', 'Hidden. Your client no longer sees them.': 'បានលាក់។ អតិថិជនមិនឃើញទៀតទេ។', 'Moved': 'បានផ្លាស់', 'Message copied. Paste it to your client.': 'បានចម្លងសារ។ បិទភ្ជាប់ផ្ញើទៅអតិថិជន។',
+    'That email does not look right.': 'អ៊ីមែលនេះមើលទៅមិនត្រឹមត្រូវ។', 'The link must start with https://': 'តំណត្រូវចាប់ផ្ដើមដោយ https://', 'Delete client': 'លុបអតិថិជន', 'Delete this client? Their photo link stops working. This cannot be undone.': 'លុបអតិថិជននេះ? តំណរូបនឹងលែងដំណើរការ។ មិនអាចយកវិញបានទេ។',
+    'Bookings are paused': 'ការកក់ត្រូវផ្អាក', 'Clients see your “short break” message.': 'អតិថិជនឃើញសារ «សម្រាកបន្តិច» របស់អ្នក។', 'Open page': 'បើកទំព័រ', 'Share or show QR': 'ចែករំលែក ឬបង្ហាញ QR', 'Parts of your booking page': 'ផ្នែកនៃទំព័រកក់របស់អ្នក', 'Booking photo': 'រូបទំព័រកក់', 'Not chosen yet. This is the big photo clients see first.': 'មិនទាន់ជ្រើស។ នេះជារូបធំដែលអតិថិជនឃើញមុនគេ។', 'Change': 'ប្ដូរ',
+    'One photo, edited by you four ways.': 'រូបមួយ ដែលអ្នកកែបួនបែប។', 'Hidden from clients until all four are ready.': 'លាក់ពីអតិថិជន រហូតដល់គ្រប់ទាំងបួន។', 'Events clients can book': 'កម្មវិធីដែលអតិថិជនអាចកក់', 'Packages and prices': 'កញ្ចប់ និងតម្លៃ', 'A blank price shows as “Price on request”': 'តម្លៃទទេបង្ហាញជា «សួរតម្លៃ»', 'Set inside each event': 'កំណត់ក្នុងកម្មវិធីនីមួយៗ',
+    'Poses clients can pick': 'ប៉ូសដែលអតិថិជនអាចជ្រើស', 'Words and reply time': 'ពាក្យ និងពេលឆ្លើយតប', 'We reply within': 'យើងឆ្លើយតបក្នុង', 'hours': 'ម៉ោង', 'Paused message': 'សារពេលផ្អាក', 'Shown when bookings are off': 'បង្ហាញពេលបិទការកក់', 'What clients see': 'អ្វីដែលអតិថិជនឃើញ', 'What clients see first': 'អ្វីដែលអតិថិជនឃើញមុនគេ',
+    'public at': 'សាធារណៈនៅ', 'hidden from the public': 'លាក់ពីសាធារណៈ', 'Website design': 'រូបរាងគេហទំព័រ', 'Portfolio page is public': 'ទំព័រស្នាដៃជាសាធារណៈ', 'Portfolio page is hidden': 'ទំព័រស្នាដៃត្រូវបានលាក់', 'Turn it off to hide the whole page.': 'បិទដើម្បីលាក់ទំព័រទាំងមូល។', 'Selected photo': 'រូបដែលបានជ្រើស', 'Close': 'បិទ', 'Replace': 'ជំនួស',
+    'This is your cover': 'នេះជារូបមុខ', 'Use as cover': 'ប្រើជារូបមុខ', 'Move this photo': 'ផ្លាស់រូបនេះ', 'First': 'ដំបូង', 'Last': 'ចុងក្រោយ', 'Drag a photo to move it. Tap a photo to see what you can do.': 'អូសរូបដើម្បីផ្លាស់ទី។ ចុចលើរូបដើម្បីមើលអ្វីដែលអាចធ្វើបាន។', 'This is your cover now. Your website shows it in about a minute.': 'នេះជារូបមុខរបស់អ្នកហើយ។ គេហទំព័រនឹងបង្ហាញក្នុងមួយនាទី។',
+    'Removed from your portfolio. The photo is still in Photos.': 'បានដកចេញពីស្នាដៃ។ រូបនៅតែមានក្នុង រូបថត។', 'Replace this photo': 'ជំនួសរូបនេះ', 'Tap the photo that should take its place.': 'ចុចលើរូបដែលត្រូវដាក់ជំនួស។', 'This photo is from a client gallery': 'រូបនេះមកពីវិចិត្រសាលអតិថិជន', 'Ask them first. Tap again to make it public.': 'សូមសួរគេជាមុនសិន។ ចុចម្ដងទៀតដើម្បីដាក់សាធារណៈ។', 'Tap a photo to move it, change it or make it your cover.': 'ចុចលើរូបដើម្បីផ្លាស់ទី ប្ដូរ ឬដាក់ជារូបមុខ។', 'Previous photo': 'រូបមុន', 'Next photo': 'រូបបន្ទាប់', 'Done': 'រួចរាល់', 'What to share': 'ចែករំលែកអ្វី', 'QR code': 'កូដ QR', 'Poster': 'ផ្ទាំងរូប',
+    'Show it full screen': 'បង្ហាញពេញអេក្រង់', 'Making your poster…': 'កំពុងបង្កើតផ្ទាំងរូប…', 'One picture with your cover photo and QR. Post it, send it, or print it for your table.': 'រូបមួយដែលមានរូបមុខ និង QR។ បង្ហោះ ផ្ញើ ឬបោះពុម្ពដាក់លើតុ។', 'Save poster': 'រក្សាទុកផ្ទាំងរូប', 'Print A5': 'បោះពុម្ព A5', 'Change the photo with “Use as cover” in Photos.': 'ប្ដូររូបដោយចុច «ប្រើជារូបមុខ» ក្នុង រូបថត។',
+    'The poster could not be made. Please try again.': 'មិនអាចបង្កើតផ្ទាំងរូបបានទេ។ សូមព្យាយាមម្ដងទៀត។', 'Could not save. Please try again.': 'មិនអាចរក្សាទុកបានទេ។ សូមព្យាយាមម្ដងទៀត។', 'Share your portfolio': 'ចែករំលែកស្នាដៃរបស់អ្នក', 'Guests point their phone camera at it and your portfolio opens.': 'ភ្ញៀវបើកកាមេរ៉ាទូរស័ព្ទតម្រង់ទៅវា ស្នាដៃរបស់អ្នកនឹងបើក។', 'Scan to see my work': 'ស្កេនដើម្បីមើលស្នាដៃរបស់ខ្ញុំ',
+    'Clients point their phone camera at it and your booking page opens.': 'អតិថិជនបើកកាមេរ៉ាទូរស័ព្ទតម្រង់ទៅវា ទំព័រកក់របស់អ្នកនឹងបើក។', 'Scan to book a photoshoot': 'ស្កេនដើម្បីកក់ការថតរូប', 'QR code for': 'កូដ QR សម្រាប់', 'Show it to your client.': 'បង្ហាញវាដល់អតិថិជន។', 'Show this on your phone. Anyone who scans it can see the photos.': 'បង្ហាញវាលើទូរស័ព្ទរបស់អ្នក។ អ្នកណាស្កេនក៏អាចមើលរូបបាន។',
+    'Show this to your client. After scanning, they type their phone number or email to open it.': 'បង្ហាញវាដល់អតិថិជន។ ក្រោយស្កេន គេវាយលេខទូរស័ព្ទ ឬអ៊ីមែលដើម្បីបើក។', 'Scan to see the photos': 'ស្កេនដើម្បីមើលរូប', 'People': 'មនុស្ស', 'Send on Telegram': 'ផ្ញើតាម Telegram', 'Saved': 'បានរក្សាទុក', 'Share booking page': 'ចែករំលែកទំព័រកក់', 'Call': 'ហៅ'
   });
 
 

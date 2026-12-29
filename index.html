@@ -453,6 +453,9 @@
   .gal-save { position: absolute; bottom: 8px; right: 8px; border: 0; border-radius: 99px; padding: 6px 12px; background: rgba(255, 253, 249, .9); font-size: .75rem; letter-spacing: .1em; cursor: pointer; min-height: 32px; }
   .gal-foot { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--stone); }
   .gal-foot a { color: var(--brand); font-weight: 600; }
+  .gal-coffee { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; margin: 48px auto 0; max-width: 820px; background: var(--cream); border-radius: 20px; padding: 30px 34px; }
+  .gal-coffee h2 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1.05; } .gal-coffee p { margin: 0 0 10px; white-space: pre-line; } .gal-qr img { display: block; width: 240px; height: auto; border-radius: 14px; background: #fff; }
+  @media (max-width: 599px) { .gal-coffee { grid-template-columns: minmax(0, 1fr); padding: 26px 20px; text-align: center; } .gal-qr img { width: min(100%, 270px); margin: 0 auto; } } .gal-mine { text-align: center; margin-top: 26px; }
   .gal-viewer .stage img { max-height: 78vh; margin: 0 auto; }
   /* Playwright check fixes: 44 px taps, 12 px text */
   .lang, .pnav a, .brand, .top a { min-height: 44px; }
@@ -1090,17 +1093,19 @@
   }
 
   // ---------- Client gallery (?g=token): open with phone → your photos ----------
-  var G = null, GERR = '', GIMG = {}, GTAB = '';
+  var G = null, GERR = '', GIMG = {}, GTAB = '', GOPEN = '', GQR = null;
   function gKey() { return 'phka_gal_' + String(params.g || '').slice(0, 40); }
-  function gSession() { try { var s = JSON.parse(localStorage.getItem(gKey()) || 'null'); return s && s.exp > Date.now() ? s.session : ''; } catch (e) { return ''; } }
+  function gSession() { try { var s = JSON.parse(localStorage.getItem(gKey()) || 'null'); return s && s.exp > Date.now() ? s.session : GOPEN; } catch (e) { return GOPEN; } }
   var LG = {
-    en: { yours: 'Your photos', welcome: 'Welcome, <em>your photos are here</em>', type: 'Type the phone number you booked with.', phone: 'Phone number', open: 'Open my photos', opening: 'Opening',
-      wrong: 'Wrong number? Message us on Telegram', yourDay: 'Your day', signout: 'Sign out', dlAll: 'Download all', openUntil: 'open until', ready: 'ready', readyBy: 'ready by', photos: 'photos',
+    en: { yours: 'Your photos', welcome: 'Welcome, <em>your photos are here</em>', type: 'Type the phone number or email you booked with.', phone: 'Phone number or email', back: 'Back to the photos', mine: 'Are these your photos? Sign in to choose favourites',
+      coffee: 'Buy me <em>a coffee</em>', coffeeMsg: 'I photographed this event for free. If you like the photos, you can buy me a coffee.', coffeeHow: 'Scan the QR with your bank app. On this phone? Save the QR, then open it in your bank app.', coffeeFree: 'The photos are free either way.', coffeeSave: 'Save QR', coffeeAlt: 'Bank QR code', open: 'Open my photos', opening: 'Opening',
+      wrong: 'Not working? Message us on Telegram', yourDay: 'Your day', signout: 'Sign out', dlAll: 'Download all', openUntil: 'open until', ready: 'ready', readyBy: 'ready by', photos: 'photos',
       sneak: 'Sneak peek', full: 'Full gallery', video: 'Video', prints: 'Prints', originals: 'All original photos', pick: 'pick', picked: 'picked', favs: 'favourites',
       noteSneak: 'Your sneak peek is ready to post today.', noteFav: 'Tap ♡ to keep favourites for your prints.', save: 'Save', questions: 'Questions about your photos?', msg: 'Message us on Telegram',
       closed: 'This gallery has closed.', closedSub: 'Message us for a copy of your photos.', notYet: 'Not ready yet.', watch: 'Watch your video', origOpen: 'Open the folder', loading: 'Loading', fav: 'Favourite', close: 'Close', prev: 'Previous', next: 'Next', s1: "'s" },
-    km: { yours: 'រូបថតរបស់អ្នក', welcome: 'សូមស្វាគមន៍ <em>រូបថតរបស់អ្នកនៅទីនេះ</em>', type: 'វាយលេខទូរស័ព្ទដែលអ្នកបានប្រើពេលកក់។', phone: 'លេខទូរស័ព្ទ', open: 'បើករូបថតរបស់ខ្ញុំ', opening: 'កំពុងបើក',
-      wrong: 'លេខខុស? ផ្ញើសារមកយើងតាម Telegram', yourDay: 'ថ្ងៃរបស់អ្នក', signout: 'ចាកចេញ', dlAll: 'ទាញយកទាំងអស់', openUntil: 'បើករហូតដល់', ready: 'រួចរាល់', readyBy: 'រួចនៅ', photos: 'រូប',
+    km: { yours: 'រូបថតរបស់អ្នក', welcome: 'សូមស្វាគមន៍ <em>រូបថតរបស់អ្នកនៅទីនេះ</em>', type: 'វាយលេខទូរស័ព្ទ ឬអ៊ីមែលដែលអ្នកបានប្រើពេលកក់។', phone: 'លេខទូរស័ព្ទ ឬអ៊ីមែល', back: 'ត្រឡប់ទៅរូបថត', mine: 'រូបទាំងនេះជារបស់អ្នកមែនទេ? ចូលដើម្បីជ្រើសរូបចូលចិត្ត',
+      coffee: 'ជូនកាហ្វេខ្ញុំ <em>មួយកែវ</em>', coffeeMsg: 'ខ្ញុំបានថតកម្មវិធីនេះដោយឥតគិតថ្លៃ។ បើអ្នកចូលចិត្តរូប អ្នកអាចជូនកាហ្វេខ្ញុំមួយកែវបាន។', coffeeHow: 'ស្កេន QR ដោយកម្មវិធីធនាគាររបស់អ្នក។ កំពុងប្រើទូរស័ព្ទនេះ? រក្សាទុក QR រួចបើកវាក្នុងកម្មវិធីធនាគារ។', coffeeFree: 'រូបថតឥតគិតថ្លៃ ទោះអ្នកជូនឬអត់។', coffeeSave: 'រក្សាទុក QR', coffeeAlt: 'កូដ QR ធនាគារ', open: 'បើករូបថតរបស់ខ្ញុំ', opening: 'កំពុងបើក',
+      wrong: 'បើកមិនបាន? ផ្ញើសារមកយើងតាម Telegram', yourDay: 'ថ្ងៃរបស់អ្នក', signout: 'ចាកចេញ', dlAll: 'ទាញយកទាំងអស់', openUntil: 'បើករហូតដល់', ready: 'រួចរាល់', readyBy: 'រួចនៅ', photos: 'រូប',
       sneak: 'រូបមើលមុន', full: 'វិចិត្រសាលពេញ', video: 'វីដេអូ', prints: 'រូបបោះពុម្ព', originals: 'រូបដើមទាំងអស់', pick: 'ជ្រើស', picked: 'បានជ្រើស', favs: 'រូបចូលចិត្ត',
       noteSneak: 'រូបមើលមុនរបស់អ្នករួចរាល់ អាចបង្ហោះថ្ងៃនេះបាន។', noteFav: 'ចុច ♡ ដើម្បីរក្សារូបចូលចិត្តសម្រាប់បោះពុម្ព។', save: 'រក្សាទុក', questions: 'មានសំណួរអំពីរូបថត?', msg: 'ផ្ញើសារតាម Telegram',
       closed: 'វិចិត្រសាលនេះបានបិទហើយ។', closedSub: 'ផ្ញើសារមកយើង ដើម្បីទទួលបានច្បាប់ចម្លង។', notYet: 'មិនទាន់រួចរាល់។', watch: 'មើលវីដេអូរបស់អ្នក', origOpen: 'បើកថត', loading: 'កំពុងផ្ទុក', fav: 'ចូលចិត្ត', close: 'បិទ', prev: 'មុន', next: 'បន្ទាប់', s1: '' }
@@ -1112,14 +1117,19 @@
     document.body.classList.add('is-gal');
     main.innerHTML = '<div class="bk-split gal-login"><aside class="bk-hero"><div class="bk-hero-empty" aria-hidden="true"></div><span class="bk-place">' + TG('yourDay') + '</span></aside>' +
       '<section class="bk-main"><form id="gal" novalidate><p class="eyebrow">' + TG('yours') + (lang === 'en' ? ' · <span lang="km">រូបថតរបស់អ្នក</span>' : '') + '</p><h1 class="bk-t">' + TG('welcome') + '</h1><p class="lede">' + TG('type') + '</p>' +
-      '<label class="bk-f"><span class="bk-l">' + TG('phone') + (lang === 'en' ? ' <span class="kmline" lang="km">លេខទូរស័ព្ទ</span>' : '') + '</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="012 345 678" /></label>' +
+      '<label class="bk-f"><span class="bk-l">' + TG('phone') + (lang === 'en' ? ' <span class="kmline" lang="km">លេខទូរស័ព្ទ ឬអ៊ីមែល</span>' : '') + '</span><input name="phone" required inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="012 345 678" /></label>' +
       '<div id="ferr" role="alert">' + (err ? '<p class="msg err">' + esc(err) + '</p>' : '') + '</div><div class="bk-bar"><span></span><button class="btn primary" type="submit">' + TG('open') + ' →</button></div>' +
-      '<p class="fine"><a id="gal-tg" href="#">' + TG('wrong') + '</a></p></form></section></div>';
+      '<p class="fine"><a id="gal-tg" href="#">' + TG('wrong') + '</a></p>' + (GOPEN ? '<p class="fine"><button type="button" class="linkish" id="gal-back">← ' + TG('back') + '</button></p>' : '') + '</form></section></div>';
   }
   function loadGallery() {
-    var s = gSession(); if (!s) { renderGalLogin(); return; }
+    var s = gSession();
+    if (!s) { // open to anyone with the link? then no sign-in
+      main.innerHTML = '<p class="loading-page">' + TG('loading') + '<span class="dots"></span></p>';
+      call('openLink', params.g).then(function (r) { if (r && r.session) { GOPEN = r.session; loadGallery(); } else renderGalLogin(); }).catch(function () { renderGalLogin(); });
+      return;
+    }
     main.innerHTML = '<p class="loading-page">' + TG('loading') + '<span class="dots"></span></p>';
-    call('getGallery', s).then(function (d) { G = d; renderGallery(); }).catch(function (e) { try { localStorage.removeItem(gKey()); } catch (x) { } renderGalLogin(errText(e)); });
+    call('getGallery', s).then(function (d) { G = d; renderGallery(); }).catch(function (e) { GOPEN = ''; try { localStorage.removeItem(gKey()); } catch (x) { } renderGalLogin(errText(e)); });
   }
   function gStage() { var st = (G.stages || []); var cur = st.filter(function (x) { return x.key === GTAB; })[0]; if (!cur) { cur = st.filter(function (x) { return x.ids.length || x.link; })[0] || st[0]; GTAB = cur ? cur.key : ''; } return cur; }
   function renderGallery() {
@@ -1142,12 +1152,23 @@
         (G.downloads ? '<button type="button" class="gal-save" data-gsave="' + esc(id) + '">↓ ' + TG('save') + '</button>' : '') + '</figure>';
     }).join('') + '</div>' : '<p class="fine">' + TG('notYet') + (cur && cur.due ? ' ' + TG('readyBy') + ' ' + gDate(cur.due) : '') + '</p>';
     var note = cur && (cur.key === 'sneak' || G.favs_on) && ids.length ? '<div class="gal-note"><span>' + (cur.key === 'sneak' ? TG('noteSneak') + ' ' : '') + (G.favs_on ? TG('noteFav') : '') + '</span>' + (G.favs_on ? '<b>♥ ' + favs.length + ' ' + TG('favs') + '</b>' : '') + '</div>' : '';
-    main.innerHTML = '<section class="gal"><div class="gal-top"><span class="gal-who">' + esc(String(G.name || '').toUpperCase()) + '</span><button type="button" class="linkish" id="gal-out">' + TG('signout') + '</button></div>' +
+    main.innerHTML = '<section class="gal"><div class="gal-top"><span class="gal-who">' + esc(String(G.name || '').toUpperCase()) + '</span>' + (G.guest ? '' : '<button type="button" class="linkish" id="gal-out">' + TG('signout') + '</button>') + '</div>' +
       '<header class="gal-head"><div><p class="eyebrow">' + esc([gDate(G.date), G.place].filter(Boolean).join(' · ')) + '</p><h1 class="bk-t">' + esc(G.name) + TG('s1') + ' <em>' + esc(ev) + '</em></h1>' +
       (G.open_until ? '<p class="fine">' + TG('openUntil') + ' ' + gDate(G.open_until) + '</p>' : '') + '</div>' + (G.zip ? '<a class="btn primary" href="' + esc(G.zip) + '" target="_blank" rel="noopener">↓ ' + TG('dlAll') + '</a>' : '') + '</header>' +
-      '<div class="gal-tabs" role="tablist">' + tabs + '</div>' + note + body +
+      '<div class="gal-tabs" role="tablist">' + tabs + '</div>' + note + body + coffeeHtml() + (G.can_sign ? '<p class="fine gal-mine"><button type="button" class="linkish" id="gal-mine">' + TG('mine') + '</button></p>' : '') +
       (gTg() ? '<footer class="gal-foot"><span>' + TG('questions') + '</span><a href="' + gTg() + '" target="_blank" rel="noopener">' + TG('msg') + ' →</a></footer>' : '') + '</section>';
-    loadGThumbs();
+    loadGThumbs(); loadCoffee();
+  }
+  // Buy me a coffee: only where the photographer switched it on. The money goes straight from the guest's bank app to his.
+  function coffeeHtml() {
+    if (!G.coffee) return '';
+    return '<section class="gal-coffee"><div><h2>' + TG('coffee') + '</h2><p>' + esc(G.coffee.msg || TG('coffeeMsg')) + '</p><p class="fine">' + TG('coffeeHow') + '</p><p class="fine">' + TG('coffeeFree') + '</p><button type="button" class="btn" id="gal-qrsave" hidden>' + TG('coffeeSave') + '</button></div><div class="gal-qr"><img id="gal-qr" alt="' + TG('coffeeAlt') + '" hidden /></div></section>';
+  }
+  function loadCoffee() {
+    var im = document.getElementById('gal-qr'); if (!im) return;
+    var put = function (src) { im = document.getElementById('gal-qr'); if (!im) return; if (!src) { im.closest('.gal-coffee').remove(); return; } im.src = src; im.hidden = false; document.getElementById('gal-qrsave').hidden = false; };
+    if (GQR) { put(GQR); return; }
+    call('getCoffeeQr', gSession()).then(function (src) { GQR = src || ''; put(GQR); }).catch(function () { put(''); });
   }
   function loadGThumbs() {
     var want = []; document.querySelectorAll('img.gimg:not([src])').forEach(function (el) { var id = el.dataset.gid; if (want.indexOf(id) < 0 && GIMG['t' + id] === undefined) want.push(id); });
@@ -1190,7 +1211,7 @@
   document.addEventListener('submit', function (e) {
     if (e.target.id !== 'gal') return; e.preventDefault();
     var f = e.target, ph = f.elements.phone, b = f.querySelector('button[type=submit]');
-    if (ph.value.replace(/\D/g, '').length < 6) { ph.setAttribute('aria-invalid', 'true'); f.querySelector('#ferr').innerHTML = '<p class="msg err">' + TG('type') + '</p>'; ph.focus(); return; }
+    if (ph.value.replace(/\D/g, '').length < 6 && !/^\s*[^@\s]+@[^@\s]+\.[^@\s]+\s*$/.test(ph.value)) { ph.setAttribute('aria-invalid', 'true'); f.querySelector('#ferr').innerHTML = '<p class="msg err">' + TG('type') + '</p>'; ph.focus(); return; }
     b.disabled = true; b.textContent = TG('opening') + '…';
     call('openGallery', params.g, ph.value).then(function (r) {
       try { localStorage.setItem(gKey(), JSON.stringify({ session: r.session, exp: Date.now() + 29 * 864e5 })); } catch (x) { }
@@ -1200,7 +1221,10 @@
   document.addEventListener('click', function (e) {
     if (!params.g) return;
     var t = e.target, x;
-    if (t.id === 'gal-out') { try { localStorage.removeItem(gKey()); } catch (y) { } G = null; renderGalLogin(); return; }
+    if (t.id === 'gal-out') { try { localStorage.removeItem(gKey()); } catch (y) { } G = null; GOPEN = ''; loadGallery(); return; }
+    if (t.id === 'gal-mine') { renderGalLogin(); window.scrollTo(0, 0); return; }
+    if (t.id === 'gal-back') { loadGallery(); return; }
+    if (t.id === 'gal-qrsave' && GQR) { var qa = document.createElement('a'); qa.href = GQR; qa.download = 'buy-me-a-coffee.jpg'; document.body.appendChild(qa); qa.click(); qa.remove(); return; }
     if (t.id === 'gal-tg') { e.preventDefault(); call('getBooking').then(function (d) { var u = String(d && d.telegram || '').replace(/^@/, ''); if (u) window.open('https://t.me/' + encodeURIComponent(u), '_blank'); }); return; }
     if ((x = t.closest('[data-gtab]'))) { GTAB = x.dataset.gtab; renderGallery(); return; }
     if ((x = t.closest('[data-gfav]'))) { var id = x.dataset.gfav; gFav(id).then(renderGallery); renderGallery(); return; }
@@ -1347,7 +1371,7 @@
   function renderPortfolio() {
     document.body.classList.add('is-pf');
     var look = pfLook(); paintLook(look); lastCols = pfCols(look);
-    var list = pfList(), so = CFG.social || {}, hero = list[0];
+    var list = pfList(), so = CFG.social || {}, cid = String((((PV && PV.look) || CFG.look || {}).coverid) || ''), hero = list.filter(function (x) { return x.id === cid; })[0] || list[0];
     var LP = lang === 'km'
       ? { place: 'ភ្នំពេញ · កម្ពុជា', own: 'គ្រប់រូបនៅទីនេះ ជាស្នាដៃរបស់យើងផ្ទាល់។', work: 'ស្នាដៃរបស់យើង', soon: 'រូបថតនឹងមកដល់ឆាប់ៗ។', eb: 'កក់ការថតរូប', t: 'រៀបចំ <em>ថ្ងៃរបស់អ្នក</em>', p: 'ប្រាប់យើងអំពីវា។ យើងឆ្លើយតបក្នុង ' + (so.reply_hours || 24) + ' ម៉ោង។', go: 'បន្តទៅការកក់', photo: 'រូប' }
       : { place: 'Phnom Penh · Cambodia', own: 'Every photo here is our own work.', work: 'Our work', soon: 'Photos are coming soon.', eb: 'Book a photoshoot', t: 'Let’s plan <em>your day</em>', p: 'Tell us about it. We reply within ' + (so.reply_hours || 24) + ' hours.', go: 'Continue to booking', photo: 'Photo' };
