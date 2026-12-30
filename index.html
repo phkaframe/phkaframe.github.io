@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phka Frame Photography · Book a photoshoot</title><meta name="theme-color" content="#17391f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2317391f%22/%3E%3C/svg%3E">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phka Frame Photography · Book a photoshoot</title><link rel="preconnect" href="https://lh3.googleusercontent.com"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><meta name="theme-color" content="#17391f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2317391f%22/%3E%3C/svg%3E">
 <meta charset="utf-8" />
 <script>if (/[?&]page=portfolio(&|$)/.test(location.search) && !/[?&](s|g)=/.test(location.search)) document.documentElement.className = 'pf-load'; // portfolio: no language switch, also while loading
 </script>
@@ -1562,7 +1562,7 @@
   // ---------- Portfolio (owner's own photos only) ----------
   var CFG = window.PF || {}, PFI = { filter: -1 };
   var isPf = function () { return CFG.page === 'portfolio' && CFG.pf && !params.s && !params.g; };
-  function pfWidth(css) { var n = css * Math.min(window.devicePixelRatio || 1, 2.5), l = [400, 640, 900, 1200, 1600, 2000]; return l.filter(function (x) { return x >= n; })[0] || 2000; }
+  function pfWidth(css) { var n = css * Math.min(window.devicePixelRatio || 1, 2), l = [400, 640, 900, 1200, 1600, 2000]; return l.filter(function (x) { return x >= n; })[0] || 2000; }
   function pfUrl(id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; }
   function pfFallback(img) { if (img.dataset.fb) return; img.dataset.fb = '1'; img.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(img.dataset.id) + '&sz=w' + (img.dataset.w || 800); }
   function gName(g) { return (lang === 'km' && g.km ? g.km : g.en) || T('pfMore'); }
@@ -1621,7 +1621,7 @@
   function pfCols(k) { var w = window.innerWidth, n = Number(k.cols); return w < 600 ? 2 : w < 900 ? Math.min(n, 3) : n; }
   var SIZES = ['w2 h2', '', '', 'h2', '', 'w2', '', '', 'h2', 'w2 h2', '', '']; // mixed sizes: a repeating rhythm of big and small tiles
   function gridHtml(list, k, label) {
-    var n = pfCols(k), w = pfWidth(k.grid === 'single' ? Math.min(window.innerWidth, 1200) : window.innerWidth / n * (k.grid === 'mixed' ? 1.4 : 1.1));
+    var n = pfCols(k), w = k.grid === 'single' ? pfWidth(Math.min(window.innerWidth, 1200)) : Math.min(1200, pfWidth(window.innerWidth / n * (k.grid === 'mixed' ? 1.4 : 1.1)));
     var tile = function (x, i, cls) {
       return '<button type="button" class="pf-tile ' + (cls || '') + '" style="--r:' + (pfRatio(x.id) || 1.5) + '" data-pfo="' + i + '" aria-label="' + label + ' ' + (i + 1) + '"><img loading="' + (i < (k.grid === 'single' ? 2 : 6) ? 'eager' : 'lazy') + '" alt="" data-id="' + esc(x.id) + '" data-w="' + w + '" src="' + pfUrl(x.id, w) + '" /></button>';
     };
@@ -1706,7 +1706,7 @@
     var grid = list.length ? '<div id="pf-grid">' + gridHtml(list, look, LP.photo) + '</div>' : '<p class="pf-empty">' + LP.soon + '</p>';
     var tg = String(so.telegram || '').replace(/^@/, '').replace(/^https?:\/\/t\.me\//, ''), fb = String(so.facebook || ''), ig = String(so.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '');
     var links = [fb ? '<a href="' + esc(/^https?:/.test(fb) ? fb : 'https://' + fb.replace(/^\/+/, '')) + '" target="_blank" rel="noopener">Facebook</a>' : '', tg ? '<a href="https://t.me/' + esc(tg) + '" target="_blank" rel="noopener">Telegram</a>' : '', ig ? '<a href="https://instagram.com/' + esc(ig) + '" target="_blank" rel="noopener">Instagram</a>' : ''].filter(Boolean).join('');
-    main.innerHTML = '<section class="pf-hero">' + (hero && look.cover !== 'text' ? '<img alt="" src="' + pfUrl(hero.id, 2000) + '" data-id="' + esc(hero.id) + '" data-w="2000" />' : '') + '<div class="pf-hero-in"><p class="pf-place">' + LP.place + '</p>' +
+    main.innerHTML = '<section class="pf-hero">' + (hero && look.cover !== 'text' ? '<img alt="" src="' + pfUrl(hero.id, pfWidth(Math.max(window.innerWidth, window.innerHeight))) + '" data-id="' + esc(hero.id) + '" data-w="' + pfWidth(Math.max(window.innerWidth, window.innerHeight)) + '" fetchpriority="high" />' : '') + '<div class="pf-hero-in"><p class="pf-place">' + LP.place + '</p>' +
       '<h1>PHKA <em>Photography</em></h1><p class="pf-own">' + LP.own + '</p></div></section>' +
       '<section class="pf-work"><h2>' + LP.work + '</h2>' + grid + '</section>' +
       '<section class="pf-book"><p class="eyebrow">' + LP.eb + '</p><h2>' + LP.t + '</h2><p>' + LP.p + '</p><a class="btn pf-go" target="_top" href="' + esc(CFG.base || './') + '">' + LP.go + ' →</a></section>' +
@@ -1773,8 +1773,12 @@
     var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
     CFG.base = location.origin + location.pathname.replace(/index\.html$/, '');
     CFG.page = q.page === 'portfolio' && !q.s ? 'portfolio' : '';
-    var cfg = call('getConfig', CFG.page, q.test || '').then(function (c) { Object.assign(CFG, c || {}); }).catch(function () { });
-    if (CFG.page) cfg.then(function () { cb({ parameter: q }); });
+    var ck = 'phka_pf_last', old = null, was = '';
+    if (CFG.page && !q.pv && !q.test) try { was = localStorage.getItem(ck) || ''; old = was ? JSON.parse(was) : null; } catch (e) { }
+    var cfg = call('getConfig', CFG.page, q.test || '').then(function (c) { Object.assign(CFG, c || {}); if (CFG.page && !q.pv && !q.test && c && c.pf) { var now = JSON.stringify(c); try { localStorage.setItem(ck, now); } catch (e) { } if (old && now !== was && isPf()) { var y = window.scrollY; renderPortfolio(); window.scrollTo(0, y); } } }).catch(function () { });
+    // been here before: show the last portfolio at once, then update it if something changed
+    if (old && old.pf) { Object.assign(CFG, old); cb({ parameter: q }); }
+    else if (CFG.page) cfg.then(function () { cb({ parameter: q }); });
     else { cb({ parameter: q }); cfg.then(function () { paintNav(); }); }
   }
   (ON_GOOGLE ? function (cb) { google.script.url.getLocation(cb); } : webLocation)(function (loc) {

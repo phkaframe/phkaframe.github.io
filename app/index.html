@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phka Frame</title><meta name="theme-color" content="#17391f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2317391f%22/%3E%3C/svg%3E">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phka Frame</title><link rel="preconnect" href="https://lh3.googleusercontent.com"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><meta name="theme-color" content="#17391f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2317391f%22/%3E%3C/svg%3E">
 
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1966,7 +1966,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var done = function () { signOutLocal(false); };
     post('logout').then(done, done);
   };
-  function signOutLocal(expired) {
+  function signOutLocal(expired) { if (Api.forgetPhotos) Api.forgetPhotos();
     localStorage.removeItem(TK); localStorage.removeItem(ME);
     try { Object.keys(localStorage).forEach(function (k) { if (/^phka_bundle/.test(k)) localStorage.removeItem(k); }); } catch (e) { }
     if (expired && Api._started) location.reload(); else if (!expired) location.replace(location.pathname);
@@ -2042,29 +2042,50 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     }, function () { });
   };
 
-  // ---------- photos: Drive links only work for people signed in to Google, so fall back to the server ----------
-  var queue = [], active = 0, memo = {};
+  // ---------- photos ----------
+  // 1) straight from Google's photo server (fast, many at once). 2) If this device cannot do that (not signed in to Google,
+  // or Safari hides the sign-in), through our own script: slower, so each photo is then kept on this device and is instant next time.
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  var good = 0, bad = 0, queue = [], active = 0, memo = {}, DB = null;
+  function viaScript() { try { return Number(localStorage.getItem('phka_viascript') || 0) > Date.now(); } catch (e) { return false; } }
+  Api.photoUrl = function (id, w) {
+    id = encodeURIComponent(id); return viaScript() ? BLANK + '#ph=' + id + '&w=' + w : 'https://lh3.googleusercontent.com/d/' + id + '=w' + w;
+  };
+  function db() {
+    return DB || (DB = new Promise(function (res) { try { var q = indexedDB.open('phka-app-photos', 1); q.onupgradeneeded = function () { q.result.createObjectStore('p'); }; q.onsuccess = function () { res(q.result); }; q.onerror = q.onblocked = function () { res(null); }; } catch (e) { res(null); } }));
+  }
+  function kept(k) { return db().then(function (d) { return !d ? null : new Promise(function (res) { try { var q = d.transaction('p').objectStore('p').get(k); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } }); }); }
+  function keep(k, v) { db().then(function (d) { if (d && v) try { d.transaction('p', 'readwrite').objectStore('p').put(v, k); } catch (e) { } }); }
+  Api.forgetPhotos = function () { memo = {}; db().then(function (d) { if (d) try { d.transaction('p', 'readwrite').objectStore('p').clear(); } catch (e) { } }); };
+  function get(j) { return memo[j.key] || (memo[j.key] = kept(j.key).then(function (v) { return v || post('photo', [j.id, j.w]).then(function (u) { keep(j.key, u); return u; }); })); }
   // a photo that did not come back is asked for again (twice), so it does not stay an empty dark box
-  function again(j) {
-    delete memo[j.key]; j.n = (j.n || 0) + 1; if (j.n > 2) return;
-    setTimeout(function () { if (document.contains(j.img)) { queue.push(j); pump(); } }, 1500 * j.n);
-  }
+  function again(j) { delete memo[j.key]; j.n = (j.n || 0) + 1; if (j.n <= 2) setTimeout(function () { if (document.contains(j.img)) { queue.push(j); pump(); } }, 1500 * j.n); }
   function pump() {
-    while (active < 4 && queue.length) {
-      var job = queue.shift(); active++;
-      (memo[job.key] || (memo[job.key] = post('photo', [job.id, job.w]))).then(function (j) { return function (u) { if (u) j.img.src = u; else again(j); }; }(job), (function (j) { return function () { again(j); }; })(job))
-        .then(function () { active--; pump(); });
-    }
+    while (active < 8 && queue.length) (function (j) {
+      if (!document.contains(j.img)) return; // that page is gone
+      active++; get(j).then(function (u) { if (u) j.img.src = u; else again(j); }, function () { again(j); }).then(function () { active--; pump(); });
+    })(queue.shift());
   }
+  var eye = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting && x.target._ph) { eye.unobserve(x.target); queue.push(x.target._ph); x.target._ph = null; } }); pump();
+  }, { rootMargin: '500px' }) : null;
+  function ask(im, id, w) { // only photos near the screen
+    var j = { img: im, id: id, w: w, key: id + ':' + (w <= 300 ? 's' : 'l') }; im.dataset.px = '1';
+    if (eye) { im._ph = j; eye.observe(im); } else { queue.push(j); pump(); }
+  }
+  function direct(im) { return /lh3\.googleusercontent\.com\/d\/([^=]+)=w(\d+)/.exec(im.src || '') || /drive\.google\.com\/thumbnail\?id=([^&]+)&sz=w(\d+)/.exec(im.src || ''); }
+  document.addEventListener('load', function (ev) {
+    var im = ev.target; if (!im || im.tagName !== 'IMG') return;
+    var b = /#ph=([^&]+)&w=(\d+)$/.exec(im.src || ''); if (b) { if (!im.dataset.px) ask(im, decodeURIComponent(b[1]), Number(b[2])); return; }
+    if (direct(im)) good++;
+  }, true);
   document.addEventListener('error', function (ev) {
     var im = ev.target; if (!im || im.tagName !== 'IMG' || im.dataset.px || !localStorage.getItem(TK)) return;
-    var pub = /lh3\.googleusercontent\.com\/d\/([^=]+)=w(\d+)/.exec(im.src || '');
-    if (pub) { im.src = 'https://drive.google.com/thumbnail?id=' + pub[1] + '&sz=w' + pub[2]; return; }
+    var m = direct(im); if (!m) return; bad++;
+    if (good > bad && !im.dataset.re) { im.dataset.re = '1'; setTimeout(function () { im.src = 'https://lh3.googleusercontent.com/d/' + m[1] + '=w' + (Number(m[2]) + 1); }, 600); return; } // a hiccup: once more
+    if (bad >= 6 && bad > good * 2) try { localStorage.setItem('phka_viascript', String(Date.now() + 12 * 36e5)); } catch (e) { } // this device cannot: do not try first for half a day
     if (Api.me && Api.me.role === 'client') return;
-    var m = /drive\.google\.com\/thumbnail\?id=([^&]+)&sz=w(\d+)/.exec(im.src || ''); if (!m) return;
-    im.dataset.px = '1';
-    var id = decodeURIComponent(m[1]), w = Number(m[2]);
-    queue.push({ img: im, id: id, w: w, key: id + ':' + (w <= 300 ? 's' : 'l') }); pump();
+    ask(im, decodeURIComponent(m[1]), Number(m[2]));
   }, true);
 })();
 
@@ -2106,7 +2127,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(v) { var n = Number(v); return isFinite(n) && v !== '' ? n : null; }
   function enc(s) { return encodeURIComponent(s); }
-  function img(fileId, size) { return fileId ? 'https://drive.google.com/thumbnail?id=' + enc(fileId) + '&sz=w' + (size || 600) : ''; }
+  function img(fileId, size) { return fileId ? window.PhkaApi.photoUrl(fileId, size || 600) : ''; }
   function endTime(start, mins) {
     if (!/^\d{1,2}:\d{2}$/.test(start || '') || !mins) return '';
     var p = start.split(':').map(Number); var x = p[0] * 60 + p[1] + mins;
