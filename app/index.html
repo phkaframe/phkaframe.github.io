@@ -1840,6 +1840,50 @@ html[lang="km"] .set-form .panel .set-h { font-family: var(--font-serif) !import
 .c5-head { justify-content: space-between; } .c5-head > .btn-row { margin-left: auto; justify-content: flex-end; flex: none; } .c5-head > div:first-child { flex: 1 1 320px; }
 @media (max-width: 767.98px) { .c5-head > .btn-row { margin-left: 0; justify-content: flex-start; } .p5-t { scroll-margin-top: 72px; } }
 @media (min-width: 1100px) { .c5-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1.5fr) 236px; } }
+/* language switch: a full pill inside the frame, same size for both languages */
+.lang-switch { box-sizing: border-box; height: 44px; padding: 4px; gap: 2px; align-items: stretch !important; }
+.lang-switch span { display: inline-flex !important; align-items: center; justify-content: center; min-width: 38px; box-sizing: border-box; padding: 0 8px !important; border-radius: 99px; line-height: 1 !important; font-weight: 500; }
+@media (min-width: 768px) and (max-width: 1023.98px) { .lang-switch { padding: 3px; gap: 0; } .lang-switch span { min-width: 34px; padding: 0 3px !important; } }
+
+/* ===== v6: top bar, Events ===== */
+.tbar { position: sticky; top: var(--tb-top, 0px); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; margin: 0 0 14px; background: var(--g-bg); }
+.tbar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: linear-gradient(var(--g-bg), transparent); pointer-events: none; }
+.tb-back { display: inline-flex !important; align-items: center; gap: 12px; min-height: 46px; min-width: 0; color: var(--g-text); text-decoration: none; font-size: 15px; font-weight: 500; }
+.tb-back svg, .rb svg { box-sizing: border-box; width: 44px; height: 44px; padding: 12px; flex: none; border: 1px solid var(--g-line2); border-radius: 99px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: border-color .2s, background .2s; }
+.tb-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tb-back:hover svg, .rb:hover svg { border-color: var(--g-gold); color: var(--g-gold); }
+.tb-act { display: flex; gap: 8px; flex: none; } .tb-act .btn { min-height: 46px; padding: 0 24px; margin: 0; } .tbar.in { position: static; min-height: 0; margin: 0; } .tbar.in::after { content: none; } .tb-h { min-width: 0; } .tb-h h1 { margin: 0; }
+#main-page:has(> .tbar) .page-head { margin-top: 0; } #main-page > .tbar:first-child { margin-top: -14px; }
+
+/* event page */
+.ev-head.ev6 { display: grid; gap: 28px; align-items: center; margin: 4px 0 8px; } .ev6-cov { width: 100%; height: 100%; min-height: 220px; max-height: 300px; object-fit: cover; object-position: 50% 28%; border-radius: 18px; background: var(--g-raised); }
+.ev6-t { min-width: 0; } .ev6-t h1 { margin: 0; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; } html[lang=km] .ev6-t h1 { line-height: 1.45; font-size: clamp(27px, 3.2vw, 40px); } .ev6-t .ev-khmer { margin: 6px 0 0; } .ev6-t .lede { margin: 12px 0 0; }
+.ev6-star { display: block; margin-bottom: 8px; color: var(--g-gold); font-size: 14px; font-weight: 500; }
+.ev6-facts { margin: 14px 0 0; color: var(--g-muted); font-size: 15px; line-height: 1.6; } .ev6-facts span:not(:last-child)::after { content: ' · '; white-space: pre; color: var(--g-gold); }
+.ev6-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .ev6-act .btn { margin: 0; min-height: 46px; display: inline-flex; align-items: center; }
+@media (min-width: 760px) { .ev-head.ev6.has-cov { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } }
+@media (max-width: 759px) { .ev-head.ev6 { gap: 18px; } .ev6-cov { height: 200px; min-height: 0; } .ev6-act .btn { flex: 1 1 auto; justify-content: center; padding-left: 14px; padding-right: 14px; } .ev6-act .ev-shoot { flex: 1 0 100%; } }
+.st-bar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--g-line); } .rb { display: block; width: 44px; height: 44px; color: var(--g-text); }
+.st-pick { position: relative; text-align: center; } .st-pick summary { list-style: none; cursor: pointer; } .st-pick summary::-webkit-details-marker { display: none; } .st-pick .eyebrow { display: block; margin: 0; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--g-muted); } .st-pick h2 { margin: 2px 0 0; font: 500 28px/1.2 var(--font-serif); } html[lang=km] .st-pick h2 { font-size: 21px; line-height: 1.5; }
+.st-pick ol { position: absolute; z-index: 15; left: 0; right: 0; top: calc(100% + 10px); margin: 0; padding: 8px; list-style: none; background: var(--g-raised); border: 1px solid var(--g-line2); border-radius: 16px; text-align: left; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); } .st-pick li a { display: flex; gap: 14px; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 10px; color: var(--g-text); text-decoration: none; } .st-pick li a span { width: 18px; color: var(--g-muted); font-size: 13px; } .st-pick li a[aria-current] { background: var(--g-gold); color: var(--g-on-gold); } .st-pick li a[aria-current] span { color: inherit; }
+.st-edit { margin: 14px 0 4px; }
+@media (max-width: 899px) { .ev-body .stage-rail { display: none; } .st-pick summary h2::after { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 0 5px 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .6; } }
+@media (min-width: 900px) { .st-bar { grid-template-columns: minmax(0, 1fr) 44px 44px; } .st-pick { order: -1; text-align: left; pointer-events: none; } .st-pick ol { display: none; } }
+@media (max-width: 599px) { .hub-tabs { margin-top: 20px !important; } .hub-tabs a { padding-left: 12px !important; padding-right: 12px !important; } .hub-tabs a:first-child { padding-left: 2px !important; } }
+
+/* events list */
+.ev6-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; max-width: none; margin-bottom: 18px; } .page-head.ev6-head > div { flex: 0 1 auto; margin: 0; } .ev6-head .btn-row { margin-left: auto !important; margin-right: 0; } .ev6-head .lede { margin: 4px 0 0; }
+.ev6-search { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 20px; border: 1px solid var(--g-line2); border-radius: 99px; background: var(--g-surface); } .ev6-search:focus-within { border-color: var(--g-gold); } .ev6-search svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--g-muted); stroke-width: 1.7; stroke-linecap: round; } .ev6-search input { flex: 1; min-width: 0; height: 100%; border: 0 !important; background: none !important; box-shadow: none !important; outline: 0; padding: 0; font-size: 16px; color: var(--g-text); }
+.ev6-tabs { display: flex; gap: 26px; margin: 14px 0 30px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--g-line); position: relative; } .ev6-tabs::-webkit-scrollbar { display: none; } .ev6-tabs a { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; color: var(--g-muted); text-decoration: none; font-size: 15px; font-weight: 500; border-bottom: 2px solid transparent; } .ev6-tabs a span { font-size: 13px; opacity: .75; } .ev6-tabs a:hover { color: var(--g-text); } .ev6-tabs a[aria-current] { color: var(--g-gold); border-color: var(--g-gold); }
+.ev6-body h2 { margin: 0; font: 500 26px/1.25 var(--font-serif); } html[lang=km] .ev6-body h2 { font-size: 20px; line-height: 1.6; } .ev6-main h2 span, .ev6-fam summary > span { font: 400 14px var(--font-sans, inherit); color: var(--g-muted); }
+.ev6-main { margin: 0 0 38px; } .ev6-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; margin-top: 16px; }
+.ev6-card { display: block; min-width: 0; color: var(--g-text); text-decoration: none; } .ev6-ph { display: grid; place-items: center; overflow: hidden; background: var(--g-raised); } .ev6-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform .5s; } .ev6-card .ev6-ph { aspect-ratio: 4 / 3; border-radius: 16px; margin-bottom: 12px; } .ev6-card:hover img { transform: scale(1.03); }
+.ev6-no { display: grid; place-items: center; width: 100%; height: 100%; } .ev6-no svg { width: 30px; height: 30px; fill: none; stroke: var(--g-gold); stroke-width: 1.3; opacity: .65; stroke-linejoin: round; } .ev6-row .ev6-no svg { width: 22px; height: 22px; }
+.ev6-card b, .ev6-n b { display: block; font-weight: 500; font-size: 16px; line-height: 1.4; } .ev6-body small { display: block; color: var(--g-muted); font-size: 14px; line-height: 1.55; }
+.ev6-fam { border-top: 1px solid var(--g-line); } .ev6-fam:last-child { border-bottom: 1px solid var(--g-line); } .ev6-fam summary { display: flex; align-items: center; gap: 12px; min-height: 68px; cursor: pointer; list-style: none; } .ev6-fam summary::-webkit-details-marker { display: none; } .ev6-fam summary::after { content: ''; width: 9px; height: 9px; margin: 0 8px 4px auto; border: solid var(--g-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s; } .ev6-fam[open] summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+.ev6-fam ul { list-style: none; margin: 0; padding: 0 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 4px 28px; } .ev6-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 20px; align-items: center; gap: 16px; min-height: 78px; color: var(--g-text); text-decoration: none; border-radius: 14px; } .ev6-row .ev6-ph { width: 58px; height: 58px; border-radius: 12px; } .ev6-n { min-width: 0; } .ev6-n b, .ev6-n small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ev6-n i { font-style: normal; color: var(--g-gold); font-size: 13px; } .ev6-go { width: 20px; height: 20px; fill: none; stroke: var(--g-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .ev6-row:hover b { color: var(--g-gold); }
+.ev6-book { display: inline-flex; margin: 0 0 18px; }
+@media (max-width: 699px) { .ev6-head .btn-row { width: 100%; } .ev6-head .btn { flex: 1; justify-content: center; } .ev6-tabs { gap: 22px; margin: 10px -12px 26px; padding: 0 12px; } .ev6-cards { display: flex; gap: 14px; margin: 14px -12px 0; padding: 0 12px 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; } .ev6-card { flex: 0 0 min(64vw, 250px); scroll-snap-align: center; } .ev6-main { margin-bottom: 28px; } }
+@media (prefers-reduced-motion: reduce) { .ev6-ph img, .ev6-fam summary::after { transition: none; } }
 
 /* /phase3 */
 </style>
@@ -1878,8 +1922,8 @@ html[lang="km"] .set-form .panel .set-h { font-family: var(--font-serif) !import
 <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <script>
-var KM={"Open playbook": "បើកមគ្គុទ្ទេសក៍", "Each family has one base playbook for the 9 stages. Every event in the family shows it, so improving it here improves all of them.": "ក្រុមនីមួយៗមានមគ្គុទ្ទេសក៍មូលដ្ឋានមួយសម្រាប់ដំណាក់កាលទាំង ៩។ កម្មវិធីទាំងអស់ក្នុងក្រុមបង្ហាញវា ដូច្នេះការកែនៅទីនេះធ្វើឲ្យកម្មវិធីទាំងអស់ប្រសើរឡើង។", "Shoot Preparation": "ការរៀបចំថត", "One collection per shoot: the references you’ve selected, your planning notes, and the client’s choices.": "ការប្រមូលមួយសម្រាប់ការថតនីមួយៗ៖ រូបគំរូដែលអ្នកបានជ្រើស កំណត់ចំណាំផែនការ និងជម្រើសរបស់អតិថិជន។", "New client selection": "ការជ្រើសរើសថ្មីសម្រាប់អតិថិជន", "New shoot": "ការថតថ្មី", "Reference sheet": "សន្លឹករូបគំរូ", "New pose name": "ឈ្មោះប៉ូសថ្មី", "Search poses (e.g. seated, family, silhouette)": "ស្វែងរកប៉ូស (ឧ. អង្គុយ គ្រួសារ ស្រមោល)", "No poses match.": "រកមិនឃើញប៉ូស។", "New event in this family": "កម្មវិធីថ្មីក្នុងក្រុមនេះ", "Edit this stage": "កែដំណាក់កាលនេះ", "Events in this family": "កម្មវិធីក្នុងក្រុមនេះ", "About this family": "អំពីក្រុមនេះ", "Name": "ឈ្មោះ", "Description": "ការពិពណ៌នា", "Save": "រក្សាទុក", "Moodboards, inspiration sets, shoot references and client selections. Images can live in many collections at once.": "Moodboard ឈុតរូបគំរូ រូបសម្រាប់ការថត និងការជ្រើសរើសរបស់អតិថិជន។ រូបមួយអាចនៅក្នុងការប្រមូលច្រើន។", "New collection": "ការប្រមូលថ្មី", "Archived": "បានទុកក្នុងបណ្ណសារ", "Visual Inspiration": "គំរូរូបថត", "Your reference library for poses, light, composition and mood.": "បណ្ណាល័យរូបគំរូរបស់អ្នក សម្រាប់ប៉ូស ពន្លឺ ការតម្រៀប និងអារម្មណ៍។", "Bulk import": "នាំចូលច្រើន", "Paste a link": "បិទភ្ជាប់តំណ", "Upload images": "បង្ហោះរូបភាព", "Event / category": "កម្មវិធី / ប្រភេទ", "Tag": "ស្លាក", "Lighting": "ពន្លឺ", "Pose": "ប៉ូស", "Composition": "ការតម្រៀប", "Orientation": "ទិសរូប", "Source": "ប្រភព", "Sort": "តម្រៀប", "Newest first": "ថ្មីបំផុតមុន", "Oldest first": "ចាស់បំផុតមុន", "Apply": "អនុវត្ត", "Select": "ជ្រើស", "Select all": "ជ្រើសទាំងអស់", "Previous": "មុន", "Next": "បន្ទាប់", "No references match": "រកមិនឃើញរូបគំរូ", "Try clearing some filters.": "សាកលុបតម្រងខ្លះ។", "Show everything": "បង្ហាញទាំងអស់", "Start your visual library": "ចាប់ផ្ដើមបណ្ណាល័យរូបភាពរបស់អ្នក", "Any": "ណាក៏បាន", "Title, notes, tags…": "ចំណងជើង កំណត់ចំណាំ ស្លាក…", "Automatic backup to Google Drive": "បម្រុងទុកស្វ័យប្រវត្តិទៅ Google Drive", "Download a backup": "ទាញយកការបម្រុងទុក", "Library": "បណ្ណាល័យ", "Change password": "ប្តូរពាក្យសម្ងាត់", "Back up now": "បម្រុងទុកឥឡូវ", "Save and back up now": "រក្សាទុក និងបម្រុងទុកឥឡូវ", "Current password": "ពាក្យសម្ងាត់បច្ចុប្បន្ន", "New password": "ពាក្យសម្ងាត់ថ្មី", "Confirm new password": "បញ្ជាក់ពាក្យសម្ងាត់ថ្មី", "Timeline & poses": "កាលវិភាគ និងប៉ូស", "View event": "មើលកម្មវិធី", "Add a day": "បន្ថែមថ្ងៃ", "All poses for this event": "ប៉ូសទាំងអស់សម្រាប់កម្មវិធីនេះ", "Add": "បន្ថែម", "Rename": "ប្តូរឈ្មោះ", "Sort by time": "តម្រៀបតាមម៉ោង", "Delete day": "លុបថ្ងៃ", "Activity": "សកម្មភាព", "Start time": "ម៉ោងចាប់ផ្ដើម", "Duration (minutes)": "រយៈពេល (នាទី)", "Day": "ថ្ងៃ", "What happens": "អ្វីដែលកើតឡើង", "Shots to get": "រូបដែលត្រូវថត", "Must-have moment": "ពេលវេលាដែលត្រូវតែមាន", "Delete": "លុប", "Remove": "ដកចេញ", "Whole event": "កម្មវិធីទាំងមូល", "Event name": "ឈ្មោះកម្មវិធី", "Khmer name": "ឈ្មោះខ្មែរ", "Family": "ក្រុម", "Priority": "អាទិភាព", "Short description": "ការពិពណ៌នាខ្លី", "Duration": "រយៈពេល", "Team": "ក្រុមការងារ", "Photos delivered": "រូបដែលប្រគល់", "Book ahead": "កក់ជាមុន", "Status": "ស្ថានភាព", "Back to event": "ត្រឡប់ទៅកម្មវិធី", "Also edit": "កែផ្សេងទៀត", "Packages & prices (USD)": "កញ្ចប់ និងតម្លៃ (ដុល្លារ)", "Add a package": "បន្ថែមកញ្ចប់", "Price (USD)": "តម្លៃ (ដុល្លារ)", "Add package": "បន្ថែមកញ្ចប់", "Delete event": "លុបកម្មវិធី", "Create event": "បង្កើតកម្មវិធី", "Cancel": "បោះបង់", "Upload": "បង្ហោះ", "Edit pose": "កែប៉ូស", "One-line description": "ការពិពណ៌នាមួយបន្ទាត់", "Who": "អ្នកណា", "Difficulty": "កម្រិតពិបាក", "Steps to direct it": "ជំហានណែនាំ", "What to say to them": "អ្វីដែលត្រូវនិយាយ", "Save pose": "រក្សាទុកប៉ូស", "Delete pose": "លុបប៉ូស", "Bulk import studio photos": "នាំចូលរូបស្ទូឌីយោច្រើន", "Import": "នាំចូល", "Studio name": "ឈ្មោះស្ទូឌីយោ", "Tips": "គន្លឹះ", "Add references": "បន្ថែមរូបគំរូ", "Home": "ទំព័រដើម", "Events": "កម្មវិធី", "Poses": "ប៉ូស", "Inspiration": "គំរូរូបថត", "Collections": "ការប្រមូល", "Skills": "ជំនាញ", "Search": "ស្វែងរក", "Workspace": "កន្លែងធ្វើការ", "Family playbooks": "មគ្គុទ្ទេសក៍តាមក្រុម", "Shoot preparation": "ការរៀបចំថត", "Client Selections": "ការជ្រើសរើសរបស់អតិថិជន", "Settings & Backup": "ការកំណត់ និងការបម្រុងទុក", "Sign out": "ចាកចេញ", "Search events, poses…": "ស្វែងរកកម្មវិធី ប៉ូស…", "Skip to content": "រំលងទៅមាតិកា", "Which event are you preparing for?": "តើអ្នកកំពុងរៀបចំសម្រាប់កម្មវិធីអ្វី?", "Find": "ស្វែងរក", "Major events": "កម្មវិធីធំៗ", "All major events": "កម្មវិធីធំៗទាំងអស់", "All event families": "ក្រុមកម្មវិធីទាំងអស់", "Posing": "ការដាក់ប៉ូស", "Pose library": "បណ្ណាល័យប៉ូស", "Add reference photos": "បន្ថែមរូបគំរូ", "Upload inspiration": "បង្ហោះរូបគំរូ", "Shoots in preparation": "ការថតដែលកំពុងរៀបចំ", "All": "ទាំងអស់", "events": "កម្មវិធី", "major": "ធំ", "moments": "ពេលវេលាសំខាន់", "poses": "ប៉ូស", "New event": "កម្មវិធីថ្មី", "All priorities": "គ្រប់កម្រិត", "All families": "គ្រប់ក្រុម", "Family playbook": "មគ្គុទ្ទេសក៍ក្រុម", "Clear": "សម្អាត", "No events match": "រកមិនឃើញកម្មវិធី", "Edit details": "កែព័ត៌មាន", "Stage": "ដំណាក់កាល", "of": "នៃ", "Edit timeline & poses": "កែកាលវិភាគ និងប៉ូស", "Edit packages": "កែកញ្ចប់", "Edit notes": "កែកំណត់ចំណាំ", "Must-have poses": "ប៉ូសដែលត្រូវតែមាន", "Must-have": "ត្រូវតែមាន", "Timeline of the event": "កាលវិភាគកម្មវិធី", "activities": "សកម្មភាព", "must-have": "ត្រូវតែមាន", "tick them off as you shoot": "គូសធីកពេលថតរួច", "Shots": "រូបត្រូវថត", "Tip": "គន្លឹះ", "until": "ដល់", "Packages for": "កញ្ចប់សម្រាប់", "Prices in USD": "តម្លៃជាដុល្លារ", "Package": "កញ្ចប់", "Coverage": "ការថត", "Delivers": "ប្រគល់ជូន", "Price": "តម្លៃ", "Notes for": "កំណត់ចំណាំសម្រាប់", "From the": "ពីមគ្គុទ្ទេសក៍", "playbook": "", "Edit for all": "កែសម្រាប់ទាំងអស់", "Nothing written for this stage yet": "មិនទាន់មានអត្ថបទសម្រាប់ដំណាក់កាលនេះ", "Write notes": "សរសេរកំណត់ចំណាំ", "No poses yet.": "មិនទាន់មានប៉ូស។", "Add poses": "បន្ថែមប៉ូស", "No timeline yet.": "មិនទាន់មានកាលវិភាគ។", "Build the timeline": "បង្កើតកាលវិភាគ", "Add a reference": "បន្ថែមរូបគំរូ", "From": "ចាប់ពី", "Book": "កក់", "ahead": "ជាមុន", "Khmer text not written yet; showing English.": "មិនទាន់មានជាភាសាខ្មែរ បង្ហាញជាភាសាអង់គ្លេស។", "Reference photos": "រូបគំរូ", "How to direct it": "របៀបណែនាំ", "Steps": "ជំហាន", "What to say": "អ្វីដែលត្រូវនិយាយ", "Lens, angle & light": "កញ្ចក់ មុំ និងពន្លឺ", "Common mistakes": "កំហុសញឹកញាប់", "Used in": "ប្រើក្នុង", "Needs a reference photo": "ត្រូវការរូបគំរូ", "With photos": "មានរូបថត", "Add pose": "បន្ថែមប៉ូស"};
-var STAGE_KM={"first-talk": {"label": "ការនិយាយលើកដំបូង", "short": "និយាយលើកដំបូង", "hint": "របៀបអតិថិជនទាក់ទង ការឆ្លើយតបដំបូង សំណួរដែលត្រូវសួរ"}, "client-needs": {"label": "ស្វែងយល់ពីអតិថិជន", "short": "តម្រូវការអតិថិជន", "hint": "បញ្ជីសំណួរ ពេលវេលាសំខាន់ៗ ភ្ញៀវកិត្តិយស រូបគំរូ"}, "pricing": {"label": "តម្លៃ និងសម្រង់តម្លៃ", "short": "តម្លៃ", "hint": "កញ្ចប់ជាដុល្លារ សេវាបន្ថែម របៀបពន្យល់តម្លៃ"}, "booking": {"label": "ការកក់ និងកាលកំណត់", "short": "ការកក់", "hint": "ប្រាក់កក់ អ្វីដែលរួមបញ្ចូល ថ្ងៃប្រគល់រូប"}, "planning": {"label": "ការរៀបចំផែនការ", "short": "ផែនការ", "hint": "កាលវិភាគ ទីតាំង បញ្ជីរូបត្រូវថត ឧបករណ៍ ក្រុមការងារ"}, "shoot-day": {"label": "ថ្ងៃថត និងការដាក់ប៉ូស", "short": "ថ្ងៃថត និងប៉ូស", "hint": "កាលវិភាគប្រចាំថ្ងៃ ប៉ូសសម្រាប់ពេលនីមួយៗ ការកំណត់កាមេរ៉ា"}, "editing": {"label": "ការកែរូប និងការជ្រើសរើស", "short": "កែរូប", "hint": "ការរើសរូប រចនាប័ទ្ម ចំនួនរូប"}, "delivery": {"label": "ការប្រគល់រូបថត", "short": "ប្រគល់រូប", "hint": "ទម្រង់ឯកសារ វិចិត្រសាល សារ ការគោរពកាលកំណត់"}, "after": {"label": "បន្ទាប់ពីការងារ", "short": "បន្ទាប់ពីការងារ", "hint": "សារអរគុណ ការសុំមតិ កំណត់ចំណាំសម្រាប់លើកក្រោយ"}};
+var KM={"Open playbook": "បើកមគ្គុទ្ទេសក៍", "Each family has one base playbook for the 9 stages. Every event in the family shows it, so improving it here improves all of them.": "ក្រុមនីមួយៗមានមគ្គុទ្ទេសក៍មូលដ្ឋានមួយសម្រាប់ដំណាក់កាលទាំង ៩។ កម្មវិធីទាំងអស់ក្នុងក្រុមបង្ហាញវា ដូច្នេះការកែនៅទីនេះធ្វើឲ្យកម្មវិធីទាំងអស់ប្រសើរឡើង។", "Shoot Preparation": "ការរៀបចំថត", "One collection per shoot: the references you’ve selected, your planning notes, and the client’s choices.": "ការប្រមូលមួយសម្រាប់ការថតនីមួយៗ៖ រូបគំរូដែលអ្នកបានជ្រើស កំណត់ចំណាំផែនការ និងជម្រើសរបស់អតិថិជន។", "New client selection": "ការជ្រើសរើសថ្មីសម្រាប់អតិថិជន", "New shoot": "ការថតថ្មី", "Reference sheet": "សន្លឹករូបគំរូ", "New pose name": "ឈ្មោះស្ដាយថតរូបថ្មី", "Search poses (e.g. seated, family, silhouette)": "ស្វែងរកស្ដាយថតរូប (ឧ. អង្គុយ គ្រួសារ ស្រមោល)", "No poses match.": "រកមិនឃើញស្ដាយថតរូប។", "New event in this family": "កម្មវិធីថ្មីក្នុងក្រុមនេះ", "Edit this stage": "កែដំណាក់កាលនេះ", "Events in this family": "កម្មវិធីក្នុងក្រុមនេះ", "About this family": "អំពីក្រុមនេះ", "Name": "ឈ្មោះ", "Description": "ការពិពណ៌នា", "Save": "រក្សាទុក", "Moodboards, inspiration sets, shoot references and client selections. Images can live in many collections at once.": "Moodboard ឈុតរូបគំរូ រូបសម្រាប់ការថត និងការជ្រើសរើសរបស់អតិថិជន។ រូបមួយអាចនៅក្នុងការប្រមូលច្រើន។", "New collection": "ការប្រមូលថ្មី", "Archived": "បានទុកក្នុងបណ្ណសារ", "Visual Inspiration": "គំរូរូបថត", "Your reference library for poses, light, composition and mood.": "បណ្ណាល័យរូបគំរូរបស់អ្នក សម្រាប់ស្ដាយថតរូប ពន្លឺ ការតម្រៀប និងអារម្មណ៍។", "Bulk import": "នាំចូលច្រើន", "Paste a link": "បិទភ្ជាប់តំណ", "Upload images": "បង្ហោះរូបភាព", "Event / category": "កម្មវិធី / ប្រភេទ", "Tag": "ស្លាក", "Lighting": "ពន្លឺ", "Pose": "ស្ដាយថតរូប", "Composition": "ការតម្រៀប", "Orientation": "ទិសរូប", "Source": "ប្រភព", "Sort": "តម្រៀប", "Newest first": "ថ្មីបំផុតមុន", "Oldest first": "ចាស់បំផុតមុន", "Apply": "អនុវត្ត", "Select": "ជ្រើស", "Select all": "ជ្រើសទាំងអស់", "Previous": "មុន", "Next": "បន្ទាប់", "No references match": "រកមិនឃើញរូបគំរូ", "Try clearing some filters.": "សាកលុបតម្រងខ្លះ។", "Show everything": "បង្ហាញទាំងអស់", "Start your visual library": "ចាប់ផ្ដើមបណ្ណាល័យរូបភាពរបស់អ្នក", "Any": "ណាក៏បាន", "Title, notes, tags…": "ចំណងជើង កំណត់ចំណាំ ស្លាក…", "Automatic backup to Google Drive": "បម្រុងទុកស្វ័យប្រវត្តិទៅ Google Drive", "Download a backup": "ទាញយកការបម្រុងទុក", "Library": "បណ្ណាល័យ", "Change password": "ប្តូរពាក្យសម្ងាត់", "Back up now": "បម្រុងទុកឥឡូវ", "Save and back up now": "រក្សាទុក និងបម្រុងទុកឥឡូវ", "Current password": "ពាក្យសម្ងាត់បច្ចុប្បន្ន", "New password": "ពាក្យសម្ងាត់ថ្មី", "Confirm new password": "បញ្ជាក់ពាក្យសម្ងាត់ថ្មី", "Timeline & poses": "កាលវិភាគ និងស្ដាយថតរូប", "View event": "មើលកម្មវិធី", "Add a day": "បន្ថែមថ្ងៃ", "All poses for this event": "ស្ដាយថតរូបទាំងអស់សម្រាប់កម្មវិធីនេះ", "Add": "បន្ថែម", "Rename": "ប្តូរឈ្មោះ", "Sort by time": "តម្រៀបតាមម៉ោង", "Delete day": "លុបថ្ងៃ", "Activity": "សកម្មភាព", "Start time": "ម៉ោងចាប់ផ្ដើម", "Duration (minutes)": "រយៈពេល (នាទី)", "Day": "ថ្ងៃ", "What happens": "អ្វីដែលកើតឡើង", "Shots to get": "រូបដែលត្រូវថត", "Must-have moment": "ពេលវេលាដែលត្រូវតែមាន", "Delete": "លុប", "Remove": "ដកចេញ", "Whole event": "កម្មវិធីទាំងមូល", "Event name": "ឈ្មោះកម្មវិធី", "Khmer name": "ឈ្មោះខ្មែរ", "Family": "ក្រុម", "Priority": "អាទិភាព", "Short description": "ការពិពណ៌នាខ្លី", "Duration": "រយៈពេល", "Team": "ក្រុមការងារ", "Photos delivered": "រូបដែលប្រគល់", "Book ahead": "កក់ជាមុន", "Status": "ស្ថានភាព", "Back to event": "ត្រឡប់ទៅកម្មវិធី", "Also edit": "កែផ្សេងទៀត", "Packages & prices (USD)": "កញ្ចប់ និងតម្លៃ (ដុល្លារ)", "Add a package": "បន្ថែមកញ្ចប់", "Price (USD)": "តម្លៃ (ដុល្លារ)", "Add package": "បន្ថែមកញ្ចប់", "Delete event": "លុបកម្មវិធី", "Create event": "បង្កើតកម្មវិធី", "Cancel": "បោះបង់", "Upload": "បង្ហោះ", "Edit pose": "កែស្ដាយថតរូប", "One-line description": "ការពិពណ៌នាមួយបន្ទាត់", "Who": "អ្នកណា", "Difficulty": "កម្រិតពិបាក", "Steps to direct it": "ជំហានណែនាំ", "What to say to them": "អ្វីដែលត្រូវនិយាយ", "Save pose": "រក្សាទុកស្ដាយថតរូប", "Delete pose": "លុបស្ដាយថតរូប", "Bulk import studio photos": "នាំចូលរូបស្ទូឌីយោច្រើន", "Import": "នាំចូល", "Studio name": "ឈ្មោះស្ទូឌីយោ", "Tips": "គន្លឹះ", "Add references": "បន្ថែមរូបគំរូ", "Home": "ទំព័រដើម", "Events": "កម្មវិធី", "Poses": "ស្ដាយថតរូប", "Inspiration": "គំរូរូបថត", "Collections": "ការប្រមូល", "Skills": "ជំនាញ", "Search": "ស្វែងរក", "Workspace": "កន្លែងធ្វើការ", "Family playbooks": "មគ្គុទ្ទេសក៍តាមក្រុម", "Shoot preparation": "ការរៀបចំថត", "Client Selections": "ការជ្រើសរើសរបស់អតិថិជន", "Settings & Backup": "ការកំណត់ និងការបម្រុងទុក", "Sign out": "ចាកចេញ", "Search events, poses…": "ស្វែងរកកម្មវិធី ស្ដាយថតរូប…", "Skip to content": "រំលងទៅមាតិកា", "Which event are you preparing for?": "តើអ្នកកំពុងរៀបចំសម្រាប់កម្មវិធីអ្វី?", "Find": "ស្វែងរក", "Major events": "កម្មវិធីធំៗ", "All major events": "កម្មវិធីធំៗទាំងអស់", "All event families": "ក្រុមកម្មវិធីទាំងអស់", "Posing": "ការដាក់ស្ដាយថតរូប", "Pose library": "បណ្ណាល័យស្ដាយថតរូប", "Add reference photos": "បន្ថែមរូបគំរូ", "Upload inspiration": "បង្ហោះរូបគំរូ", "Shoots in preparation": "ការថតដែលកំពុងរៀបចំ", "All": "ទាំងអស់", "events": "កម្មវិធី", "major": "ធំ", "moments": "ពេលវេលាសំខាន់", "poses": "ស្ដាយថតរូប", "New event": "កម្មវិធីថ្មី", "All priorities": "គ្រប់កម្រិត", "All families": "គ្រប់ក្រុម", "Family playbook": "មគ្គុទ្ទេសក៍ក្រុម", "Clear": "សម្អាត", "No events match": "រកមិនឃើញកម្មវិធី", "Edit details": "កែព័ត៌មាន", "Stage": "ដំណាក់កាល", "of": "នៃ", "Edit timeline & poses": "កែកាលវិភាគ និងស្ដាយថតរូប", "Edit packages": "កែកញ្ចប់", "Edit notes": "កែកំណត់ចំណាំ", "Must-have poses": "ស្ដាយថតរូបដែលត្រូវតែមាន", "Must-have": "ត្រូវតែមាន", "Timeline of the event": "កាលវិភាគកម្មវិធី", "activities": "សកម្មភាព", "must-have": "ត្រូវតែមាន", "tick them off as you shoot": "គូសធីកពេលថតរួច", "Shots": "រូបត្រូវថត", "Tip": "គន្លឹះ", "until": "ដល់", "Packages for": "កញ្ចប់សម្រាប់", "Prices in USD": "តម្លៃជាដុល្លារ", "Package": "កញ្ចប់", "Coverage": "ការថត", "Delivers": "ប្រគល់ជូន", "Price": "តម្លៃ", "Notes for": "កំណត់ចំណាំសម្រាប់", "From the": "ពីមគ្គុទ្ទេសក៍", "playbook": "", "Edit for all": "កែសម្រាប់ទាំងអស់", "Nothing written for this stage yet": "មិនទាន់មានអត្ថបទសម្រាប់ដំណាក់កាលនេះ", "Write notes": "សរសេរកំណត់ចំណាំ", "No poses yet.": "មិនទាន់មានស្ដាយថតរូប។", "Add poses": "បន្ថែមស្ដាយថតរូប", "No timeline yet.": "មិនទាន់មានកាលវិភាគ។", "Build the timeline": "បង្កើតកាលវិភាគ", "Add a reference": "បន្ថែមរូបគំរូ", "From": "ចាប់ពី", "Book": "កក់", "ahead": "ជាមុន", "Khmer text not written yet; showing English.": "មិនទាន់មានជាភាសាខ្មែរ បង្ហាញជាភាសាអង់គ្លេស។", "Reference photos": "រូបគំរូ", "How to direct it": "របៀបណែនាំ", "Steps": "ជំហាន", "What to say": "អ្វីដែលត្រូវនិយាយ", "Lens, angle & light": "កញ្ចក់ មុំ និងពន្លឺ", "Common mistakes": "កំហុសញឹកញាប់", "Used in": "ប្រើក្នុង", "Needs a reference photo": "ត្រូវការរូបគំរូ", "With photos": "មានរូបថត", "Add pose": "បន្ថែមស្ដាយថតរូប"};
+var STAGE_KM={"first-talk": {"label": "ការនិយាយលើកដំបូង", "short": "និយាយលើកដំបូង", "hint": "របៀបអតិថិជនទាក់ទង ការឆ្លើយតបដំបូង សំណួរដែលត្រូវសួរ"}, "client-needs": {"label": "ស្វែងយល់ពីអតិថិជន", "short": "តម្រូវការអតិថិជន", "hint": "បញ្ជីសំណួរ ពេលវេលាសំខាន់ៗ ភ្ញៀវកិត្តិយស រូបគំរូ"}, "pricing": {"label": "តម្លៃ និងសម្រង់តម្លៃ", "short": "តម្លៃ", "hint": "កញ្ចប់ជាដុល្លារ សេវាបន្ថែម របៀបពន្យល់តម្លៃ"}, "booking": {"label": "ការកក់ និងកាលកំណត់", "short": "ការកក់", "hint": "ប្រាក់កក់ អ្វីដែលរួមបញ្ចូល ថ្ងៃប្រគល់រូប"}, "planning": {"label": "ការរៀបចំផែនការ", "short": "ផែនការ", "hint": "កាលវិភាគ ទីតាំង បញ្ជីរូបត្រូវថត ឧបករណ៍ ក្រុមការងារ"}, "shoot-day": {"label": "ថ្ងៃថត និងការដាក់ស្ដាយថតរូប", "short": "ថ្ងៃថត និងស្ដាយថតរូប", "hint": "កាលវិភាគប្រចាំថ្ងៃ ស្ដាយថតរូបសម្រាប់ពេលនីមួយៗ ការកំណត់កាមេរ៉ា"}, "editing": {"label": "ការកែរូប និងការជ្រើសរើស", "short": "កែរូប", "hint": "ការរើសរូប រចនាប័ទ្ម ចំនួនរូប"}, "delivery": {"label": "ការប្រគល់រូបថត", "short": "ប្រគល់រូប", "hint": "ទម្រង់ឯកសារ វិចិត្រសាល សារ ការគោរពកាលកំណត់"}, "after": {"label": "បន្ទាប់ពីការងារ", "short": "បន្ទាប់ពីការងារ", "hint": "សារអរគុណ ការសុំមតិ កំណត់ចំណាំសម្រាប់លើកក្រោយ"}};
 var FAMILY_KM={"Weddings & ceremonies": "អាពាហ៍ពិពាហ៍ និងពិធីនានា", "Celebrations & parties": "ការអបអរ និងពិធីជប់លៀង", "School & education": "សាលារៀន និងការអប់រំ", "Corporate & business": "ក្រុមហ៊ុន និងអាជីវកម្ម", "Religious & cultural": "សាសនា និងវប្បធម៌", "Sports & outdoor": "កីឡា និងសកម្មភាពក្រៅផ្ទះ", "Portraits & lifestyle": "រូបបុគ្គល និងរបៀបរស់នៅ", "Products & commercial": "ផលិតផល និងពាណិជ្ជកម្ម"};
 var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"ម្តងម្កាល"};
 
@@ -2075,6 +2119,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   }
   function md(src) {
     if (!src) return '';
+    if (typeof marked === 'undefined') return '<p>' + esc(String(src || '')).replace(/\n+/g, '<br>') + '</p>'; // text still shows if the formatting helper did not load
     var html = marked.parse(String(src), { gfm: true, breaks: false });
     html = html.replace(/<blockquote>\s*<p>\[!([A-Z]+)\][ \t]*([^\n<]*)\n?([\s\S]*?)<\/blockquote>/g, function (all, kind, title, rest) {
       if (!CALLOUTS[kind]) return all;
@@ -2314,7 +2359,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
           '<span class="cat-ex">' + esc(f.events.slice(0, 3).map(evName).join(', ')) + '…</span></a>';
       }).join('') + '</div></section>';
     h += '<section class="block"><div class="pose-cta"><div><h2>' + t('Posing') + '</h2><p>' +
-      (km() ? 'កម្មវិធីរបស់អ្នកប្រើប៉ូស ' + D.usedPoses.length + '។ ' + needPhoto + ' មិនទាន់មានរូបគំរូ។' : 'Your events use ' + D.usedPoses.length + ' poses. ' + needPhoto + ' still need a reference photo.') +
+      (km() ? 'កម្មវិធីរបស់អ្នកប្រើស្ដាយថតរូប ' + D.usedPoses.length + '។ ' + needPhoto + ' មិនទាន់មានរូបគំរូ។' : 'Your events use ' + D.usedPoses.length + ' poses. ' + needPhoto + ' still need a reference photo.') +
       '</p></div><div class="btn-row"><a class="btn btn-primary" href="' + href('/poses') + '">' + t('Pose library') + '</a></div></div></section>';
     return h;
   }
@@ -2331,10 +2376,10 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var evs = D.events.filter(function (e) { return (!fam || e.family_id === fam.id) && (!prio || e.priority === prio) && eventMatches(e, text); });
     var link = function (k, v) { var o = { family: q.family, priority: q.priority, q: q.q }; o[k] = v; return href('/events', o); };
     var h = '<div class="page-head"><div><h1>' + t('Events') + '</h1><p class="lede">' +
-      (km() ? 'កម្មវិធី ' + evs.length + (fam ? ' ក្នុង' + esc(famName(fam)) : '') + '។ នីមួយៗណែនាំអ្នកពីសារដំបូងរបស់អតិថិជន រហូតដល់ការប្រគល់រូប ជាមួយប៉ូសសម្រាប់គ្រប់ពេលវេលា។'
+      (km() ? 'កម្មវិធី ' + evs.length + (fam ? ' ក្នុង' + esc(famName(fam)) : '') + '។ នីមួយៗណែនាំអ្នកពីសារដំបូងរបស់អតិថិជន រហូតដល់ការប្រគល់រូប ជាមួយស្ដាយថតរូបសម្រាប់គ្រប់ពេលវេលា។'
         : evs.length + ' event' + (evs.length === 1 ? '' : 's') + (fam ? ' in ' + esc(fam.name) : '') + '. Each one walks you from the first client message to delivery, with posing for every moment.') +
       '</p></div><div class="btn-row"><a class="btn" href="' + href('/families') + '">' + t('Family playbooks') + '</a><a class="btn btn-primary" href="' + href('/events/new', { family: q.family }) + '">+ ' + t('New event') + '</a></div></div>';
-    h += '<form class="filters" data-search="events-filter"><div class="field field-q"><input type="search" name="q" value="' + esc(text) + '" placeholder="' + (km() ? 'ស្វែងរកកម្មវិធី ពេលវេលា ប៉ូស…' : 'Search events, moments, poses… (e.g. hair cutting, graduation)') + '" /></div>' +
+    h += '<form class="filters" data-search="events-filter"><div class="field field-q"><input type="search" name="q" value="' + esc(text) + '" placeholder="' + (km() ? 'ស្វែងរកកម្មវិធី ពេលវេលា ស្ដាយថតរូប…' : 'Search events, moments, poses… (e.g. hair cutting, graduation)') + '" /></div>' +
       '<button class="btn" type="submit">' + t('Search') + '</button>' + (text ? '<a class="btn btn-ghost" href="' + link('q', '') + '">' + t('Clear') + '</a>' : '') + '</form>';
     h += '<div class="chips">' + chip(t('All priorities'), link('priority', ''), !prio) + [1, 2, 3].map(function (p) { return chip(prioLabel(p), link('priority', p), prio === p); }).join('') + '</div>';
     h += '<div class="chips">' + chip(t('All families'), link('family', ''), !fam) + D.families.map(function (f) { return chip(famName(f) + ' · ' + f.events.length, link('family', f.slug), fam && fam.id === f.id); }).join('') + '</div>';
@@ -2360,21 +2405,23 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var idx = STAGES.indexOf(stage), base = '/e/' + e.slug, text = resolved(e, stage.key);
     var prices = e.packages.filter(function (p) { return p.price_usd != null; }).map(function (p) { return p.price_usd; }).sort(function (a, b) { return a - b; });
     var usd = function (n) { return n == null ? '' : '$' + n.toLocaleString('en-US'); };
+    var stGo = function (i, c) { var x = STAGES[i], ar = c === 'prev' ? 'M12 4 6 10l6 6' : 'm8 4 6 6-6 6'; return x ? '<a class="rb rb-' + c + '" href="' + href(base, { stage: x.key }) + '" aria-label="' + esc(sl(x, 'short')) + '" title="' + esc(sl(x, 'short')) + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + ar + '"/></svg></a>' : '<span class="rb off"></span>'; };
     var h = '<nav class="breadcrumbs"><ol><li><a href="' + href('/events') + '">' + t('Events') + '</a></li>' + (e.family ? '<li><a href="' + href('/events', { family: e.family.slug }) + '">' + esc(famName(e.family)) + '</a></li>' : '') + '</ol></nav>';
-    h += '<header class="ev-head"><div class="ev-title"><h1>' + esc(evName(e)) + '</h1>' + (e.khmer_name ? '<p class="ev-khmer">' + esc(evOther(e)) + '</p>' : '') +
-      (e.description ? '<p class="lede">' + esc(P(e, 'description')) + '</p>' : '') + '</div><div class="ev-facts">' + prioBadge(e.priority) +
-      [['duration', 'Duration'], ['team_size', 'Team'], ['typical_photos', 'Photos delivered'], ['book_ahead', 'Book ahead']].map(function (k) {
-        return e[k[0]] ? '<span class="fact"><b>' + esc(T(k[1])) + ':</b> ' + esc(P(e, k[0])) + '</span>' : '';
-      }).join('') +
-      (prices.length ? '<span class="fact">' + t('From') + ' ' + usd(prices[0]) + '</span>' : '') + '<a class="btn btn-sm" href="' + href(base + '/edit') + '">✎ ' + t('Edit details') + '</a>' +
-      (e.blocks.length ? '<a class="btn btn-sm btn-primary ev-shoot" href="' + href(base + '/shoot', { m: 0 }) + '">▶ ' + (km() ? 'ម៉ូដថត' : 'Shoot mode') + '</a>' : '') + '</div></header>';
+    var facts = [['duration', ''], ['team_size', ''], ['typical_photos', ''], ['book_ahead', T('Book ahead')]].map(function (k) { return e[k[0]] ? '<span>' + (k[1] ? esc(k[1]) + ' ' : '') + esc(P(e, k[0])) + '</span>' : ''; }).join('') + (prices.length ? '<span>' + t('From') + ' ' + usd(prices[0]) + '</span>' : '');
+    var cov = evCover(e);
+    h += '<header class="ev-head ev6' + (cov ? ' has-cov' : '') + '">' + (cov ? '<img class="ev6-cov" src="' + img(cov.large_file_id || cov.thumb_file_id, 800) + '" alt="" decoding="async" referrerpolicy="no-referrer" />' : '') +
+      '<div class="ev6-t">' + (e.priority === 1 ? '<span class="ev6-star">★ ' + T('Main event') + '</span>' : '') + '<h1>' + esc(evName(e)) + '</h1>' + (e.khmer_name ? '<p class="ev-khmer">' + esc(evOther(e)) + '</p>' : '') +
+      (e.description ? '<p class="lede">' + esc(P(e, 'description')) + '</p>' : '') + (facts ? '<p class="ev6-facts">' + facts + '</p>' : '') +
+      '<div class="ev6-act">' + (e.blocks.length ? '<a class="btn btn-primary ev-shoot" href="' + href(base + '/shoot', { m: 0 }) + '">▶ ' + (km() ? 'ម៉ូដថត' : 'Shoot mode') + '</a>' : '') +
+      '<a class="btn" href="' + href(base + '/edit') + '">' + t('Edit details') + '</a><!--guide--></div></div></header>';
     h += '<div class="ev-body"><nav class="stage-rail"><ol>' + STAGES.map(function (s, i) {
       return '<li><a href="' + href(base, { stage: s.key }) + '"' + (s.key === stage.key ? ' aria-current="step"' : '') + (s.key === POSING ? ' class="posing"' : '') + '><span class="n">' + (i + 1) + '</span><span>' + esc(sl(s, 'short')) + '</span></a></li>';
-    }).join('') + '</ol></nav><article class="stage-pane"><div class="stage-head"><div><p class="eyebrow" style="margin:0">' + t('Stage') + ' ' + (idx + 1) + ' ' + t('of') + ' ' + STAGES.length + '</p><h2>' + esc(sl(stage, 'label')) + '</h2></div>' +
-      '<div class="btn-row">' +
+    }).join('') + '</ol></nav><article class="stage-pane"><div class="st-bar">' + stGo(idx - 1, 'prev') +
+      '<details class="st-pick"><summary><span class="eyebrow">' + t('Stage') + ' ' + (idx + 1) + ' ' + t('of') + ' ' + STAGES.length + '</span><h2>' + esc(sl(stage, 'label')) + '</h2></summary><ol>' + STAGES.map(function (s, i) { return '<li><a href="' + href(base, { stage: s.key }) + '"' + (s.key === stage.key ? ' aria-current="step"' : '') + '><span>' + (i + 1) + '</span>' + esc(sl(s, 'short')) + '</a></li>'; }).join('') + '</ol></details>' + stGo(idx + 1, 'next') + '</div>' +
+      '<div class="btn-row st-edit">' +
       (stage.key === POSING ? '<a class="btn btn-sm" href="' + href(base + '/timeline') + '">✎ ' + t('Edit timeline & poses') + '</a>' : '') +
       (stage.key === 'pricing' && ROLE() !== 'view' ? '<a class="btn btn-sm" href="' + href(base, { view: 'packages' }) + '">✎ ' + t('Edit packages') + '</a>' : '') +
-      '<a class="btn btn-sm btn-ghost" href="' + href(base + '/notes/' + stage.key) + '">✎ ' + t('Edit notes') + '</a></div></div>';
+      '<a class="btn btn-sm btn-ghost" href="' + href(base + '/notes/' + stage.key) + '">✎ ' + t('Edit notes') + '</a></div>';
 
     if (stage.key === POSING) {
       var tl = timeline(e), uniq = {}, list = [];
@@ -2420,8 +2467,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     } else if (!text.own && stage.key !== POSING && stage.key !== 'pricing') {
       h += '<div class="empty"><h3>' + t('Nothing written for this stage yet') + '</h3><p>' + esc(sl(stage, 'hint')) + '.</p></div>';
     }
-    h += '<nav class="stage-nav">' + (idx > 0 ? '<a class="btn" href="' + href(base, { stage: STAGES[idx - 1].key }) + '">← ' + esc(sl(STAGES[idx - 1], 'short')) + '</a>' : '<span></span>') +
-      (idx < STAGES.length - 1 ? '<a class="btn" href="' + href(base, { stage: STAGES[idx + 1].key }) + '">' + esc(sl(STAGES[idx + 1], 'short')) + ' →</a>' : '') + '</nav></article></div>';
+    h += '</article></div>';
     pendingKey = 'phka-shots:' + e.slug;
     return h;
   }
@@ -2435,7 +2481,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     if (!moments.length) return eventPage(slug, {});
     var i = Math.min(Math.max(0, num(q.m) || 0), moments.length - 1), m = moments[i].b;
     var L = km()
-      ? { exit: 'ចាកចេញ', moment: 'ពេលវេលា', of: 'នៃ', must: 'ត្រូវតែមាន', shots: 'រូបដែលត្រូវថត', poses: 'ប៉ូសសម្រាប់ពេលនេះ', tip: 'គន្លឹះ', done: 'រួចរាល់', undone: 'រួចហើយ ✓', until: 'ដល់', noPose: 'មិនទាន់មានប៉ូសសម្រាប់ពេលនេះ', addRef: 'បន្ថែមរូបគំរូ', end: 'ចប់' }
+      ? { exit: 'ចាកចេញ', moment: 'ពេលវេលា', of: 'នៃ', must: 'ត្រូវតែមាន', shots: 'រូបដែលត្រូវថត', poses: 'ស្ដាយថតរូបសម្រាប់ពេលនេះ', tip: 'គន្លឹះ', done: 'រួចរាល់', undone: 'រួចហើយ ✓', until: 'ដល់', noPose: 'មិនទាន់មានស្ដាយថតរូបសម្រាប់ពេលនេះ', addRef: 'បន្ថែមរូបគំរូ', end: 'ចប់' }
       : { exit: 'Exit', moment: 'Moment', of: 'of', must: 'Must-have', shots: 'Shots to get', poses: 'Poses for this moment', tip: 'Tip', done: 'Mark moment done', undone: 'Done ✓ (tap to undo)', until: 'until', noPose: 'No poses linked to this moment yet.', addRef: 'Add a reference photo', end: 'End' };
     var shotsText = P(m, 'shots');
     var shots = (shotsText.indexOf('\n') >= 0 || shotsText.indexOf(' / ') >= 0 ? shotsText.split(/\n| \/ /) : shotsText.split(/[,;،]\s*/))
@@ -2475,7 +2521,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var evCount = function (p) { var s = {}; p.uses.forEach(function (u) { s[u.event.id] = 1; }); return Object.keys(s).length; };
     var withPhoto = D.usedPoses.filter(function (p) { return p.images.length; }).length;
     return '<div class="page-head"><div><h1>' + t('Pose library') + '</h1><p class="lede">' +
-      (km() ? 'ប៉ូស ' + D.usedPoses.length + ' ប្រើក្នុងកម្មវិធីរបស់អ្នក · ' + withPhoto + ' មានរូបគំរូ។' : D.usedPoses.length + ' poses used across your events · ' + withPhoto + ' with a reference photo.') + '</p></div></div>' +
+      (km() ? 'ស្ដាយថតរូប ' + D.usedPoses.length + ' ប្រើក្នុងកម្មវិធីរបស់អ្នក · ' + withPhoto + ' មានរូបគំរូ។' : D.usedPoses.length + ' poses used across your events · ' + withPhoto + ' with a reference photo.') + '</p></div></div>' +
       '<form class="filters" data-search="poses-filter"><div class="field field-q"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + t('Search poses (e.g. seated, family, silhouette)') + '" /></div><button class="btn" type="submit">' + t('Search') + '</button></form>' +
       '<div class="chips">' + chip(t('All'), link('show', ''), !show) + chip(t('Needs a reference photo'), link('show', 'needs-photo'), show === 'needs-photo') + chip(t('With photos'), link('show', 'has-photo'), show === 'has-photo') + '</div>' +
       '<div class="chips">' + chip(t('All families'), link('family', ''), !fam) + D.families.map(function (f) { return chip(famName(f), link('family', f.slug), fam && fam.id === f.id); }).join('') + '</div>' +
@@ -2584,15 +2630,15 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'Favourites': 'ចូលចិត្ត', 'Favourite': 'ចូលចិត្ត', 'Title': 'ចំណងជើង', 'Notes': 'កំណត់ចំណាំ', 'Tags': 'ស្លាក',
     'Category': 'ប្រភេទ', 'Angle': 'មុំ', 'Mood': 'អារម្មណ៍', 'Creator': 'អ្នកថត', 'Link': 'តំណ', 'Photo': 'រូបថត',
     'Upload photos': 'បង្ហោះរូបថត', 'Take or choose photos': 'ថត ឬជ្រើសរូបថត', 'Choose from Inspiration': 'ជ្រើសពីគំរូរូបថត',
-    'Add to collection': 'បន្ថែមទៅការប្រមូល', 'In collections': 'នៅក្នុងការប្រមូល', 'Reference for poses': 'រូបគំរូសម្រាប់ប៉ូស',
-    'Use for a pose': 'ប្រើសម្រាប់ប៉ូស', 'Kind': 'ប្រភេទ', 'Shoot date': 'ថ្ងៃថត', 'Create': 'បង្កើត', 'Done': 'រួចរាល់',
+    'Add to collection': 'បន្ថែមទៅការប្រមូល', 'In collections': 'នៅក្នុងការប្រមូល', 'Reference for poses': 'រូបគំរូសម្រាប់ស្ដាយថតរូប',
+    'Use for a pose': 'ប្រើសម្រាប់ស្ដាយថតរូប', 'Kind': 'ប្រភេទ', 'Shoot date': 'ថ្ងៃថត', 'Create': 'បង្កើត', 'Done': 'រួចរាល់',
     'Delete collection': 'លុបការប្រមូល', 'Show more': 'បង្ហាញបន្ថែម', 'photos': 'រូប', 'Tap photos to add or remove them.': 'ចុចលើរូបដើម្បីបន្ថែម ឬដកចេញ។',
     'Notes for this event': 'កំណត់ចំណាំសម្រាប់កម្មវិធីនេះ', 'How it combines with the family playbook': 'របៀបបញ្ចូលជាមួយមគ្គុទ្ទេសក៍ក្រុម',
     'Show my notes first, then the family playbook': 'បង្ហាញកំណត់ចំណាំខ្ញុំមុន បន្ទាប់មកមគ្គុទ្ទេសក៍ក្រុម', 'Show only my notes for this stage': 'បង្ហាញតែកំណត់ចំណាំខ្ញុំសម្រាប់ដំណាក់កាលនេះ',
     'Family playbook for this stage': 'មគ្គុទ្ទេសក៍ក្រុមសម្រាប់ដំណាក់កាលនេះ', 'Move up': 'ឡើងលើ', 'Move down': 'ចុះក្រោម',
-    'Add an activity': 'បន្ថែមសកម្មភាព', 'Poses at this moment': 'ប៉ូសនៅពេលនេះ', 'Pick or type a pose': 'ជ្រើស ឬវាយឈ្មោះប៉ូស',
+    'Add an activity': 'បន្ថែមសកម្មភាព', 'Poses at this moment': 'ស្ដាយថតរូបនៅពេលនេះ', 'Pick or type a pose': 'ជ្រើស ឬវាយឈ្មោះស្ដាយថតរូប',
     'English': 'អង់គ្លេស', 'You are editing the Khmer text.': 'អ្នកកំពុងកែអត្ថបទខ្មែរ។', 'You are editing the English text.': 'អ្នកកំពុងកែអត្ថបទអង់គ្លេស។',
-    'Switch language at the top to edit the other one.': 'ប្ដូរភាសានៅខាងលើ ដើម្បីកែភាសាមួយទៀត។', 'Whole event poses': 'ប៉ូសសម្រាប់កម្មវិធីទាំងមូល',
+    'Switch language at the top to edit the other one.': 'ប្ដូរភាសានៅខាងលើ ដើម្បីកែភាសាមួយទៀត។', 'Whole event poses': 'ស្ដាយថតរូបសម្រាប់កម្មវិធីទាំងមូល',
     'No photos yet.': 'មិនទាន់មានរូបថត។', 'Lens, angle & light (how to shoot it)': 'កញ្ចក់ មុំ និងពន្លឺ', 'Common mistakes to avoid': 'កំហុសដែលត្រូវជៀសវាង',
     'Uncategorised': 'គ្មានប្រភេទ', 'Not on a day': 'មិនមែនក្នុងថ្ងៃណាមួយ', 'Active': 'សកម្ម', 'Archived (hidden)': 'ទុកក្នុងបណ្ណសារ (លាក់)',
     'Collection': 'ការប្រមូល', 'New collection name': 'ឈ្មោះការប្រមូលថ្មី', 'Open': 'បើក', 'Remove from this collection': 'ដកចេញពីការប្រមូលនេះ'
@@ -2727,9 +2773,9 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       im.src = url;
     });
   }
-  // the photo exactly as taken (JPEG under 40 MB); other files are converted at full size, top quality
+  // the photo exactly as taken (JPEG under 34 MB); other files are converted at full size, top quality
   function original(file) {
-    if (!/jpe?g$/i.test(file.type || file.name) || file.size > 40e6) return resize(file, 12000, 0.95);
+    if (!/jpe?g$/i.test(file.type || file.name) || file.size > 34e6) return resize(file, 12000, 0.92);
     return new Promise(function (res, rej) {
       var url = URL.createObjectURL(file), im = new Image();
       im.onload = function () {
@@ -2751,8 +2797,14 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       var f = files[i++], id = uuid(), large;
       status(T('Uploading') + ' ' + i + ' / ' + files.length + '…');
       // size by place: pose library small and fast, portfolio web size, client photos full quality
-      return (opt.__orig ? original(f) : resize(f, opt.__large || 2000, opt.__q || 0.85)).then(function (l) { large = l; return resize(f, opt.__thumb || 600, 0.8); })
-        .then(function (th) { return call('uploadPhoto', { id: id, large: large.b64, thumb: th.b64 }); })
+      // client photos are saved three times: small for the grid, about 2000 px for the screen, and the untouched original
+      var full = null, small;
+      return resize(f, opt.__large || 2000, opt.__q || 0.85).then(function (l) { large = l; return resize(f, opt.__thumb || (opt.__orig ? 520 : 600), 0.78); })
+        .then(function (th) { small = th; return opt.__orig ? original(f) : null; })
+        .then(function (o) { full = o; return call('uploadPhoto', { id: id, large: large.b64, thumb: small.b64, full: full ? full.b64 : '' }); })
+        .then(function (ids) { // an older script does not know the original yet: then keep it as the large file, so quality is never lost
+          return !full || ids.full_file_id ? ids : call('uploadPhoto', { id: id, large: full.b64, thumb: small.b64 });
+        })
         .then(function (ids) {
           var row = Object.assign({ id: id, title: (f.name || '').replace(/\.[^.]+$/, ''), file_ext: 'jpg', width: large.w, height: large.h,
             orientation: large.w > large.h ? 'landscape' : large.w < large.h ? 'portrait' : 'square', status: 'active', favourite: 0,
@@ -3159,7 +3211,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   var LOOK_NAMES = { clean: 'Clean & bright', natural: 'Natural', film: 'Film', golden: 'Golden' };
   Object.assign(KM2, {
     'not fixed yet': 'មិនទាន់កំណត់', 'How long': 'រយៈពេល', 'Look': 'ពណ៌រូបថត', 'Posing style': 'រចនាប័ទ្មតាំងខ្លួន', 'What matters most': 'អ្វីសំខាន់បំផុត', 'Feeling': 'អារម្មណ៍',
-    'Their links': 'តំណរបស់គេ', 'Payment question': 'សំណួរបង់ប្រាក់', 'Poses they picked': 'ប៉ូសដែលគេជ្រើស', 'Their photo': 'រូបរបស់គេ', 'Help me choose': 'ជួយខ្ញុំជ្រើស', 'Custom quote': 'តម្លៃផ្ទាល់ខ្លួន',
+    'Their links': 'តំណរបស់គេ', 'Payment question': 'សំណួរបង់ប្រាក់', 'Poses they picked': 'ស្ដាយថតរូបដែលគេជ្រើស', 'Their photo': 'រូបរបស់គេ', 'Help me choose': 'ជួយខ្ញុំជ្រើស', 'Custom quote': 'តម្លៃផ្ទាល់ខ្លួន',
     'Clean & bright': 'ភ្លឺស្អាត', 'Natural': 'ធម្មជាតិ', 'Film': 'បែបហ្វីល', 'Golden': 'ពណ៌មាស'
   });
   Object.assign(KM2, {
@@ -3261,7 +3313,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'Bookings': 'ការកក់', 'Taking new bookings': 'កំពុងទទួលការកក់ថ្មី', 'Reply time shown to clients': 'ពេលឆ្លើយតបដែលបង្ហាញអតិថិជន', 'Hours. Used in the booking page words.': 'ម៉ោង។ ប្រើក្នុងពាក្យនៅលើទំព័រកក់។',
     'Preview the paused page': 'មើលទំព័រផ្អាក', 'When off, the portfolio page and its menu link are hidden.': 'ពេលបិទ ទំព័រស្នាដៃ និងតំណម៉ឺនុយត្រូវលាក់។',
     'Your data': 'ទិន្នន័យរបស់អ្នក', 'Where it is kept': 'កន្លែងរក្សាទុក', 'Your own Google Sheet and Drive · free': 'Google Sheet និង Drive ផ្ទាល់ខ្លួន · ឥតគិតថ្លៃ',
-    'Download everything': 'ទាញយកទាំងអស់', 'A copy of events, poses, clients and packages': 'ច្បាប់ចម្លងកម្មវិធី ប៉ូស អតិថិជន និងកញ្ចប់', 'Open': 'បើក', 'Download': 'ទាញយក'
+    'Download everything': 'ទាញយកទាំងអស់', 'A copy of events, poses, clients and packages': 'ច្បាប់ចម្លងកម្មវិធី ស្ដាយថតរូប អតិថិជន និងកញ្ចប់', 'Open': 'បើក', 'Download': 'ទាញយក'
   });
   Object.assign(KM2, {
     'Settings': 'ការកំណត់', 'Turn parts of Phka Frame on or off, and change the words on your booking page.': 'បើក ឬបិទផ្នែកនានារបស់ Phka Frame និងប្ដូរពាក្យនៅលើទំព័រកក់ការថត។',
@@ -3754,19 +3806,19 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   // - each event is a hub: Flow · Poses · Photos, and anything can be added to an event
   // ======================================================================
   Object.assign(KM, {
-    'Today': 'ថ្ងៃនេះ', 'Photos': 'រូបថត', 'Clients': 'អតិថិជន', 'Poses': 'ប៉ូស', 'Events': 'កម្មវិធី'
+    'Today': 'ថ្ងៃនេះ', 'Photos': 'រូបថត', 'Clients': 'អតិថិជន', 'Poses': 'ស្ដាយថតរូប', 'Events': 'កម្មវិធី'
   });
   Object.assign(KM2, {
     'Flow': 'ដំណើរការ', 'Library': 'បណ្ណាល័យ', 'Sets': 'សំណុំរូប', 'Requests': 'សំណើ', 'Jobs': 'ការងារ',
-    'Photos for this event': 'រូបសម្រាប់កម្មវិធីនេះ', 'Your board': 'ផ្ទាំងរបស់អ្នក', 'From this event\'s poses': 'ពីប៉ូសនៃកម្មវិធីនេះ',
+    'Photos for this event': 'រូបសម្រាប់កម្មវិធីនេះ', 'Your board': 'ផ្ទាំងរបស់អ្នក', 'From this event\'s poses': 'ពីស្ដាយថតរូបនៃកម្មវិធីនេះ',
     'Upload to this event': 'ផ្ទុករូបចូលកម្មវិធីនេះ', 'Choose from my photos': 'ជ្រើសពីរូបរបស់ខ្ញុំ', 'No photos on this board yet.': 'មិនទាន់មានរូបក្នុងផ្ទាំងនេះ។',
     'Add to an event': 'បន្ថែមទៅកម្មវិធី', 'Add': 'បន្ថែម', 'In events': 'នៅក្នុងកម្មវិធី', 'Pick an event': 'ជ្រើសកម្មវិធី',
-    'Pose group': 'ក្រុមប៉ូស', 'All poses': 'ប៉ូសទាំងអស់', 'Any event': 'គ្រប់កម្មវិធី', 'Not in an event yet': 'មិនទាន់នៅក្នុងកម្មវិធី',
+    'Pose group': 'ក្រុមស្ដាយថតរូប', 'All poses': 'ស្ដាយថតរូបទាំងអស់', 'Any event': 'គ្រប់កម្មវិធី', 'Not in an event yet': 'មិនទាន់នៅក្នុងកម្មវិធី',
     'Needs a photo': 'ត្រូវការរូប', 'This week': 'សប្ដាហ៍នេះ', 'Shoots in the next 7 days': 'ការថតក្នុង ៧ ថ្ងៃខាងមុខ', 'New requests': 'សំណើថ្មី',
     'Photos due': 'រូបត្រូវប្រគល់', 'Late': 'យឺត', 'Nothing booked this week.': 'មិនមានការថតសប្ដាហ៍នេះ។', 'Open Clients': 'បើកអតិថិជន',
     'Unsorted': 'មិនទាន់ចាត់', 'Favourites': 'ចូលចិត្ត', 'All photos': 'រូបទាំងអស់', 'Search photos': 'ស្វែងរករូប',
     'Tap photos to add or remove them.': 'ចុចលើរូបដើម្បីបន្ថែម ឬដកចេញ។', 'Done': 'រួចរាល់', 'Moment': 'ពេលវេលា', 'Any moment': 'គ្រប់ពេលវេលា',
-    'Added to': 'បានបន្ថែមទៅ', 'Use for a pose': 'ប្រើសម្រាប់ប៉ូស', 'moments': 'ពេលវេលា'
+    'Added to': 'បានបន្ថែមទៅ', 'Use for a pose': 'ប្រើសម្រាប់ស្ដាយថតរូប', 'moments': 'ពេលវេលា'
   });
   FEATURES.length = 0; FEATURES.push(['poses', 'Poses'], ['photos', 'Photos'], ['clients', 'Clients']);
   SET_DEFAULT.nav_photos = '1'; SET_DEFAULT.nav_clients = '1';
@@ -3903,8 +3955,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   Object.assign(KM2, {
     'Good morning': 'អរុណសួស្ដី', 'Good afternoon': 'ទិវាសួស្ដី', 'Good evening': 'សាយណ្ហសួស្ដី', 'First day': 'ថ្ងៃដំបូង', 'Set up your studio': 'រៀបចំស្ទូឌីយោរបស់អ្នក', 'of': 'នៃ',
     'Add your first event type': 'បន្ថែមប្រភេទកម្មវិធីដំបូង', 'e.g. Graduation, Khmer Wedding. Start from a ready list or your own.': 'ឧ. បញ្ចប់ការសិក្សា មង្គលការខ្មែរ។ ចាប់ផ្ដើមពីបញ្ជីដែលមានស្រាប់ ឬរបស់អ្នកផ្ទាល់។',
-    'New event': 'កម្មវិធីថ្មី', 'Add poses with your own photo': 'បន្ថែមប៉ូសជាមួយរូបផ្ទាល់ខ្លួន', 'Only poses with your photo can be shown to clients.': 'មានតែប៉ូសដែលមានរូបរបស់អ្នកទេ ដែលអាចបង្ហាញអតិថិជន។',
-    'Open Poses': 'បើកប៉ូស', 'Set packages for that event': 'កំណត់កញ្ចប់សម្រាប់កម្មវិធីនោះ', 'Three is enough. Prices stay hidden until you type them.': 'បីគឺគ្រប់គ្រាន់។ តម្លៃនៅលាក់រហូតដល់អ្នកវាយបញ្ចូល។',
+    'New event': 'កម្មវិធីថ្មី', 'Add poses with your own photo': 'បន្ថែមស្ដាយថតរូបជាមួយរូបផ្ទាល់ខ្លួន', 'Only poses with your photo can be shown to clients.': 'មានតែស្ដាយថតរូបដែលមានរូបរបស់អ្នកទេ ដែលអាចបង្ហាញអតិថិជន។',
+    'Open Poses': 'បើកស្ដាយថតរូប', 'Set packages for that event': 'កំណត់កញ្ចប់សម្រាប់កម្មវិធីនោះ', 'Three is enough. Prices stay hidden until you type them.': 'បីគឺគ្រប់គ្រាន់។ តម្លៃនៅលាក់រហូតដល់អ្នកវាយបញ្ចូល។',
     'Set packages': 'កំណត់កញ្ចប់', 'Choose your booking photo and four looks': 'ជ្រើសរូបទំព័រកក់ និងស្ទីលទាំងបួន', 'What clients see first.': 'អ្វីដែលអតិថិជនឃើញមុនគេ។', 'Open Share': 'បើកការចែករំលែក',
     'Share your booking page': 'ចែករំលែកទំព័រកក់របស់អ្នក', 'Telegram, Facebook or a QR code.': 'Telegram, Facebook ឬកូដ QR។', 'Copy link': 'ចម្លងតំណ', 'Link copied': 'បានចម្លងតំណ', 'QR code': 'កូដ QR',
     'No shoots yet': 'មិនទាន់មានការថត', 'Add an event': 'បន្ថែមកម្មវិធី', 'No requests yet': 'មិនទាន់មានសំណើ', 'Share booking page': 'ចែករំលែកទំព័រកក់', 'No photos yet': 'មិនទាន់មានរូប', 'Upload photos': 'បញ្ចូលរូប',
@@ -3977,7 +4029,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       return '<a class="grp-tile' + (grp === g[0] ? ' on' : '') + '" href="' + link('g', grp === g[0] ? '' : g[0]) + '">' + (cover ? '<img src="' + thumb(cover, 500) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '<span class="grp-empty"></span>') +
         '<span class="grp-name">' + esc(groupName(g[0])) + '</span><span class="grp-n">' + ps.length + '</span></a>';
     }).join('');
-    return '<div class="page-head"><div><h1>' + t('Poses') + '</h1><p class="lede">' + base.length + ' ' + (km() ? 'ប៉ូសក្នុងកម្មវិធីរបស់អ្នក' : 'poses in your events') + ' · ' + withPhoto + ' ' + (km() ? 'មានរូបគំរូ' : 'with a reference photo') + ' · <a href="' + href('/poses', { view: 'list' }) + '">' + (km() ? 'មើលប៉ូសទាំងអស់ ' : 'See all ') + D.poses.length + ' →</a>' + '</p></div></div>' +
+    return '<div class="page-head"><div><h1>' + t('Poses') + '</h1><p class="lede">' + base.length + ' ' + (km() ? 'ស្ដាយថតរូបក្នុងកម្មវិធីរបស់អ្នក' : 'poses in your events') + ' · ' + withPhoto + ' ' + (km() ? 'មានរូបគំរូ' : 'with a reference photo') + ' · <a href="' + href('/poses', { view: 'list' }) + '">' + (km() ? 'មើលស្ដាយថតរូបទាំងអស់ ' : 'See all ') + D.poses.length + ' →</a>' + '</p></div></div>' +
       '<div class="grp-grid">' + tiles + '</div>' +
       '<form class="filters" data-search="poses2"><input type="hidden" name="g" value="' + esc(grp) + '" /><div class="field field-q"><input type="search" name="q" value="' + esc(q.q || '') + '" placeholder="' + t('Search poses (e.g. seated, family, silhouette)') + '" /></div>' +
       '<div class="field"><select name="ev" aria-label="' + T('Events') + '">' + eventOptions(q.ev || '', T('Any event')) + '</select></div><button class="btn" type="submit">' + t('Search') + '</button></form>' +
@@ -4157,7 +4209,19 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   function addonList() { return (D.addons || []).slice().sort(function (a, b) { return (num(a.sort) || 0) - (num(b.sort) || 0); }); }
   function videoOn() { return getSet('video_on') === '1'; }
   function svcName(s) { return km() ? s[2] : s[1]; }
-  function pkName(p) { return (km() && p.name_km) || p.name || ''; }
+  // Package text in Khmer: names stay as typed; ready-made lines and values like "4 hours" are translated by the page.
+  var PK_KM = { 'for a short, simple day.': 'សម្រាប់ថ្ងៃខ្លី និងសាមញ្ញ។', 'the full story of your day.': 'រឿងរ៉ាវពេញលេញនៃថ្ងៃរបស់អ្នក។', 'every moment, with a printed album.': 'គ្រប់ពេលវេលា ជាមួយអាល់ប៊ុមបោះពុម្ព។', 'coverage': 'រយៈពេលថត', 'photographers': 'អ្នកថតរូប', 'edited photos': 'រូបកែរួច', 'sneak peek': 'រូបមើលមុន', 'full delivery': 'ប្រគល់ពេញ', 'all original photos': 'រូបដើមទាំងអស់', 'online gallery': 'វិចិត្រសាលអនឡាញ', 'prints & album': 'រូបបោះពុម្ព និងអាល់ប៊ុម', 'equipment': 'ឧបករណ៍', 'a short film of the best moments.': 'ខ្សែភាពយន្តខ្លីនៃពេលល្អបំផុត។', 'your story in a few minutes, plus clips to share.': 'រឿងរបស់អ្នកក្នុងប៉ុន្មាននាទី និងឃ្លីបសម្រាប់ចែករំលែក។', 'the whole day on film, from the air too.': 'ថ្ងៃទាំងមូលជាវីដេអូ រួមទាំងពីលើអាកាស។', 'videographers': 'អ្នកថតវីដេអូ', 'highlight film': 'វីដេអូសង្ខេប', 'short clips for social': 'ឃ្លីបខ្លីសម្រាប់បណ្ដាញសង្គម', 'full ceremony video': 'វីដេអូពិធីពេញ', 'drone shots': 'ការថតដោយដ្រូន', 'delivery': 'ការប្រគល់', 'raw footage': 'វីដេអូដើម', 'photos and a short highlight film.': 'រូបថត និងវីដេអូសង្ខេបខ្លី។', 'the full story in photos and film.': 'រឿងពេញលេញជារូបថត និងវីដេអូ។', 'everything, with an album and drone.': 'គ្រប់យ៉ាង ជាមួយអាល់ប៊ុម និងដ្រូន។', 'extra hour': 'ម៉ោងបន្ថែម', 'extra photographer': 'អ្នកថតរូបបន្ថែម', 'rush delivery (3 days)': 'ប្រគល់ប្រញាប់ (៣ ថ្ងៃ)', 'printed album': 'អាល់ប៊ុមបោះពុម្ព', 'drone': 'ដ្រូន', 'full day': 'ពេញមួយថ្ងៃ', 'half day': 'កន្លះថ្ងៃ', 'camera kit': 'ឈុតកាមេរ៉ា', 'yes': 'មាន', 'no': 'គ្មាន', 'unlimited': 'មិនកំណត់' };
+  function pkKm(s) {
+    s = String(s == null ? '' : s).trim(); if (!km() || !/[a-z]/i.test(s) || /[\u1780-\u17ff]/.test(s)) return s;
+    if (PK_KM[s.toLowerCase()]) return PK_KM[s.toLowerCase()];
+    var o = s, n = '(\\d+(?:\\s?[-–]\\s?\\d+)?\\+?)';
+    [[n + '[- ]page album', 'អាល់ប៊ុម $1 ទំព័រ'], [n + ' (?:edited )?(?:photos?|pictures?)', '$1 រូប'], [n + ' prints?', 'បោះពុម្ព $1 រូប'], [n + '(?: short)? clips?', 'ឃ្លីប $1'], [n + ' albums?', 'អាល់ប៊ុម $1'], [n + ' photographers?', 'អ្នកថតរូប $1 នាក់'], [n + ' videographers?', 'អ្នកថតវីដេអូ $1 នាក់'],
+      ['same day', 'ក្នុងថ្ងៃតែមួយ'], ['full day', 'ពេញមួយថ្ងៃ'], ['half day', 'កន្លះថ្ងៃ'], [n + ' minutes?', '$1 នាទី'], [n + ' hours?', '$1 ម៉ោង'], [n + ' days?', '$1 ថ្ងៃ'], [n + ' weeks?', '$1 សប្ដាហ៍'], [n + ' months?', '$1 ខែ'], [n + ' years?', '$1 ឆ្នាំ'],
+      ['assistants?', 'ជំនួយការ'], ['light(?:ing|s)?', 'ភ្លើងបំភ្លឺ'], ['drone', 'ដ្រូន'], ['album', 'អាល់ប៊ុម'], ['camera', 'កាមេរ៉ា'], ['(?:with)?in', 'ក្នុង'], ['and', 'និង'], ['&', 'និង']
+    ].forEach(function (r) { o = o.replace(new RegExp(r[0] === '&' ? '&' : '(?:^|\\b)' + r[0] + '(?![a-z])', 'gi'), r[1]); });
+    return /[a-z]/i.test(o) ? s : o; // never half and half
+  }
+  function pkName(p) { return p.name || ''; } // package names stay the same in both languages
   function priceText(p) { return p.price_usd == null || p.price_usd === '' ? T('Price on request') : '$' + Number(p.price_usd).toLocaleString('en-US'); }
   function now() { return new Date().toISOString(); }
   function svcLabel(sv) { var x = SERVICES.filter(function (s) { return s[0] === (sv || 'photo'); })[0]; return x ? svcName(x) : sv; }
@@ -4230,7 +4294,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       (i < n - 1 ? '<button type="button" class="btn btn-sm btn-ghost" data-pk="right" data-id="' + esc(p.id) + '">' + T('Move right') + ' →</button>' : '') +
       (n < 3 ? '<button type="button" class="btn btn-sm btn-ghost" data-pk="dup" data-id="' + esc(p.id) + '">' + T('Duplicate') + '</button>' : '') +
       '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-pk="del" data-id="' + esc(p.id) + '">' + T('Delete package') + '</button></div></details></div>' +
-      cell('packages', p.id, 'name', p.name, { cls: 'pk-name', ph: 'Name', label: T('Package name') }) + cell('packages', p.id, 'name_km', p.name_km, { cls: 'pk-name-km km', ph: 'ឈ្មោះ', label: T('Name in Khmer') }) +
+      cell('packages', p.id, 'name', p.name, { cls: 'pk-name', ph: 'Name', label: T('Package name') }) +
       '<div class="pk-price"><span>$</span>' + cell('packages', p.id, 'price_usd', p.price_usd == null ? '' : p.price_usd, { num: 1, ph: '[PRICE]', label: T('Price in USD') }) + '</div>' +
       sw('packages', p.id, 'on_booking', num(p.on_booking), T('On booking page')) + '</div>';
   }
@@ -4273,7 +4337,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var narrow = '<div class="pk-layout pk-narrow">' + pks.map(function (p, i) {
       return '<details class="pk-card"' + (i === 0 ? ' open' : '') + ' name="pk-acc"><summary><span class="pk-num">' + (i + 1) + '</span><b>' + esc(pkName(p) || T('Package')) + '</b><span class="pk-sum-price">' + esc(priceText(p)) + '</span></summary>' +
         pkHead(p, i, n, s, 'n') + cell('packages', p.id, 'desc', p.desc, { area: 1, ph: T('One short line'), label: T('Short line') }) + cell('packages', p.id, 'desc_km', p.desc_km, { area: 1, cls: 'km', ph: 'ខ្មែរ', label: T('Short line in Khmer') }) +
-        '<dl class="pk-rows">' + feats.map(function (f) { return '<div><dt>' + esc((km() && f.feature_km) || f.feature) + '</dt><dd>' + cell('package_features', f.id, 'v' + (i + 1), f['v' + (i + 1)], { ph: DASH, label: f.feature }) + '</dd></div>'; }).join('') + '</dl></details>';
+        '<dl class="pk-rows">' + feats.map(function (f) { return '<div><dt>' + esc((km() && f.feature_km) || pkKm(f.feature)) + '</dt><dd>' + cell('package_features', f.id, 'v' + (i + 1), f['v' + (i + 1)], { ph: DASH, label: f.feature }) + '</dd></div>'; }).join('') + '</dl></details>';
     }).join('') + '<p class="small muted">' + T('Row names are edited on a bigger screen.') + '</p></div>';
     h += '<form class="pk-form" data-act="pk-save" data-event="' + esc(e.id) + '">' + wide + narrow +
       '<div class="btn-row pk-actions"><button type="button" class="btn btn-sm" data-pk="row-add" data-svc="' + s + '">+ ' + T('Add a row') + '</button><span class="small muted">' + T('e.g. makeup, travel, extra outfit') + '</span></div>' +
@@ -4353,8 +4417,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
       out += '<h3 class="pk-sum-h">' + esc(svcName(s)) + '</h3><div class="pk-cards">' + pks.map(function (p) {
         var i = num(p.tier) || 1;
         return '<div class="pk-c' + (num(p.recommended) ? ' is-rec' : '') + (num(p.on_booking) ? '' : ' is-hidden') + '">' + (num(p.recommended) ? '<span class="pk-badge">' + T('Recommended') + '</span>' : '') +
-          '<b class="pk-c-name">' + esc(pkName(p)) + '</b><span class="pk-c-price">' + esc(priceText(p)) + '</span>' + (P(p, 'desc') ? '<p class="small muted">' + esc(P(p, 'desc')) + '</p>' : '') +
-          '<ul>' + keys.map(function (f) { var v = f['v' + i]; return v && v !== DASH ? '<li><span>' + esc((km() && f.feature_km) || f.feature) + '</span><b>' + esc(v) + '</b></li>' : ''; }).join('') + '</ul>' +
+          '<b class="pk-c-name">' + esc(pkName(p)) + '</b><span class="pk-c-price">' + esc(priceText(p)) + '</span>' + (P(p, 'desc') ? '<p class="small muted">' + esc(pkKm(P(p, 'desc'))) + '</p>' : '') +
+          '<ul>' + keys.map(function (f) { var v = f['v' + i]; return v && v !== DASH ? '<li><span>' + esc((km() && f.feature_km) || pkKm(f.feature)) + '</span><b>' + esc(pkKm(v)) + '</b></li>' : ''; }).join('') + '</ul>' +
           (num(p.on_booking) ? '' : '<p class="small muted">' + T('Hidden from booking page') + '</p>') + '</div>';
       }).join('') + '</div>';
     });
@@ -4364,7 +4428,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'Packages': 'កញ្ចប់', 'Packages for this event': 'កញ្ចប់សម្រាប់កម្មវិធីនេះ', 'Clients compare them on the booking page. Tap any box to edit.': 'អតិថិជនប្រៀបធៀបវានៅលើទំព័រកក់។ ចុចលើប្រអប់ណាមួយដើម្បីកែ។',
     'off': 'បិទ', 'package': 'កញ្ចប់', 'packages': 'កញ្ចប់', 'Copy from another event': 'ចម្លងពីកម្មវិធីផ្សេង', 'Copy': 'ចម្លង', 'This replaces all packages on this event.': 'វានឹងជំនួសកញ្ចប់ទាំងអស់នៅលើកម្មវិធីនេះ។',
     'Add package': 'បន្ថែមកញ្ចប់', 'Video packages show to clients once Video is on in Settings.': 'កញ្ចប់វីដេអូបង្ហាញដល់អតិថិជន នៅពេលបើកវីដេអូក្នុងការកំណត់។',
-    'Start with Silver, Gold, Platinum': 'ចាប់ផ្ដើមជាមួយ ប្រាក់ មាស ផ្លាទីន', 'The example has no prices. Prices stay hidden until you type them.': 'ឧទាហរណ៍មិនមានតម្លៃទេ។ តម្លៃនៅលាក់រហូតដល់អ្នកវាយបញ្ចូល។',
+    'Start with Silver, Gold, Platinum': 'ចាប់ផ្ដើមជាមួយ Silver, Gold, Platinum', 'The example has no prices. Prices stay hidden until you type them.': 'ឧទាហរណ៍មិនមានតម្លៃទេ។ តម្លៃនៅលាក់រហូតដល់អ្នកវាយបញ្ចូល។',
     'Package': 'កញ្ចប់', 'Tap a name or price to edit': 'ចុចលើឈ្មោះ ឬតម្លៃដើម្បីកែ', 'Short line': 'ពាក្យខ្លី', 'One short line': 'មួយបន្ទាត់ខ្លី', 'Short line in Khmer': 'ពាក្យខ្លីជាខ្មែរ',
     'Recommended': 'ណែនាំ', 'More': 'បន្ថែម', 'Move left': 'ទៅឆ្វេង', 'Move right': 'ទៅស្ដាំ', 'Duplicate': 'ចម្លង', 'Delete package': 'លុបកញ្ចប់', 'Package name': 'ឈ្មោះកញ្ចប់', 'Name in Khmer': 'ឈ្មោះជាខ្មែរ',
     'Price in USD': 'តម្លៃជាដុល្លារ', 'On booking page': 'នៅលើទំព័រកក់', 'Row name': 'ឈ្មោះជួរ', 'Row name in Khmer': 'ឈ្មោះជួរជាខ្មែរ', 'Shown on the package card': 'បង្ហាញនៅលើកាតកញ្ចប់', 'On card': 'នៅលើកាត',
@@ -4728,7 +4792,7 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     'Only your own photos. Inspiration photos can never go public.': 'មានតែរូបរបស់អ្នកផ្ទាល់។ រូបគំនិតពីគេមិនអាចដាក់សាធារណៈបានទេ។',
     'Choose': 'ជ្រើស', 'change': 'ប្ដូរ', 'On your booking page': 'នៅលើទំព័រកក់របស់អ្នក', 'Your four looks': 'ស្ទីលទាំងបួនរបស់អ្នក',
     'One photo, edited by you four ways. Shown to clients only when all four are chosen.': 'រូបមួយ ដែលអ្នកកែបួនបែប។ បង្ហាញដល់អតិថិជន តែពេលជ្រើសគ្រប់ទាំងបួន។',
-    'poses clients can pick': 'ប៉ូសដែលអតិថិជនអាចជ្រើស', 'only poses with your own photo': 'តែប៉ូសដែលមានរូបរបស់អ្នក', 'One gallery': 'វិចិត្រសាលតែមួយ', 'of your photos': 'រូបរបស់អ្នក',
+    'poses clients can pick': 'ស្ដាយថតរូបដែលអតិថិជនអាចជ្រើស', 'only poses with your own photo': 'តែស្ដាយថតរូបដែលមានរូបរបស់អ្នក', 'One gallery': 'វិចិត្រសាលតែមួយ', 'of your photos': 'រូបរបស់អ្នក',
     'drag or use the arrows to change the order': 'អូស ឬប្រើព្រួញ ដើម្បីប្ដូរលំដាប់', 'Off': 'បិទ', 'Move earlier': 'ទៅមុន', 'Move later': 'ទៅក្រោយ', 'Remove from portfolio': 'ដកចេញពីស្នាដៃ',
     'Keep the face in view': 'រក្សាមុខឲ្យឃើញជានិច្ច', 'Faces are found for you. Tap the photo to change the spot.': 'កម្មវិធីរកមុខឲ្យអ្នក។ ចុចលើរូបដើម្បីប្ដូរចំណុច។', 'Looking for faces…': 'កំពុងរកមុខ…', 'The gold ring marks what stays in view.': 'រង្វង់មាសបង្ហាញផ្នែកដែលនៅឃើញជានិច្ច។',
     'No face found. Tap the most important part of the photo.': 'រកមុខមិនឃើញ។ ចុចលើផ្នែកសំខាន់បំផុតនៃរូប។', 'Find the face again': 'រកមុខម្ដងទៀត', 'Tap the face, or use the arrow keys': 'ចុចលើមុខ ឬប្រើគ្រាប់ចុចព្រួញ', 'The face finder could not load. Tap the photo instead.': 'មិនអាចបើកកម្មវិធីរកមុខបានទេ។ សូមចុចលើរូបជំនួស។', 'Photo': 'រូប',
@@ -4897,8 +4961,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     var i = Math.min(Math.max(0, num(q.m) || 0), moments.length - 1), m = moments[i].b;
     var poses = m.poses || [], pi = Math.min(Math.max(0, num(q.p) || 0), Math.max(0, poses.length - 1)), pose = poses[pi];
     var K = km();
-    var L = K ? { exit: 'ចាកចេញពីម៉ូដថត', moment: 'ពេលវេលា', of: 'នៃ', now: 'ឥឡូវ', left: 'នាទីនៅសល់', min: 'នាទី', until: 'រហូតដល់', list: 'ពេលវេលាថ្ងៃនេះ', pose: 'ប៉ូស', yours: 'រូបរបស់អ្នក', ref: 'រូបគំរូ',
-        prev: 'មុន', next: 'បន្ទាប់', got: 'បានហើយ', gotOn: 'បានហើយ ✓', noPose: 'មិនទាន់មានប៉ូសសម្រាប់ពេលនេះ។', addRef: 'មិនទាន់មានរូប', shots: 'រូបដែលត្រូវថត', tip: 'គន្លឹះ', must: 'ត្រូវតែមាន',
+    var L = K ? { exit: 'ចាកចេញពីម៉ូដថត', moment: 'ពេលវេលា', of: 'នៃ', now: 'ឥឡូវ', left: 'នាទីនៅសល់', min: 'នាទី', until: 'រហូតដល់', list: 'ពេលវេលាថ្ងៃនេះ', pose: 'ស្ដាយថតរូប', yours: 'រូបរបស់អ្នក', ref: 'រូបគំរូ',
+        prev: 'មុន', next: 'បន្ទាប់', got: 'បានហើយ', gotOn: 'បានហើយ ✓', noPose: 'មិនទាន់មានស្ដាយថតរូបសម្រាប់ពេលនេះ។', addRef: 'មិនទាន់មានរូប', shots: 'រូបដែលត្រូវថត', tip: 'គន្លឹះ', must: 'ត្រូវតែមាន',
         done: 'សម្គាល់ពេលនេះថារួច', undone: 'ពេលនេះរួចហើយ ✓', end: 'បញ្ចប់' }
       : { exit: 'Exit shoot mode', moment: 'Moment', of: 'of', now: 'Now', left: 'min left', min: 'min', until: 'until', list: 'Today’s moments', pose: 'Pose', yours: 'your photo', ref: 'reference',
         prev: 'Prev', next: 'Next', got: 'Got it', gotOn: 'Got it ✓', noPose: 'No poses linked to this moment yet.', addRef: 'No photo yet', shots: 'Shots to get', tip: 'Tip', must: 'Must-have',
@@ -5390,8 +5454,8 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
     if (q.view === 'guide') return guidePage(e, q);
     setCtx({ hash: '#' + href('/e/' + e.slug, { view: q.view }).replace(/^#/, ''), name: evName(e) });
     var h = eventPageV3(slug, q);
-    var btn = '<a class="btn btn-sm guide-btn" href="' + href('/e/' + e.slug, { view: 'guide' }) + '">' + T('Pose guide for client') + ' →</a>';
-    return h.replace('<div class="hub-tabs"', btn + '<div class="hub-tabs"');
+    var btn = '<a class="btn guide-btn" href="' + href('/e/' + e.slug, { view: 'guide' }) + '">' + T('Pose guide for client') + '</a>';
+    return h.replace('<!--guide-->', btn);
   };
   function guidePage(e, q) {
     var onlyMine = q.all !== '1', biz = getSet('business_name') || 'PHKA Photography', groups = timeline(e), seen = {}, n = 0;
@@ -5424,20 +5488,20 @@ var PRIORITY_KM={1:"កម្មវិធីធំ",2:"ធម្មតា",3:"�
   window.addEventListener('hashchange', guideClass); guideClass();
 
   Object.assign(KM2, {
-    'Easy': 'ងាយ', 'Medium': 'មធ្យម', 'Hard': 'ពិបាក', 'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Photo size': 'ទំហំរូប', 'Small': 'តូច', 'Medium': 'មធ្យម', 'Large': 'ធំ', 'Back to': 'ត្រឡប់ទៅ', 'Added to': 'បានបន្ថែមទៅ', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលប៉ូសពេលអ្នកទំនេរ។',
+    'Easy': 'ងាយ', 'Medium': 'មធ្យម', 'Hard': 'ពិបាក', 'Inbox': 'ប្រអប់ទទួល', 'photo': 'រូប', 'Photo size': 'ទំហំរូប', 'Small': 'តូច', 'Medium': 'មធ្យម', 'Large': 'ធំ', 'Back to': 'ត្រឡប់ទៅ', 'Added to': 'បានបន្ថែមទៅ', 'Drop all your photos here': 'ទម្លាក់រូបទាំងអស់របស់អ្នកនៅទីនេះ', 'They go to your Inbox. Sort them into poses when you have time.': 'វាចូលប្រអប់ទទួល។ ចាត់ចូលស្ដាយថតរូបពេលអ្នកទំនេរ។',
     'My own photos': 'រូបផ្ទាល់ខ្លួន', 'Ideas from others': 'គំនិតពីអ្នកដទៃ', 'Choose photos': 'ជ្រើសរូប', 'Sort Inbox': 'ចាត់រូបក្នុងប្រអប់', 'Sort photos': 'ចាត់រូប',
-    'Your Inbox is empty. Every photo has a pose.': 'ប្រអប់ទទួលទទេ។ រូបទាំងអស់មានប៉ូសហើយ។', 'Back to photos': 'ត្រឡប់ទៅរូបថត', 'Which pose is this?': 'រូបនេះជាប៉ូសណា?',
-    'Already sorted': 'បានចាត់រួច', 'Previous': 'មុន', 'Skip': 'រំលង', 'Photo details': 'ព័ត៌មានរូប', 'This is my own photo': 'នេះជារូបផ្ទាល់ខ្លួនខ្ញុំ', 'Find a pose…': 'ស្វែងរកប៉ូស…',
-    'Not in the list? Type a new pose name': 'មិនមានក្នុងបញ្ជី? វាយឈ្មោះប៉ូសថ្មី', 'New pose name': 'ឈ្មោះប៉ូសថ្មី', 'Add pose': 'បន្ថែមប៉ូស', 'Also add to an event (optional)': 'បន្ថែមទៅកម្មវិធីផងដែរ (ស្រេចចិត្ត)',
-    'No event': 'គ្មានកម្មវិធី', 'Go to the next photo after I pick a pose': 'ទៅរូបបន្ទាប់ ក្រោយពេលខ្ញុំជ្រើសប៉ូស', 'Groups': 'ក្រុម', 'Pose list': 'បញ្ជីប៉ូស',
+    'Your Inbox is empty. Every photo has a pose.': 'ប្រអប់ទទួលទទេ។ រូបទាំងអស់មានស្ដាយថតរូបហើយ។', 'Back to photos': 'ត្រឡប់ទៅរូបថត', 'Which pose is this?': 'រូបនេះជាស្ដាយថតរូបណា?',
+    'Already sorted': 'បានចាត់រួច', 'Previous': 'មុន', 'Skip': 'រំលង', 'Photo details': 'ព័ត៌មានរូប', 'This is my own photo': 'នេះជារូបផ្ទាល់ខ្លួនខ្ញុំ', 'Find a pose…': 'ស្វែងរកស្ដាយថតរូប…',
+    'Not in the list? Type a new pose name': 'មិនមានក្នុងបញ្ជី? វាយឈ្មោះស្ដាយថតរូបថ្មី', 'New pose name': 'ឈ្មោះស្ដាយថតរូបថ្មី', 'Add pose': 'បន្ថែមស្ដាយថតរូប', 'Also add to an event (optional)': 'បន្ថែមទៅកម្មវិធីផងដែរ (ស្រេចចិត្ត)',
+    'No event': 'គ្មានកម្មវិធី', 'Go to the next photo after I pick a pose': 'ទៅរូបបន្ទាប់ ក្រោយពេលខ្ញុំជ្រើសស្ដាយថតរូប', 'Groups': 'ក្រុម', 'Pose list': 'បញ្ជីស្ដាយថតរូប',
     'with a photo': 'មានរូប', 'with your own photo': 'មានរូបផ្ទាល់ខ្លួន', 'still need a photo': 'នៅត្រូវការរូប', 'Has a photo': 'មានរូប', 'Needs a photo': 'ត្រូវការរូប',
     'My own photo': 'រូបផ្ទាល់ខ្លួន', 'Used in my events': 'ប្រើក្នុងកម្មវិធីរបស់ខ្ញុំ', 'All groups': 'គ្រប់ក្រុម', 'events': 'កម្មវិធី', 'needs a photo': 'ត្រូវការរូប',
-    'Pose guide for client': 'ការណែនាំប៉ូសសម្រាប់អតិថិជន', 'Photo coming soon': 'រូបនឹងមកដល់ឆាប់ៗ', 'More poses': 'ប៉ូសបន្ថែម', 'Also show poses without my photo': 'បង្ហាញប៉ូសដែលគ្មានរូបខ្ញុំផងដែរ',
-    'Only poses with a photo': 'តែប៉ូសដែលមានរូប', 'Also show poses without a photo': 'បង្ហាញប៉ូសដែលគ្មានរូបផងដែរ', 'Pose ideas for your day': 'គំនិតប៉ូសសម្រាប់ថ្ងៃរបស់អ្នក', 'Reference photos to show the poses': 'រូបគំរូសម្រាប់បង្ហាញប៉ូស',
-    'Send the PDF to your client on Telegram. It says the photos are pose ideas, so clients know they are references.': 'ផ្ញើ PDF ទៅអតិថិជនតាម Telegram។ វាបញ្ជាក់ថារូបទាំងនេះជាគំនិតប៉ូស ដើម្បីឲ្យអតិថិជនដឹងថាជារូបគំរូ។',
-    'No poses with a photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានប៉ូសដែលមានរូប។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញប៉ូសដែលគ្មានរូប។', 'Save as PDF / Print': 'រក្សាជា PDF / បោះពុម្ព', 'Pose guide': 'ការណែនាំប៉ូស',
+    'Pose guide for client': 'ការណែនាំស្ដាយថតរូបសម្រាប់អតិថិជន', 'Photo coming soon': 'រូបនឹងមកដល់ឆាប់ៗ', 'More poses': 'ស្ដាយថតរូបបន្ថែម', 'Also show poses without my photo': 'បង្ហាញស្ដាយថតរូបដែលគ្មានរូបខ្ញុំផងដែរ',
+    'Only poses with a photo': 'តែស្ដាយថតរូបដែលមានរូប', 'Also show poses without a photo': 'បង្ហាញស្ដាយថតរូបដែលគ្មានរូបផងដែរ', 'Pose ideas for your day': 'គំនិតស្ដាយថតរូបសម្រាប់ថ្ងៃរបស់អ្នក', 'Reference photos to show the poses': 'រូបគំរូសម្រាប់បង្ហាញស្ដាយថតរូប',
+    'Send the PDF to your client on Telegram. It says the photos are pose ideas, so clients know they are references.': 'ផ្ញើ PDF ទៅអតិថិជនតាម Telegram។ វាបញ្ជាក់ថារូបទាំងនេះជាគំនិតស្ដាយថតរូប ដើម្បីឲ្យអតិថិជនដឹងថាជារូបគំរូ។',
+    'No poses with a photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានស្ដាយថតរូបដែលមានរូប។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញស្ដាយថតរូបដែលគ្មានរូប។', 'Save as PDF / Print': 'រក្សាជា PDF / បោះពុម្ព', 'Pose guide': 'ការណែនាំស្ដាយថតរូប',
     'Send the PDF to your client on Telegram. Only your own photos are shown; ideas from others never appear here.': 'ផ្ញើ PDF ទៅអតិថិជនតាម Telegram។ បង្ហាញតែរូបផ្ទាល់ខ្លួន គំនិតពីអ្នកដទៃមិនបង្ហាញនៅទីនេះទេ។',
-    'No poses with your own photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានប៉ូសដែលមានរូបផ្ទាល់ខ្លួន។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញប៉ូសដែលគ្មានរូប។'
+    'No poses with your own photo yet. Sort your Inbox first, or show poses without a photo.': 'មិនទាន់មានស្ដាយថតរូបដែលមានរូបផ្ទាល់ខ្លួន។ ចាត់ប្រអប់ទទួលជាមុនសិន ឬបង្ហាញស្ដាយថតរូបដែលគ្មានរូប។'
   });
 
   // QR maker (qrcode-generator 1.4.4, MIT licence, (c) 2009 Kazuhiko Arase, http://www.d-project.com/). Runs on your own device: links are never sent to another website.
@@ -5862,7 +5926,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     'That email does not look right.': 'អ៊ីមែលនេះមើលទៅមិនត្រឹមត្រូវ។', 'The link must start with https://': 'តំណត្រូវចាប់ផ្ដើមដោយ https://', 'Delete client': 'លុបអតិថិជន', 'Delete this client? Their photo link stops working. This cannot be undone.': 'លុបអតិថិជននេះ? តំណរូបនឹងលែងដំណើរការ។ មិនអាចយកវិញបានទេ។',
     'Bookings are paused': 'ការកក់ត្រូវផ្អាក', 'Clients see your “short break” message.': 'អតិថិជនឃើញសារ «សម្រាកបន្តិច» របស់អ្នក។', 'Open page': 'បើកទំព័រ', 'Share or show QR': 'ចែករំលែក ឬបង្ហាញ QR', 'Parts of your booking page': 'ផ្នែកនៃទំព័រកក់របស់អ្នក', 'Booking photo': 'រូបទំព័រកក់', 'Not chosen yet. This is the big photo clients see first.': 'មិនទាន់ជ្រើស។ នេះជារូបធំដែលអតិថិជនឃើញមុនគេ។', 'Change': 'ប្ដូរ',
     'One photo, edited by you four ways.': 'រូបមួយ ដែលអ្នកកែបួនបែប។', 'Hidden from clients until all four are ready.': 'លាក់ពីអតិថិជន រហូតដល់គ្រប់ទាំងបួន។', 'Events clients can book': 'កម្មវិធីដែលអតិថិជនអាចកក់', 'Packages and prices': 'កញ្ចប់ និងតម្លៃ', 'A blank price shows as “Price on request”': 'តម្លៃទទេបង្ហាញជា «សួរតម្លៃ»', 'Set inside each event': 'កំណត់ក្នុងកម្មវិធីនីមួយៗ',
-    'Poses clients can pick': 'ប៉ូសដែលអតិថិជនអាចជ្រើស', 'Words and reply time': 'ពាក្យ និងពេលឆ្លើយតប', 'We reply within': 'យើងឆ្លើយតបក្នុង', 'hours': 'ម៉ោង', 'Paused message': 'សារពេលផ្អាក', 'Shown when bookings are off': 'បង្ហាញពេលបិទការកក់', 'What clients see': 'អ្វីដែលអតិថិជនឃើញ', 'What clients see first': 'អ្វីដែលអតិថិជនឃើញមុនគេ',
+    'Poses clients can pick': 'ស្ដាយថតរូបដែលអតិថិជនអាចជ្រើស', 'Words and reply time': 'ពាក្យ និងពេលឆ្លើយតប', 'We reply within': 'យើងឆ្លើយតបក្នុង', 'hours': 'ម៉ោង', 'Paused message': 'សារពេលផ្អាក', 'Shown when bookings are off': 'បង្ហាញពេលបិទការកក់', 'What clients see': 'អ្វីដែលអតិថិជនឃើញ', 'What clients see first': 'អ្វីដែលអតិថិជនឃើញមុនគេ',
     'public at': 'សាធារណៈនៅ', 'hidden from the public': 'លាក់ពីសាធារណៈ', 'Website design': 'រូបរាងគេហទំព័រ', 'Portfolio page is public': 'ទំព័រស្នាដៃជាសាធារណៈ', 'Portfolio page is hidden': 'ទំព័រស្នាដៃត្រូវបានលាក់', 'Turn it off to hide the whole page.': 'បិទដើម្បីលាក់ទំព័រទាំងមូល។', 'Selected photo': 'រូបដែលបានជ្រើស', 'Close': 'បិទ', 'Replace': 'ជំនួស',
     'This is your cover': 'នេះជារូបមុខ', 'Use as cover': 'ប្រើជារូបមុខ', 'Move this photo': 'ផ្លាស់រូបនេះ', 'First': 'ដំបូង', 'Last': 'ចុងក្រោយ', 'Drag a photo to move it. Tap a photo to see what you can do.': 'អូសរូបដើម្បីផ្លាស់ទី។ ចុចលើរូបដើម្បីមើលអ្វីដែលអាចធ្វើបាន។', 'This is your cover now. Your website shows it in about a minute.': 'នេះជារូបមុខរបស់អ្នកហើយ។ គេហទំព័រនឹងបង្ហាញក្នុងមួយនាទី។',
     'Removed from your portfolio. The photo is still in Photos.': 'បានដកចេញពីស្នាដៃ។ រូបនៅតែមានក្នុង រូបថត។', 'Replace this photo': 'ជំនួសរូបនេះ', 'Tap the photo that should take its place.': 'ចុចលើរូបដែលត្រូវដាក់ជំនួស។', 'This photo is from a client gallery': 'រូបនេះមកពីវិចិត្រសាលអតិថិជន', 'Ask them first. Tap again to make it public.': 'សូមសួរគេជាមុនសិន។ ចុចម្ដងទៀតដើម្បីដាក់សាធារណៈ។', 'Tap a photo to move it, change it or make it your cover.': 'ចុចលើរូបដើម្បីផ្លាស់ទី ប្ដូរ ឬដាក់ជារូបមុខ។', 'Previous photo': 'រូបមុន', 'Next photo': 'រូបបន្ទាប់', 'Done': 'រួចរាល់', 'What to share': 'ចែករំលែកអ្វី', 'QR code': 'កូដ QR', 'Poster': 'ផ្ទាំងរូប',
@@ -5871,6 +5935,122 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     'Clients point their phone camera at it and your booking page opens.': 'អតិថិជនបើកកាមេរ៉ាទូរស័ព្ទតម្រង់ទៅវា ទំព័រកក់របស់អ្នកនឹងបើក។', 'Scan to book a photoshoot': 'ស្កេនដើម្បីកក់ការថតរូប', 'QR code for': 'កូដ QR សម្រាប់', 'Show it to your client.': 'បង្ហាញវាដល់អតិថិជន។', 'Show this on your phone. Anyone who scans it can see the photos.': 'បង្ហាញវាលើទូរស័ព្ទរបស់អ្នក។ អ្នកណាស្កេនក៏អាចមើលរូបបាន។',
     'Show this to your client. After scanning, they type their phone number or email to open it.': 'បង្ហាញវាដល់អតិថិជន។ ក្រោយស្កេន គេវាយលេខទូរស័ព្ទ ឬអ៊ីមែលដើម្បីបើក។', 'Scan to see the photos': 'ស្កេនដើម្បីមើលរូប', 'People': 'មនុស្ស', 'Send on Telegram': 'ផ្ញើតាម Telegram', 'Saved': 'បានរក្សាទុក', 'Share booking page': 'ចែករំលែកទំព័រកក់', 'Call': 'ហៅ'
   });
+
+  // ---------- v6: one top bar (back · page · main button), remembered scroll, new Events page, photos in the right size ----------
+  function evCover(e) { var c = (e.photos || [])[0] || null; if (!c) e.poses.some(function (x) { if (x.pose && x.pose.cover) { c = x.pose.cover; return true; } return false; }); return c; }
+
+  // photos: never ask for more pixels than this screen can show
+  var imgBase = img;
+  img = function (id, size) {
+    var most = Math.max(window.innerWidth, 390) * Math.min(window.devicePixelRatio || 1, 2.5), want = Math.min(size || 600, most), l = [240, 400, 600, 800, 1000, 1400, 1600, 2000, 2400];
+    return imgBase(id, l.filter(function (x) { return x >= want; })[0] || size);
+  };
+
+  // ----- going back lands where you were -----
+  var SPOT = { cur: '', stack: [], pos: {} };
+  try { SPOT = JSON.parse(sessionStorage.getItem('phka_spot') || '') || SPOT; } catch (e) { }
+  try { history.scrollRestoration = 'manual'; } catch (e) { }
+  function spotSave() { try { sessionStorage.setItem('phka_spot', JSON.stringify(SPOT)); } catch (e) { } }
+  window.addEventListener('scroll', function () { if (SPOT.cur && !SPOT.busy) SPOT.pos[SPOT.cur] = window.scrollY; }, { passive: true });
+  window.addEventListener('pagehide', spotSave);
+  function pathOf(h) { return String(h || '').split('?')[0]; }
+  var routeV5 = route;
+  route = function () {
+    var h = location.hash || '#/', was = SPOT.cur, back = false, st = SPOT.stack;
+    if (h !== was || !st.length) {
+      if (st.length > 1 && st[st.length - 2] === h) { st.pop(); back = true; } else if (st[st.length - 1] !== h) { st.push(h); if (st.length > 40) st.shift(); }
+    }
+    var y = back ? SPOT.pos[h] || 0 : 0; SPOT.busy = true; SPOT.cur = h; routeV5();
+    if (y && !document.body.classList.contains('is-shoot')) {
+      window.scrollTo(0, y); var moved = false, stop = function () { moved = true; };
+      ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.addEventListener(k, stop, { once: true, passive: true }); });
+      [80, 350].forEach(function (ms) { setTimeout(function () { if (!moved && SPOT.cur === h && Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, ms); });
+    }
+    setTimeout(function () { SPOT.busy = false; }, 60); if (Object.keys(SPOT.pos).length > 80) SPOT.pos = {}; spotSave();
+  };
+  // a "back" button goes to the exact list you came from (same filter, same place)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.tb-back'), st = SPOT.stack; if (!a || e.metaKey || e.ctrlKey) return;
+    if (st.length > 1 && pathOf(st[st.length - 2]) === pathOf(a.getAttribute('href'))) { e.preventDefault(); history.back(); }
+  });
+
+  // ----- one top bar on every inside page -----
+  var TOP_SAVE = ['event', 'event-new', 'stage', 'family-stage', 'pose', 'settings', 'job'];
+  var ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>';
+  function topBar() {
+    var m = $main(); if (!m || document.body.classList.contains('is-shoot') || m.querySelector('.tbar')) return;
+    var old = m.querySelector('.ctx-back') || m.querySelector('.back-link'), cr = m.querySelector('.breadcrumbs'), to = '', label = '';
+    if (old) { to = old.getAttribute('href'); label = old.textContent.replace(/^\s*←\s*/, ''); }
+    else if (cr) { var l = cr.querySelectorAll('a'); l = l[/^#\/e\/[^/]+$/.test(pathOf(location.hash)) ? 0 : l.length - 1]; if (l) { to = l.getAttribute('href'); label = l.textContent; } }
+    var f = [].filter.call(m.querySelectorAll('form[data-act]'), function (x) { return TOP_SAVE.indexOf(x.dataset.act) >= 0 && !x.classList.contains('sub-form'); })[0], b = null;
+    if (f) b = [].filter.call(f.querySelectorAll('button.btn-primary'), function (x) { return x.type === 'submit'; }).pop();
+    if (!to && /^#\/families$/.test(pathOf(location.hash))) { to = '#/events'; label = t('Events'); }
+    if (!to && !b) return;
+    var hd0 = document.querySelector('header'), hr = hd0 && hd0.getBoundingClientRect(); document.documentElement.style.setProperty('--tb-top', hr && hr.width > hr.height * 2 && /sticky|fixed/.test(getComputedStyle(hd0).position) ? Math.round(hr.height) + 'px' : '0px');
+    var bar = document.createElement('div'); bar.className = 'tbar' + (to ? '' : ' no-back');
+    bar.innerHTML = (to ? '<a class="tb-back" href="' + esc(to) + '">' + ARROW + '<span>' + esc(label) + '</span></a>' : '<span class="tb-h"></span>') + '<span class="tb-act"></span>';
+    if (!to) { var h1 = m.querySelector('h1'); if (h1) bar.querySelector('.tb-h').appendChild(h1); }
+    if (b) {
+      if (!f.id) f.id = 'top-form'; b.setAttribute('form', f.id); var row = b.closest('.btn-row, .set-save, .save-row');
+      bar.querySelector('.tb-act').appendChild(b);
+      if (row && f.contains(row) && ![].some.call(row.children, function (x) { return !(x.tagName === 'A' && x.classList.contains('btn-ghost')) && x.textContent.trim(); })) row.remove();
+    }
+    if (old) { var hd = old.parentNode; old.remove(); if (hd.classList && hd.classList.contains('guide-tools')) { hd.insertBefore(bar, hd.firstChild); bar.classList.add('in'); if (cr) cr.remove(); return; } }
+    if (cr) cr.remove();
+    m.insertBefore(bar, m.firstChild);
+  }
+  var afterV5 = afterRender;
+  afterRender = function () { afterV5.apply(this, arguments); topBar(); ev6After(); };
+
+  // ----- Events -----
+  function evThumb(e, w) {
+    var c = evCover(e), n = evName(e); return c ? '<img src="' + img(c.thumb_file_id || c.large_file_id, w) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' : '<span class="ev6-no" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></svg></span>';
+  }
+  function evPlan(e) { return e.blocks.length || e.poses.length ? [e.blocks.length ? e.blocks.length + ' ' + t('moments') : '', e.poses.length ? e.poses.length + ' ' + t('poses') : ''].filter(Boolean).join(' · ') : T('Not planned yet'); }
+  function ev6Body(q) {
+    var fam = q.family ? D.famBySlug[q.family] : null, prio = num(q.priority), text = q.q || '', plain = !fam && !prio && !text;
+    var evs = D.events.filter(function (e) { return (!fam || e.family_id === fam.id) && (!prio || e.priority === prio) && eventMatches(e, text); });
+    if (!evs.length) return '<div class="empty"><h3>' + t('No events match') + '</h3><div class="btn-row"><a class="btn" href="' + href('/events') + '">' + (km() ? 'បង្ហាញទាំងអស់' : 'Show all events') + '</a></div></div>';
+    var main = evs.filter(function (e) { return e.priority === 1; }).sort(function (a, b) { return !!evCover(b) - !!evCover(a); }), h = '';
+    if (main.length && (plain || prio === 1)) h += '<section class="ev6-main"><h2>' + T('Main events') + ' <span>' + main.length + '</span></h2><div class="ev6-cards">' + main.map(function (e) {
+      return '<a class="ev6-card" href="' + href('/e/' + e.slug) + '"><span class="ev6-ph">' + evThumb(e, 600) + '</span><b>' + esc(evName(e)) + '</b><small>' + esc(evPlan(e)) + '</small></a>';
+    }).join('') + '</div></section>';
+    if (prio === 1) return h;
+    var row = function (e) {
+      return '<li><a class="ev6-row" href="' + href('/e/' + e.slug) + '"><span class="ev6-ph">' + evThumb(e, 240) + '</span><span class="ev6-n"><b>' + esc(evName(e)) + (e.priority === 1 ? ' <i aria-label="' + T('Main event') + '">★</i>' : '') + '</b><small>' + (e.khmer_name ? esc(evOther(e)) + ' · ' : '') + esc(evPlan(e)) + '</small></span><svg class="ev6-go" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a></li>';
+    };
+    var shut = {}; try { shut = JSON.parse(localStorage.getItem('phka_ev_open') || '{}'); } catch (e) { }
+    var small = window.innerWidth < 700;
+    D.families.concat([{ id: null, name: km() ? 'ផ្សេងៗ' : 'Other', slug: '' }]).forEach(function (f) {
+      var items = evs.filter(function (e) { return (e.family_id || null) === f.id || (!f.id && !e.family); }); if (!items.length) return;
+      items = items.slice().sort(function (a, b) { return (a.priority || 2) - (b.priority || 2) || (b.poses.length > 0) - (a.poses.length > 0); });
+      var k = f.slug || 'other', open = !plain || (shut[k] === undefined ? !small : shut[k]);
+      h += '<details class="ev6-fam" data-fam="' + esc(k) + '"' + (open ? ' open' : '') + '><summary><h2>' + esc(f.id ? famName(f) : f.name) + '</h2><span>' + items.length + '</span></summary>' +
+        '<ul>' + items.map(row).join('') + '</ul>' + (f.slug ? '<a class="small ev6-book" href="' + href('/f/' + f.slug) + '">' + t('Family playbook') + '</a>' : '') + '</details>';
+    });
+    return h;
+  }
+  eventsList = function (q) {
+    var fam = q.family ? D.famBySlug[q.family] : null, prio = num(q.priority), n = D.events.length, link = function (o) { return href('/events', Object.assign({ family: q.family, priority: q.priority, q: q.q }, o)); };
+    var tab = function (l, c, o, on) { return '<a href="' + link(o) + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(l) + (c ? ' <span>' + c + '</span>' : '') + '</a>'; };
+    return '<div class="page-head ev6-head"><div><h1>' + t('Events') + '</h1><p class="lede">' + (km() ? n + ' កម្មវិធី' : n + ' kinds of events, ready to plan and shoot.') + '</p></div><div class="btn-row"><a class="btn btn-ghost" href="' + href('/families') + '">' + t('Family playbooks') + '</a>' +
+      (ROLE() === 'view' ? '' : '<a class="btn btn-primary" href="' + href('/events/new', { family: q.family }) + '">+ ' + t('New event') + '</a>') + '</div></div>' +
+      '<div class="ev6-tools"><form class="ev6-search" data-search="events-filter" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" data-ev6q value="' + esc(q.q || '') + '" placeholder="' + esc(T('Find an event or a pose')) + '" aria-label="' + esc(T('Find an event or a pose')) + '" autocomplete="off" /></form>' +
+      '<nav class="ev6-tabs" aria-label="' + esc(t('All families')) + '">' + tab(T('All'), n, { family: '', priority: '' }, !fam && !prio) + tab('★ ' + T('Main'), D.events.filter(function (e) { return e.priority === 1; }).length, { family: '', priority: 1 }, prio === 1 && !fam) +
+      D.families.filter(function (f) { return f.events.length; }).map(function (f) { return tab(famName(f), f.events.length, { family: f.slug, priority: '' }, fam && fam.id === f.id); }).join('') + '</nav></div><div class="ev6-body">' + ev6Body(q) + '</div>';
+  };
+  document.addEventListener('input', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-ev6q]')) return;
+    var q = parseHash().q; q.q = e.target.value.trim(); document.querySelector('.ev6-body').innerHTML = ev6Body(q);
+    var h = href('/events', { family: q.family, priority: q.priority, q: q.q }); try { history.replaceState(history.state, '', h); SPOT.cur = h; SPOT.stack[SPOT.stack.length - 1] = h; } catch (x) { }
+  });
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d.matches || !d.matches('.ev6-fam') || !/^#\/events$/.test(location.hash)) return;
+    try { var s = JSON.parse(localStorage.getItem('phka_ev_open') || '{}'); s[d.dataset.fam] = d.open; localStorage.setItem('phka_ev_open', JSON.stringify(s)); } catch (x) { }
+  }, true);
+  function ev6After() { document.querySelectorAll('.ev6-tabs a[aria-current], .hub-tabs a[aria-selected=true]').forEach(function (a) { var p = a.parentNode; if (p.scrollWidth > p.clientWidth) p.scrollLeft = a.offsetLeft - p.offsetLeft - (p.clientWidth - a.offsetWidth) / 2; }); }
+
+  Object.assign(KM2, { 'Main event': 'កម្មវិធីធំ', 'Main events': 'កម្មវិធីធំៗ', 'Main': 'ធំៗ', 'All': 'ទាំងអស់', 'Not planned yet': 'មិនទាន់រៀបចំ', 'Find an event or a pose': 'ស្វែងរកកម្មវិធី ឬស្ដាយថតរូប' });
 
 
   // ---------- Chrome ----------

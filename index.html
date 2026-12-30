@@ -350,10 +350,7 @@
   .look.sel { transform: translateY(-6px); } .look.sel span { border-color: var(--ink); font-weight: 600; }
   .look.dim { opacity: .62; }
   .look-q { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin: 12px 0 0; }
-  .tray { margin-top: 14px; padding: 14px; border: 1px dashed var(--champagne); border-radius: 14px; }
-  .tray-list { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tray-i { position: relative; } .tray-i img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--cream); }
-  .tray-i button { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+  .pose-line { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--stone); font-size: 16px; line-height: 1.6; } .pose-line b { color: var(--ink); font-weight: 500; } .pose-line .linkish { min-height: 44px; margin: -11px 0; padding-left: 4px; }
   .psheet { position: fixed; inset: 0; z-index: 50; background: rgba(20, 16, 12, .45); display: flex; justify-content: flex-end; }
   .psheet-in { width: min(680px, 100%); height: 100%; overflow-y: auto; background: var(--ivory); padding: 0 var(--pad) 40px; }
   @media (max-width: 1023px) { .psheet-in { width: 100%; } }
@@ -459,7 +456,7 @@
   .gal-viewer .stage img { max-height: 78vh; margin: 0 auto; }
   /* Playwright check fixes: 44 px taps, 12 px text */
   .lang, .pnav a, .brand, .top a { min-height: 44px; }
-  .brand { display: inline-flex; align-items: center; }
+  .brand { display: inline-grid; align-content: center; justify-items: start; flex: none; }
   .bk-place, .pf-place, p.eyebrow, .eyebrow { font-size: 12px !important; }
   html[lang=km] .steps span, html[lang=km] span.l, html[lang=km] span.sr, html[lang=km] p.eyebrow, html[lang=km] .eyebrow, html[lang=km] .bk-place, html[lang=km] .pf-place { font-size: 13px !important; }
   html[lang=km] .bk-place, html[lang=km] .pf-place { font-size: 13px; }
@@ -528,6 +525,176 @@
     .bk-steps .ln { min-width: 8px; }
     .bk-steps-cur { display: block; margin: -18px 0 22px; font-weight: 600; color: var(--ink); }
   }
+
+  /* Portfolio top: one slim row like the booking page, logo left and Book right */
+  body.is-pf .top { flex-wrap: nowrap; gap: 10px; }
+  body.is-pf .pnav { order: 0; width: auto; margin: 0 0 0 auto; padding: 0; border: 0; background: none; }
+  body.is-pf .pnav a { flex: none; padding: 0 0 0 16px; font-size: 16px; font-weight: 500; color: #fff; }
+  body.is-pf .pnav a[aria-current=page] { display: none; }
+  body.is-pf .pnav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  body.is-pf .top a:focus-visible { outline-color: currentColor; }
+  body.is-pf .brand span { color: rgba(255, 255, 255, .9); }
+  body.is-pf .pf-hero::after { background: linear-gradient(rgba(15, 11, 8, .6), transparent 24%, transparent 40%, rgba(15, 11, 8, .78)); }
+  body.is-pf:is([data-cv=split], [data-cv=text]) .pnav a { color: var(--ink); }
+  body.is-pf:is([data-cv=split], [data-cv=text]) .brand span { color: var(--stone); }
+  @media (min-width: 700px) { body.is-pf[data-cv=split] .pnav a { padding: 0 20px; background: var(--ivory); } }
+  @media (max-width: 599px) {
+    body.is-pf .top { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; }
+    body.is-pf .brand .logo { height: 28px; } body.is-pf .brand span { padding-left: 38px; }
+    body.is-pf[data-cv=split] .pf-hero-in { padding-top: 104px; }
+  }
+
+  /* ===== Booking: one calm style on every screen ===== */
+  .bk-long, body.is-book .kmline, body.is-book .bk-steps .n, body.is-book .bk-steps .ln, body.is-book .bk-steps .l, body.is-book .bk-l small.req, body.is-book .bk-main #bk > .eyebrow, body.is-book .bk-main form > .eyebrow [lang=km], .bk-one .bk-work .fine, .bk-one .bk-work .eyebrow { display: none !important; }
+  /* top: logo, our work, language */
+  body.is-book .top { position: relative; flex-wrap: nowrap; gap: 10px; max-width: none; border: 0; }
+  body.is-book .brand { margin-right: auto; }
+  body.is-book .pnav { order: 0; width: auto; margin: 0; padding: 0; border: 0; background: none; }
+  body.is-book .pnav a { flex: none; padding: 0 12px; font-size: 15px; color: var(--ink); } body.is-book .pnav a[aria-current=page] { display: none; } body.is-book .pnav a:hover, body.is-book .lang:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 5px; }
+  body.is-book .lang { border: 0; background: none; padding: 0; min-width: 44px; justify-content: flex-end; } body.is-book .lang span { padding: 12px 0 12px 12px; font-size: 15px; } body.is-book .lang span.on { display: none; }
+  /* the photo carries the title */
+  body.is-book .bk-hero-empty { background: linear-gradient(160deg, #24502e, #122b18); }
+  body.is-book .bk-hero::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(18, 13, 9, .78)); } body.is-book .bk-hero:has(.bk-hero-empty)::after { display: none; }
+  .bk-cov { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 24px; margin: 0; color: #fff; font: 400 clamp(32px, 11vw, 46px)/1.05 var(--serif); }
+  body.is-book .bk-place { z-index: 1; top: auto; bottom: 82px; left: var(--pad); letter-spacing: .04em; text-transform: none; font-size: 14px !important; opacity: .9; }
+  body.is-book .bk-work.on-photo { display: none; }
+  .bk-one .bk-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bk-one .lede { margin: 30px 0 0; font-size: 16px; line-height: 1.55; }
+  /* where you are: one thin line, said once */
+  body.is-book .bk-steps { gap: 6px; margin: 0 0 10px; } body.is-book .bk-steps li:not(.ln) { flex: 1; height: 3px; min-height: 0; max-width: none; margin: 0; padding: 0; border-radius: 9px; background: var(--line); } body.is-book .bk-steps li:is(.cur, .done) { background: var(--brand); }
+  body.is-book .bk-steps-cur { display: flex; justify-content: space-between; margin: 0 0 22px; font-size: 14px; font-weight: 400; color: var(--stone); } .bk-steps-cur b { font-weight: 500; color: var(--ink); }
+  /* fields: a line to write on, not a box */
+  body.is-book .bk-f { gap: 0; margin-top: 22px; } body.is-book .bk-l { font-size: 14px; font-weight: 400; color: var(--stone); }
+  body.is-book .bk-f :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { min-height: 48px; padding: 6px 0; border: 0; border-bottom: 1px solid #a99c8b; border-radius: 0; background-color: transparent; font-size: 18px; font-weight: 400; color: var(--ink); }
+  body.is-book .bk-f textarea { min-height: 76px; line-height: 1.5; } body.is-book .bk-f :is(input, textarea)::placeholder { color: #8a7d6e; opacity: 1; }
+  body.is-book .bk-f select { appearance: none; -webkit-appearance: none; padding-right: 28px; text-overflow: ellipsis; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2317391f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  body.is-book .bk-f :is(input, select, textarea):focus { outline: 0; border-bottom-color: var(--brand); box-shadow: 0 1px 0 var(--brand); } body.is-book .bk-f [aria-invalid=true] { border-bottom-color: var(--err); box-shadow: 0 1px 0 var(--err); }
+  /* one button, full width */
+  body.is-book .bk-bar { border: 0; padding-top: 0; margin-top: 34px; } .bk-one .bk-bar > span { display: none; } .bk-one .bk-bar .btn { flex: 1; min-height: 54px; font-size: 17px; }
+  .bk-short { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--stone); }
+  /* our work: quiet, at the end */
+  .bk-one .bk-work.below { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 44px; padding-top: 0; border: 0; } .bk-one .bk-work-t { margin: 0; font-size: 26px; } html[lang=km] .bk-one .bk-work-t { font-size: 21px; line-height: 1.5; } .bk-one .bk-work-t em { font-style: normal; }
+  .bk-one .bk-work .btn { min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; color: var(--brand); } .bk-one .bk-work .btn:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .bk-one .bk-pf { grid-column: 1 / -1; margin: 0; gap: 8px; } .bk-one .bk-pf img { aspect-ratio: 3 / 4; border-radius: 10px; }
+  @media (max-width: 599px) {
+    body.is-book .top { gap: 6px; padding-top: 8px; padding-bottom: 8px; } body.is-book .brand .logo { height: 25px; } body.is-book .brand span { display: none; }
+    body.is-book .bk-main { padding-top: 26px; padding-bottom: 40px; }
+    body.is-book .bk-hero { height: min(46vh, 380px); min-height: 280px; } body.is-book .bk-hero:has(.bk-hero-empty) { height: 220px; min-height: 0; } body.is-book .bk-hero-img { object-position: 50% 22%; } body.is-book .bk-hero::after { inset: 35% 0 0; }
+    .bk-one .bk-pf { margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); display: flex; overflow-x: auto; scrollbar-width: none; } .bk-one .bk-pf img { flex: none; width: 37%; }
+  }
+  @media (min-width: 600px) and (max-width: 1023px) { body.is-book .bk-hero { height: 420px; } body.is-book .bk-hero:has(.bk-hero-empty) { height: 280px; } .bk-cov { font-size: 60px; } body.is-book .bk-place { bottom: 98px; } body.is-book .bk-split .bk-main { margin: 0 auto; } }
+  @media (min-width: 1024px) {
+    /* computer: the photo fills the left side, a narrow column on the right */
+    body.is-book .top { padding-left: 40px; padding-right: 40px; }
+    body.is-book .bk-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    body.is-book .bk-place, .bk-cov { left: 48px; } .bk-cov { bottom: 44px; font-size: clamp(56px, 5.6vw, 92px); line-height: 1; }
+    body.is-book .bk-place { bottom: calc(64px + clamp(56px, 5.6vw, 92px)); font-size: 15px !important; }
+    body.is-book .bk-split .bk-main { max-width: 480px; padding: 40px 20px 48px; align-self: center; }
+    .bk-one .bk-work.below { margin-top: 36px; }
+  }
+  /* type of event */
+  .ev-pick { display: block; border: 0; margin: 0; padding: 0; min-width: 0; } .ev-pick legend { padding: 0; margin: 0 0 14px; font: 400 26px/1.2 var(--serif); color: var(--ink); } html[lang=km] .ev-pick legend { font-size: 21px; line-height: 1.5; }
+  .ev-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ev-t { position: relative; margin: 0 !important; display: grid; justify-items: center; align-content: center; gap: 9px; min-height: 112px; padding: 14px 4px 12px; border-radius: 14px; background: #f3ebdf; color: var(--ink); cursor: pointer; text-align: center; transition: background .2s, color .2s; }
+  .ev-t input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ev-t svg { width: 42px; height: 42px; fill: none; stroke: var(--brand); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; } .ev-t span { font-size: 14px; line-height: 1.3; }
+  @media (hover: hover) { .ev-t:hover { background: #ebdfcd; } } .ev-t:has(input:checked) { background: var(--brand); color: #fff; } .ev-t:has(input:checked) svg { stroke: #ecd9b4; } .ev-t:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .ev-o { border: 0; font-weight: 500; } .ev-o span:not(.sr) { max-width: 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; } .ev-o.on { background: var(--brand); color: #fff; } .ev-o.on svg { stroke: #ecd9b4; } .ev-o:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 14px; }
+  .ev-pick.bad .ev-t { box-shadow: 0 0 0 1px var(--err); }
+  .evs { position: fixed; inset: 0; z-index: 60; background: rgba(24, 18, 13, .5); display: grid; place-items: center; padding: 24px; animation: fade .2s; } .evs section { width: 100%; max-width: 520px; height: min(680px, 100%); display: flex; flex-direction: column; background: #fbf8f3; border-radius: 22px; padding: 22px 26px 0; }
+  .evs header { display: flex; justify-content: space-between; align-items: center; } .evs h2 { margin: 0; font: 400 30px/1.15 var(--serif); } html[lang=km] .evs h2 { font-size: 23px; line-height: 1.5; } .ev-x { width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; font-size: 17px; color: var(--ink); cursor: pointer; }
+  #ev-q { flex: none; width: 100%; min-height: 48px; margin: 8px 0 4px; padding: 6px 0; border: 0; border-bottom: 1px solid #a99c8b; border-radius: 0; background: none; font-size: 17px; color: var(--ink); -webkit-appearance: none; appearance: none; } #ev-q:focus { outline: 0; border-color: var(--brand); box-shadow: 0 1px 0 var(--brand); }
+  .ev-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -26px; padding: 0 26px 24px; } .ev-list details { border-bottom: 1px solid var(--line); } .ev-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 54px; font-size: 17px; cursor: pointer; } .ev-list summary::-webkit-details-marker { display: none; } .ev-list summary::after { content: '+'; font-size: 22px; font-weight: 300; color: var(--brand); } .ev-list details[open] summary { color: var(--brand); font-weight: 500; } .ev-list details[open] summary::after { content: '\2212'; } .ev-list details[open] { padding-bottom: 10px; }
+  .ev-i { display: block; width: calc(100% + 24px); margin: 0 -12px; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; font-size: 16px; line-height: 1.4; text-align: left; color: var(--ink); cursor: pointer; } .ev-i:hover { background: #f3ebdf; } .ev-i[aria-current] { background: var(--brand); color: #fff; } .ev-own { margin-top: 8px; color: var(--brand); font-weight: 500; }
+  @media (max-width: 599px) { .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .ev-t { min-height: 102px; } .ev-t span { font-size: 15px; } .evs { padding: 0; place-items: end stretch; } .evs section { max-width: none; height: 88vh; height: 88dvh; border-radius: 22px 22px 0 0; padding: 18px 20px 0; } .ev-list { margin: 0 -20px; padding: 0 20px calc(24px + env(safe-area-inset-bottom)); } }
+  /* computer: step 1 fits in one screen, no scrolling; it breathes more on taller screens */
+  @media (min-width: 1024px) {
+    body.is-book .bk-split .bk-main.bk-one { width: 100%; max-width: 540px; box-sizing: border-box; padding: clamp(14px, 3vh, 40px) 20px clamp(12px, 2.4vh, 36px); }
+    body.is-book .bk-one .bk-steps-cur { margin-bottom: clamp(10px, 2vh, 20px); } .bk-one .lede { margin: clamp(12px, 2.4vh, 26px) 0 0 !important; font-size: 15px; line-height: 1.5; } .bk-one form > * { margin-bottom: 0; }
+    .bk-one .ev-pick { margin: 0; } .bk-one .ev-pick legend { margin-bottom: clamp(8px, 1.5vh, 14px); }
+    .bk-one .ev-grid { gap: 8px; } .bk-one .ev-t { min-height: clamp(82px, 13.4vh, 116px); padding: 8px 4px; gap: clamp(4px, 1vh, 9px); } .bk-one .ev-t svg { width: clamp(32px, 5vh, 42px); height: clamp(32px, 5vh, 42px); }
+    .bk-one .bk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .bk-one .bk-f { margin-top: clamp(12px, 2.4vh, 24px); } .bk-one .bk-f input { min-height: 42px !important; font-size: 17px !important; }
+    body.is-book .bk-one .bk-bar { margin-top: clamp(14px, 3vh, 32px); } .bk-one .bk-bar .btn { min-height: 50px; } .bk-one .bk-short { margin-top: 9px; }
+    .bk-one .bk-work.below { margin-top: clamp(20px, 3vh, 36px); }
+  }
+  @media (min-width: 1024px) {
+    body.is-book { --toph: 72px; } body.is-book .top { height: var(--toph); min-height: 0; padding-top: 0; padding-bottom: 0; box-sizing: border-box; }
+    body.is-book .bk-split { min-height: calc(100vh - var(--toph)); } body.is-book .bk-split .bk-hero { height: calc(100vh - var(--toph)); top: 0; } .bk-one .lede { font-size: 14px !important; text-wrap: balance; }
+  }
+  @media (max-width: 599px) { .bk-one .bk-two { display: block; } }
+  @media (min-width: 1024px) and (max-height: 979px) { .bk-one .bk-work.below { display: none; } }
+  @media (min-width: 1024px) and (max-height: 700px) { body.is-book { --toph: 60px; } body.is-book .bk-split .bk-main.bk-one { padding-top: 8px; padding-bottom: 8px; } }
+  /* ===== phones: one small section per screen ===== */
+  .sec-t, .sec-only, .b-next, .bk-secback { display: none !important; } .sec-only .sec-t { display: block; }
+  .two-more { margin-top: 0; }
+  @media (max-width: 599px) {
+    .sec:not(.on) { display: none !important; } .sec.on { display: block !important; animation: secIn .28s ease-out; } @keyframes secIn { from { opacity: 0; transform: translateX(14px); } }
+    .sec-t, body.is-book .sec .bk-h { display: block !important; margin: 0 0 14px !important; font-family: var(--serif) !important; font-weight: 400 !important; color: var(--ink); outline: 0; } .sec .bk-h small { display: none; }
+    p.sec-only { display: block !important; } .sec .fine { font-size: 15px; line-height: 1.55; margin: 0 0 18px; }
+    /* fills the screen, the button always waits at the bottom */
+    body.is-book .bk-main { display: flex; flex-direction: column; min-height: calc(100svh - 60px); box-sizing: border-box; padding-bottom: calc(22px + env(safe-area-inset-bottom)); } body.is-book .bk-main > form { flex: 1; display: flex; flex-direction: column; } body.is-book .bk-bar { margin-top: auto !important; padding-top: 28px; }
+    body.is-book .bk-main:not(.wide) > form > :is(.bk-t, .bk-for, .lede) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } body.is-book .bk-main:not(.wide)[data-sub="1"]:has([data-step="4"]) > form > .bk-t { position: static; width: auto; height: auto; clip-path: none; }
+    body.is-book .bk-main:not(.sec-last) .b-last { display: none; } body.is-book .bk-main:not(.sec-last) .b-next { display: inline !important; } body.is-book .bk-main:not(.sec-last) .fine.center { display: none; }
+    body.is-book .bk-steps li.cur { background: linear-gradient(90deg, var(--brand) var(--part, 100%), var(--line) var(--part, 100%)); }
+    body.is-book .bk-steps-cur { margin-bottom: 30px; }
+    /* page 1: photo and events, then name and phone */
+    .bk-split .bk-one[data-sub="1"] { min-height: 0; } .bk-split[data-sub="2"] .bk-hero, .bk-split[data-sub="2"] .bk-work { display: none; } .bk-one[data-sub="2"] .bk-secback { display: inline-flex !important; } .bk-one[data-sub="1"] :is(.bk-short) { display: none; } .bk-one[data-sub="1"]:not(.has-ev) .bk-bar { display: none; } .bk-one .sec .lede { margin: 0 0 6px !important; }
+    .bk-one .sec .bk-for { margin: 0 0 8px; }
+    /* choices: calm full rows with a tick */
+    .sec .pills { display: block; margin: 0; } .sec .pills .pill { width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none !important; color: var(--ink) !important; font-size: 18px; text-align: left; box-shadow: none; }
+    .sec .pills .pill::after { content: ''; flex: none; width: 24px; height: 24px; box-sizing: border-box; border: 1px solid #a99c8b; border-radius: 99px; } .sec .pills .pill[aria-pressed=true]::after { border-color: var(--brand); background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 4.500 3.200 3L11 1'/%3E%3C/svg%3E") center no-repeat; }
+    /* packages: short cards, the chosen one opens */
+    .pk-grid { gap: 10px !important; } body.is-book .pk { padding: 16px 18px !important; box-shadow: none !important; } .pk:not(.sel) ul, .pk .pk-btn, .pk .pk-svc { display: none !important; } .pk .pk-tag { position: static !important; justify-self: start; align-self: start; width: max-content; margin: 0 0 6px; transform: none !important; } .pk-compare { display: none; } .bk-pick { display: none; }
+    body.is-book .bk-bar .btn.primary { flex: 1; min-height: 54px; font-size: 17px; } body.is-book .bk-sum { display: none; }
+    .bk-check-l { margin: 0; } .bk-check-l > div:not(#chk-when), #chk-when > div { padding: 11px 0; border-bottom: 1px solid var(--line); } .bk-check-l dt { font-size: 13px; color: var(--stone); } .bk-check-l dd { margin: 2px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 16px; }
+    .sec .look-q { display: none; } .sec .pose-line { margin-top: 14px; padding-top: 12px; }
+    .sec .looks { margin-top: 0; gap: 12px !important; } .sec .looks img { aspect-ratio: auto !important; height: clamp(110px, 19svh, 220px); object-fit: cover; object-position: 50% 25%; }
+    body.is-book .bk-split[data-sub="1"] .bk-hero:not(:has(.bk-hero-empty)) { height: clamp(210px, calc(100svh - 545px), 380px); min-height: 0; } body.is-book .bk-split .bk-one[data-sub="1"] { padding-top: 20px; } .bk-one .ev-t { min-height: 90px; gap: 6px; padding: 8px 4px; } .bk-one .ev-pick legend { margin-bottom: 10px; }
+    .bk-check-l dt { flex: 0 0 34%; font-size: 14px !important; } .bk-check-l > div:not(#chk-when), #chk-when > div { display: flex; align-items: baseline; gap: 10px; padding: 0 !important; min-height: 46px; align-items: center; } .bk-check-l dd { flex: 1; min-width: 0; margin: 0 !important; } .bk-check-l dd .linkish { min-height: 44px; }
+  }
+  @media (max-width: 599px) and (prefers-reduced-motion: reduce) { .sec.on { animation: none; } }
+  /* ===== phones: ONE text scale. Only these sizes: cover, title, sub, body, small ===== */
+  @media (max-width: 599px) {
+    body.is-book { --t-cover: clamp(38px, 11.6vw, 48px); --t-title: 38px; --t-sub: 28px; --t-body: 16px; --t-small: 14px; font-size: var(--t-body); line-height: 1.55; }
+    html[lang=km] body.is-book { --t-title: 30px; --t-sub: 23px; line-height: 1.75; }
+    body.is-book .bk-cov { font-size: var(--t-cover) !important; line-height: 1.05 !important; }
+    body.is-book :is(.bk-t, .sec-t, .sec .bk-h) { font-size: var(--t-title) !important; line-height: 1.08 !important; margin-bottom: 12px !important; letter-spacing: -.005em; }
+    body.is-book :is(.ev-pick legend, .bk-work h2, .pk-name, .pk-price b, .evs h2, .sheet h2) { font: 400 var(--t-sub)/1.2 var(--serif) !important; letter-spacing: 0; font-variant-numeric: lining-nums; }
+    body.is-book .pk-price b { font: 500 22px/1.3 var(--sans) !important; } body.is-book .pk { margin: 0 !important; transform: none !important; } body.is-book .bk-for { line-height: 1.55; } body.is-book :is(.pk-help, .pk-help span) { font-size: var(--t-body) !important; } body.is-book .bk-work-t { font-size: var(--t-sub) !important; }
+    html[lang=km] body.is-book :is(.bk-t, .sec-t, .sec .bk-h, .ev-pick legend, .bk-work h2, .pk-name, .evs h2, .sheet h2) { line-height: 1.5 !important; }
+    body.is-book :is(.pill, .btn, .ev-t, .ev-t span:not(.sr), .bk-for, .lede, .sec .fine, .pk-desc, .pk-ask, .look span, .bk-check, .bk-check-l dd, .bk-main input:not([type=radio]):not([type=checkbox]), .bk-main textarea, .bk-main select, .bk-help, .bk-help span) { font-size: var(--t-body) !important; }
+    body.is-book :is(.bk-l, .bk-steps-cur, .bk-steps-cur *, .bk-place, .bk-main .fine.center, .bk-short, .bk-check-l dt, .pk ul, .pk ul *, .pk-price span, .pk-tag, .err, .bk-l small) { font-size: var(--t-small) !important; }
+    body.is-book .pk-desc { font-weight: 400; color: var(--stone); } body.is-book .pk-ask { font: 400 var(--t-body)/1.5 var(--sans) !important; } body.is-book .pk-tag { letter-spacing: 0 !important; text-transform: none !important; font-weight: 500; }
+    body.is-book .bk-bar .btn { font-weight: 500; } body.is-book header :is(a, button, span):not(.brand, .brand *, .skip-link) { font-size: var(--t-body) !important; } body.is-book .bk-main :is(label, button) > span:not(.sr, .pk *) { font-size: inherit; }
+  }
+  /* ===== back and next: always at the top, in sight while you scroll ===== */
+  body.is-book .bk-nav { position: sticky; top: 0; z-index: 8; margin: 0 0 26px; background: var(--ivory); }
+  .bk-nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--ivory), transparent); pointer-events: none; }
+  .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; min-height: 68px; }
+  .nb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 99px; border: 1px solid transparent; padding: 0 20px; font: 500 16px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+  .nb svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .nb-back { justify-self: start; background: none; border-color: #cdbfae; color: var(--ink); padding: 0 20px 0 14px; } .nb-go { justify-self: end; background: var(--brand); border-color: var(--brand); color: #fff; padding: 0 14px 0 22px; }
+  .nb-go.wait { background: none; color: var(--brand); } .nb:disabled { opacity: .6; } .nb:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; } @media (hover: hover) { .nb-back:hover { border-color: var(--ink); } .nb-go:not(.wait):hover { background: #245230; } }
+  .bk-mid { margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 15px; color: var(--stone); white-space: nowrap; min-width: 0; } .bk-mid b { font-weight: 500; color: var(--ink); } .bk-mid .bk-pick { display: inline; font: inherit; color: var(--stone); } .bk-n { font-size: 14px; }
+  body.is-book .bk-nav .bk-steps { margin: 0; } body.is-book #ferr:not(:empty) { margin: 0 0 18px; }
+  /* page 1: the button sits on the question's own line */
+  body.is-book #bk[data-step="1"] { position: relative; } body.is-book .bk-nav.one { position: absolute; right: 0; top: -8px; margin: 0; background: none; } .bk-nav.one::after, .bk-nav.one .bk-steps, .bk-nav.one .bk-mid, .bk-nav.one .nb-none { display: none !important; } .bk-nav.one .bk-row { display: block; min-height: 0; } .bk-nav.one .nb-back { display: none; } .bk-one .ev-pick legend { min-height: 34px; padding-right: 132px; box-sizing: border-box; } .bk-one #ferr:not(:empty) { margin: 0 0 12px; padding-right: 140px; }
+  /* chosen things carry a clear tick */
+  .ev-t, body.is-book .pk { position: relative; } .ev-t:has(input:checked)::after, .ev-o.on::after, body.is-book .pk.sel::after { content: ''; position: absolute; top: 9px; right: 9px; width: 20px; height: 20px; border-radius: 99px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9' fill='none' stroke='%23183a20' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 4.500 3 3L10 1'/%3E%3C/svg%3E") center no-repeat; }
+  @media (max-width: 599px) { body.is-book .pk.sel { border-color: var(--brand) !important; box-shadow: 0 0 0 1px var(--brand) !important; } body.is-book .pk::after { content: ''; position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; box-sizing: border-box; border: 1px solid #a99c8b; border-radius: 99px; } body.is-book .pk.sel::after { top: 16px; right: 16px; width: 24px; height: 24px; border: 0; background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 4.500 3.200 3L11 1'/%3E%3C/svg%3E") center no-repeat; } }
+  @media (min-width: 600px) { body.is-book .pk.sel::after { content: none; } }
+  @media (max-width: 599px) {
+    body.is-book .bk-main { min-height: 0; padding-top: 0 !important; } body.is-book .bk-split .bk-one[data-sub="1"] { padding-top: 22px !important; } body.is-book .bk-nav:not(.one), body.is-book .bk-one[data-sub="2"] .bk-nav.one { margin: 0 -12px 24px; padding: 0 12px; }
+    .bk-row, .bk-one[data-sub="2"] .bk-nav.one .bk-row { min-height: 64px; gap: 12px; grid-template-columns: auto minmax(0, 1fr) auto; } .nb-back { width: 46px; padding: 0; } .nb-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .nb-go { padding: 0 12px 0 18px; } .bk-mid { flex-direction: column; align-items: flex-start; gap: 3px; overflow: hidden; } .bk-mid b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .bk-mid .bk-pick { display: none; } .bk-n { font-size: 13px; line-height: 1; } .bk-mid b { line-height: 1.2; }
+    body.is-book .bk-one[data-sub="1"]:not(.has-ev) .bk-nav { display: none; } .bk-one[data-sub="1"]:not(.has-ev) .ev-pick legend { padding-right: 0; }
+    body.is-book .bk-one[data-sub="2"] .bk-nav.one { position: sticky; top: 0; background: var(--ivory); } .bk-one[data-sub="2"] .bk-nav.one .bk-row { display: grid; min-height: 64px; } .bk-one[data-sub="2"] .bk-nav.one .nb-back { display: inline-flex; } .bk-one[data-sub="2"] .bk-nav.one .bk-mid { display: flex !important; }
+    body.is-book .bk-main:not(.sec-last) .b-last { display: none; }
+    .bk-short { margin-top: 26px; }
+  }
+  .bk-hero-img.soft { filter: blur(6px); transform: scale(1.03); } .bk-hero-img:not([src]) { opacity: 0; }
+  .gal-open { background: #ede5d8; overflow: hidden; } .gal-open img:not([src]) { opacity: 0; } .gal-open img { transition: opacity .3s; } .gal-open[style] img { width: 100%; height: 100%; object-fit: cover; }
+  .gsave { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(24, 18, 13, .55); } .gsave section { width: min(100%, 420px); background: #fdfaf5; color: var(--ink); border-radius: 22px; padding: 20px; box-sizing: border-box; } .gsave header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .gsave h2 { margin: 0; font: 400 26px/1.3 var(--serif); }
+  .gs-o { display: grid; gap: 4px; width: 100%; min-height: 72px; padding: 14px 18px; margin-top: 10px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); text-align: left; font: 400 15px/1.5 var(--sans); cursor: pointer; } .gs-o b { font-weight: 500; font-size: 17px; } .gs-o span { color: var(--stone); } .gs-o:hover { border-color: var(--brand); } .gs-o:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (max-width: 599px) { .gsave { place-items: end stretch; padding: 0; } .gsave section { width: 100%; border-radius: 22px 22px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); } }
 </style>
 </head>
 <body>
@@ -552,7 +719,7 @@
       p1: 'A reply within 24 hours', p2: 'Ideas and prices made for your event', p3: 'Your details stay private', fine: 'We only use your details to reply to you.',
       another: 'Send another request', closed: 'We are not taking new bookings right now. Please check back soon.', prev: 'Previous photo', nextPhoto: 'Next photo', heart: 'Choose this photo', noPhotos: 'No photos in this set yet.', loading: 'Loading',
       navBook: 'Book', navPf: 'Work', pfEyebrow: 'Portfolio', pfTitle: 'Our work', pfLede: 'Photos from weddings and events we have photographed.', pfAll: 'All', pfMore: 'More', pfSoon: 'Photos are coming soon.', pfCtaTitle: 'Planning a wedding or event?', pfCtaText: 'Tell us about it and we will reply with ideas and prices.', photo: 'Photo' },
-    km: { choose: 'ជ្រើសរើសប៉ូសដែលអ្នកចូលចិត្ត', tapHeart: 'ចុចបេះដូងលើរូបដែលអ្នកចូលចិត្ត។ ចុចលើរូបដើម្បីមើលធំ និងសរសេរចំណាំ។', chosen: 'បានជ្រើស', of: 'នៃ', send: 'ផ្ញើការជ្រើសរើសរបស់ខ្ញុំ',
+    km: { choose: 'ជ្រើសរើសស្ដាយថតរូបដែលអ្នកចូលចិត្ត', tapHeart: 'ចុចបេះដូងលើរូបដែលអ្នកចូលចិត្ត។ ចុចលើរូបដើម្បីមើលធំ និងសរសេរចំណាំ។', chosen: 'បានជ្រើស', of: 'នៃ', send: 'ផ្ញើការជ្រើសរើសរបស់ខ្ញុំ',
       yourName: 'ឈ្មោះរបស់អ្នក', noteAll: 'មានអ្វីចង់ប្រាប់យើងបន្ថែមទេ? (មិនចាំបាច់)', sentTitle: 'អរគុណ', sentText: 'ការជ្រើសរើសរបស់អ្នកត្រូវបានផ្ញើ។ យើងនឹងទាក់ទងអ្នកឆាប់ៗ។',
       alreadySent: 'អ្នកបានផ្ញើការជ្រើសរើសរួចហើយ នៅ', note: 'ចំណាំសម្រាប់រូបនេះ (មិនចាំបាច់)', close: 'បិទ', like: 'ខ្ញុំចូលចិត្តរូបនេះ', unlike: 'បានជ្រើស', saveNote: 'រក្សាទុកចំណាំ',
       max: 'អ្នកអាចជ្រើសបានរហូតដល់', photos: 'រូប', bookEyebrow: 'អាពាហ៍ពិពាហ៍ និងកម្មវិធី', bookTitle: 'កក់ការថតរូប', bookLede: 'ប្រាប់យើងអំពីកម្មវិធីរបស់អ្នក។ យើងនឹងឆ្លើយតបក្នុងរយៈពេល ២៤ ម៉ោង ជាមួយគំនិត និងតម្លៃ។',
@@ -760,7 +927,7 @@
       eyebrow: 'Book a photoshoot', t1: 'Let’s plan <em>your day</em>', lede1: 'Tell us a little about you. We reply within {h} hours with ideas and prices.',
       name: 'Your name', nameEg: 'e.g. Dara', phone: 'Phone number', phoneEg: 'e.g. 012 345 678', event: 'Type of event', pick: 'Choose…', other: 'Something else',
       cont: 'Continue', back: 'Back', small1: 'Your details stay private · no payment now · after your day, you open your photos with this phone number',
-      notSure: 'Not sure yet?', seeWork: 'See our work so far', viewWork: 'View our work', place: 'Phnom Penh · Cambodia', kept: 'Your answers here are kept while you look.',
+      notSure: 'Not sure yet?', seeWork: 'See our work so far', viewWork: 'View our work', place: 'Phnom Penh · Cambodia', kept: 'Your answers here are kept while you look.', small1s: 'Private. Nothing to pay now.', workT: 'Our work', aboutT: 'A little about you', moreT: 'A few more details', checkT: 'Check your request', eventQ: 'What are we celebrating?', eventAll: 'What is the event?', evSearch: 'Search, e.g. baby shower', evOther: 'Another event', evUse: 'Use', evClose: 'Close', notListed: 'It is not in the list', evPick: 'Please choose your event.', workAll: 'See all',
       s1: 'About you', s2: 'Package', s3: 'Your vision', s4: 'Date & place',
       e2: 'Your package', t2: 'Choose your <em>package</em>', for: 'For', change: 'change', guide: 'prices are a starting guide, confirmed after we talk.',
       need: 'What do you need?', from: 'from', onRequest: 'Price on request', choose: 'Choose', selected: 'Selected', rec: 'Recommended',
@@ -769,9 +936,9 @@
       matters: 'What matters most to you?', mattersSub: 'Pick any. It helps us plan the right price.', howLong: 'About how long?', howLongEg: '2 hours, half day, full day…',
       anything: 'Anything else', how: 'How it works', how1: 'Tell us what you need here.', how2: 'We reply within {h} hours with a price for your day.', how3: 'You decide. No payment until you are happy.',
       t3: 'How would you like <em>your photos?</em>', newFor: 'This is a newer kind of day for us, so we will plan it closely with you. You can see our work so far to get a feel for our style.',
-      style: 'Posing style', pickAny: 'pick any', look: 'The look', lookSub: 'The same photo, edited four ways. Which one feels like you?',
+       pickAny: 'pick any', look: 'The look', lookSub: 'The same photo, edited four ways. Which one feels like you?',
       poses: 'Poses', optional: 'optional', posesSub: 'Pick poses you love from our work, or add your own ideas. Or leave it to us: we will suggest poses for your day.',
-      suggest: 'Let us suggest', pickMine: 'Pick poses myself', editMine: 'Edit my poses', yourList: 'Your list', upTo: 'up to 10', onList: 'on your list', remove: 'Remove',
+      poseLine: 'We will suggest the poses.', poseOwn: 'Pick my own', yourList: 'Your list', upTo: 'up to 10', onList: 'on your list', remove: 'Remove',
       pickPoses: 'Pick poses', done: 'Done', add: 'Add', added: 'Added', ownIdeas: 'Your own ideas', upload: 'Add photos of poses you like', uploadSub: 'Up to 3 photos. Only we see them.',
       links: 'Links (Pinterest, Instagram…)', feeling: 'The feeling you want', feelingEg: 'e.g. calm and natural, lots of laughing', max10: 'You can pick up to 10 poses.', noPoses: 'Poses from our work will show here soon.',
       t4: 'When and <em>where?</em>', sub4: 'Not sure yet? A rough idea is fine.', date: 'Date', time: 'Start time', timeEg: 'Morning, afternoon, evening or a time', where: 'Place', whereEg: 'Venue or area, e.g. Phnom Penh',
@@ -786,7 +953,7 @@
       eyebrow: 'កក់ការថតរូប', t1: 'រៀបចំ <em>ថ្ងៃរបស់អ្នក</em>', lede1: 'ប្រាប់យើងបន្តិចអំពីអ្នក។ យើងឆ្លើយតបក្នុងរយៈពេល {h} ម៉ោង ជាមួយគំនិត និងតម្លៃ។',
       name: 'ឈ្មោះ', nameEg: 'ឧ. ដារ៉ា', phone: 'លេខទូរស័ព្ទ', phoneEg: 'ឧ. 012 345 678', event: 'ប្រភេទកម្មវិធី', pick: 'ជ្រើស…', other: 'ផ្សេងទៀត',
       cont: 'បន្ត', back: 'ថយក្រោយ', small1: 'ព័ត៌មានរបស់អ្នករក្សាជាឯកជន · មិនទាន់បង់ប្រាក់ · ក្រោយថ្ងៃថត អ្នកបើករូបដោយប្រើលេខទូរស័ព្ទនេះ',
-      notSure: 'មិនទាន់ប្រាកដ?', seeWork: 'មើលស្នាដៃរបស់យើង', viewWork: 'មើលស្នាដៃ', place: 'ភ្នំពេញ · កម្ពុជា', kept: 'ចម្លើយរបស់អ្នកនៅទីនេះត្រូវរក្សាទុក ពេលអ្នកមើលស្នាដៃ។',
+      notSure: 'មិនទាន់ប្រាកដ?', seeWork: 'មើលស្នាដៃរបស់យើង', viewWork: 'មើលស្នាដៃ', place: 'ភ្នំពេញ · កម្ពុជា', kept: 'ចម្លើយរបស់អ្នកនៅទីនេះត្រូវរក្សាទុក ពេលអ្នកមើលស្នាដៃ។', small1s: 'ឯកជន។ មិនទាន់បង់ប្រាក់ទេ។', workT: 'ស្នាដៃរបស់យើង', aboutT: 'អំពីអ្នកបន្តិច', moreT: 'ព័ត៌មានបន្ថែម', checkT: 'ពិនិត្យសំណើរបស់អ្នក', eventQ: 'តើជាកម្មវិធីអ្វី?', eventAll: 'តើជាកម្មវិធីអ្វី?', evSearch: 'ស្វែងរក ឧ. ខួបកំណើត', evOther: 'កម្មវិធីផ្សេងទៀត', evUse: 'ប្រើ', evClose: 'បិទ', notListed: 'មិនមានក្នុងបញ្ជី', evPick: 'សូមជ្រើសកម្មវិធីរបស់អ្នក។', workAll: 'មើលទាំងអស់',
       s1: 'អំពីអ្នក', s2: 'កញ្ចប់', s3: 'ចំណង់របស់អ្នក', s4: 'ពេល និងទីកន្លែង',
       e2: 'កញ្ចប់សេវា', t2: 'ជ្រើស <em>កញ្ចប់</em>', for: 'សម្រាប់', change: 'ប្ដូរ', guide: 'តម្លៃជាការណែនាំដំបូង បញ្ជាក់ក្រោយពេលនិយាយគ្នា។',
       need: 'អ្នកត្រូវការអ្វី?', from: 'ចាប់ពី', onRequest: 'តម្លៃតាមការស្នើ', choose: 'ជ្រើស', selected: 'បានជ្រើស', rec: 'ណែនាំ',
@@ -795,11 +962,11 @@
       matters: 'អ្វីសំខាន់បំផុតសម្រាប់អ្នក?', mattersSub: 'ជ្រើសប៉ុន្មានក៏បាន។ វាជួយយើងគិតតម្លៃត្រឹមត្រូវ។', howLong: 'រយៈពេលប្រហែល?', howLongEg: '២ ម៉ោង កន្លះថ្ងៃ ពេញមួយថ្ងៃ…',
       anything: 'ផ្សេងៗ', how: 'របៀបដំណើរការ', how1: 'ប្រាប់យើងនៅទីនេះពីអ្វីដែលអ្នកត្រូវការ។', how2: 'យើងឆ្លើយតបក្នុង {h} ម៉ោង ជាមួយតម្លៃសម្រាប់ថ្ងៃរបស់អ្នក។', how3: 'អ្នកសម្រេចចិត្ត។ មិនបង់ប្រាក់ទេ រហូតដល់អ្នកពេញចិត្ត។',
       t3: 'តើអ្នកចង់បាន <em>រូបបែបណា?</em>', newFor: 'នេះជាប្រភេទថ្ងៃថ្មីសម្រាប់យើង ដូច្នេះយើងនឹងរៀបចំជាមួយអ្នកយ៉ាងជិតស្និទ្ធ។ អ្នកអាចមើលស្នាដៃរបស់យើង ដើម្បីដឹងពីស្ទីលរបស់យើង។',
-      style: 'រចនាប័ទ្មតាំងខ្លួន', pickAny: 'ជ្រើសប៉ុន្មានក៏បាន', look: 'ពណ៌រូបថត', lookSub: 'រូបដដែល កែបួនបែប។ តើមួយណាដែលស័ក្តិសមនឹងអ្នក?',
-      poses: 'ការតាំងខ្លួន', optional: 'មិនចាំបាច់', posesSub: 'ជ្រើសប៉ូសដែលអ្នកចូលចិត្តពីស្នាដៃរបស់យើង ឬបន្ថែមគំនិតរបស់អ្នក។ ឬទុកឲ្យយើង៖ យើងនឹងណែនាំប៉ូសសម្រាប់ថ្ងៃរបស់អ្នក។',
-      suggest: 'ឲ្យយើងណែនាំ', pickMine: 'ខ្ញុំជ្រើសប៉ូសខ្លួនឯង', editMine: 'កែប៉ូសរបស់ខ្ញុំ', yourList: 'បញ្ជីរបស់អ្នក', upTo: 'រហូតដល់ ១០', onList: 'នៅក្នុងបញ្ជី', remove: 'ដកចេញ',
-      pickPoses: 'ជ្រើសប៉ូស', done: 'រួចរាល់', add: 'បន្ថែម', added: 'បានបន្ថែម', ownIdeas: 'គំនិតរបស់អ្នក', upload: 'បន្ថែមរូបប៉ូសដែលអ្នកចូលចិត្ត', uploadSub: 'រហូតដល់ ៣ រូប។ មានតែយើងទេដែលឃើញ។',
-      links: 'តំណ (Pinterest, Instagram…)', feeling: 'អារម្មណ៍ដែលអ្នកចង់បាន', feelingEg: 'ឧ. ស្ងប់ និងធម្មជាតិ សើចច្រើន', max10: 'អ្នកអាចជ្រើសបានរហូតដល់ ១០ ប៉ូស។', noPoses: 'ប៉ូសពីស្នាដៃរបស់យើងនឹងបង្ហាញនៅទីនេះឆាប់ៗ។',
+       pickAny: 'ជ្រើសប៉ុន្មានក៏បាន', look: 'ពណ៌រូបថត', lookSub: 'រូបដដែល កែបួនបែប។ តើមួយណាដែលស័ក្តិសមនឹងអ្នក?',
+      poses: 'ស្ដាយថតរូប', optional: 'មិនចាំបាច់', posesSub: 'ជ្រើសស្ដាយថតរូបដែលអ្នកចូលចិត្តពីស្នាដៃរបស់យើង ឬបន្ថែមគំនិតរបស់អ្នក។ ឬទុកឲ្យយើង៖ យើងនឹងណែនាំស្ដាយថតរូបសម្រាប់ថ្ងៃរបស់អ្នក។',
+      poseLine: 'ស្ដាយថតរូប៖ យើងនឹងណែនាំជូនអ្នក។', poseOwn: 'ជ្រើសខ្លួនឯង', yourList: 'បញ្ជីរបស់អ្នក', upTo: 'រហូតដល់ ១០', onList: 'នៅក្នុងបញ្ជី', remove: 'ដកចេញ',
+      pickPoses: 'ជ្រើសស្ដាយថតរូប', done: 'រួចរាល់', add: 'បន្ថែម', added: 'បានបន្ថែម', ownIdeas: 'គំនិតរបស់អ្នក', upload: 'បន្ថែមរូបស្ដាយថតរូបដែលអ្នកចូលចិត្ត', uploadSub: 'រហូតដល់ ៣ រូប។ មានតែយើងទេដែលឃើញ។',
+      links: 'តំណ (Pinterest, Instagram…)', feeling: 'អារម្មណ៍ដែលអ្នកចង់បាន', feelingEg: 'ឧ. ស្ងប់ និងធម្មជាតិ សើចច្រើន', max10: 'អ្នកអាចជ្រើសបានរហូតដល់ ១០ ស្ដាយថតរូប។', noPoses: 'ស្ដាយថតរូបពីស្នាដៃរបស់យើងនឹងបង្ហាញនៅទីនេះឆាប់ៗ។',
       t4: 'ពេលណា និង <em>នៅឯណា?</em>', sub4: 'មិនទាន់ប្រាកដ? គំនិតប្រហាក់ប្រហែលក៏បាន។', date: 'កាលបរិច្ឆេទ', time: 'ម៉ោងចាប់ផ្ដើម', timeEg: 'ព្រឹក រសៀល ល្ងាច ឬម៉ោងជាក់លាក់', where: 'ទីកន្លែង', whereEg: 'ទីតាំង ឬតំបន់ ឧ. ភ្នំពេញ',
       guests: 'ភ្ញៀវ', pay: 'សំណួរអំពីការបង់ប្រាក់', payEg: 'ឧ. តើខ្ញុំអាចបង់ពីរដងបានទេ?', notes: 'ផ្សេងៗ', notesEg: 'ទំនៀមគ្រួសារ ពេលវេលា ពេលពិសេស…', nofix: 'កាលបរិច្ឆេទមិនទាន់កំណត់',
       summary: 'សំណើរបស់អ្នក', edit: 'កែ', send: 'ផ្ញើសំណើ', sending: 'កំពុងផ្ញើ', small4: 'មិនទាន់បង់ប្រាក់ · យើងឆ្លើយតបក្នុង {h} ម៉ោង', ours: 'របស់យើង', yours: 'របស់អ្នក', none: 'មិនទាន់មាន', custom: 'តម្លៃផ្ទាល់ខ្លួន',
@@ -811,7 +978,6 @@
   };
   function TB(k) { var v = (LB[lang] && LB[lang][k]) || LB.en[k] || k; return String(v).replace('{h}', B && B.reply_hours ? B.reply_hours : 24); }
   function kmSpan(enText, kmText) { return lang === 'en' && kmText ? ' <span class="kmline" lang="km">' + esc(kmText) + '</span>' : ''; }
-  var STYLES = [['natural', 'Natural & candid', 'ធម្មជាតិ'], ['classic', 'Classic & formal', 'បុរាណ និងផ្លូវការ'], ['romantic', 'Romantic', 'មនោសញ្ចេតនា'], ['fun', 'Fun & playful', 'សប្បាយ'], ['cinematic', 'Cinematic', 'បែបភាពយន្ត']];
   var LOOKS = [['clean', 'Clean & bright', 'ភ្លឺស្អាត', 'Light, crisp, true colours.', 'ភ្លឺ ច្បាស់ ពណ៌ពិត។'], ['natural', 'Natural', 'ធម្មជាតិ', 'Just how the day felt.', 'ដូចអារម្មណ៍នៃថ្ងៃនោះ។'],
     ['film', 'Film', 'បែបហ្វីល', 'Soft contrast, gentle grain, timeless.', 'ពន្លឺទន់ គ្រាប់ស្រាលៗ មិនចាស់។'], ['golden', 'Golden', 'ពណ៌មាស', 'Warm light and glowing skin.', 'ពន្លឺកក់ក្ដៅ និងស្បែកភ្លឺ។']];
   var NEEDS = [['photos', 'Lots of edited photos', 'រូបកែច្រើន'], ['fast', 'Fast delivery', 'ប្រគល់លឿន'], ['originals', 'All original photos', 'រូបដើមទាំងអស់'], ['album', 'Prints & album', 'រូបបោះពុម្ព និងអាល់ប៊ុម'],
@@ -822,7 +988,19 @@
   function evById(id) { return B && B.events ? B.events.filter(function (e) { return e.id === id; })[0] : null; }
   function evName(e) { return e ? (lang === 'km' && e.km ? e.km : e.name) : ''; }
   function services(e) { var s = []; ['photo', 'video', 'photo_video'].forEach(function (x) { if (e && e.packages.some(function (p) { return p.service === x; })) s.push(x); }); return s; }
-  function pkName(p) { return lang === 'km' && p.name_km ? p.name_km : p.name; }
+  // Package text in Khmer: names stay as typed; ready-made lines and values like "4 hours" are translated by the page.
+  var PK_KM = { 'for a short, simple day.': 'សម្រាប់ថ្ងៃខ្លី និងសាមញ្ញ។', 'the full story of your day.': 'រឿងរ៉ាវពេញលេញនៃថ្ងៃរបស់អ្នក។', 'every moment, with a printed album.': 'គ្រប់ពេលវេលា ជាមួយអាល់ប៊ុមបោះពុម្ព។', 'coverage': 'រយៈពេលថត', 'photographers': 'អ្នកថតរូប', 'edited photos': 'រូបកែរួច', 'sneak peek': 'រូបមើលមុន', 'full delivery': 'ប្រគល់ពេញ', 'all original photos': 'រូបដើមទាំងអស់', 'online gallery': 'វិចិត្រសាលអនឡាញ', 'prints & album': 'រូបបោះពុម្ព និងអាល់ប៊ុម', 'equipment': 'ឧបករណ៍', 'a short film of the best moments.': 'ខ្សែភាពយន្តខ្លីនៃពេលល្អបំផុត។', 'your story in a few minutes, plus clips to share.': 'រឿងរបស់អ្នកក្នុងប៉ុន្មាននាទី និងឃ្លីបសម្រាប់ចែករំលែក។', 'the whole day on film, from the air too.': 'ថ្ងៃទាំងមូលជាវីដេអូ រួមទាំងពីលើអាកាស។', 'videographers': 'អ្នកថតវីដេអូ', 'highlight film': 'វីដេអូសង្ខេប', 'short clips for social': 'ឃ្លីបខ្លីសម្រាប់បណ្ដាញសង្គម', 'full ceremony video': 'វីដេអូពិធីពេញ', 'drone shots': 'ការថតដោយដ្រូន', 'delivery': 'ការប្រគល់', 'raw footage': 'វីដេអូដើម', 'photos and a short highlight film.': 'រូបថត និងវីដេអូសង្ខេបខ្លី។', 'the full story in photos and film.': 'រឿងពេញលេញជារូបថត និងវីដេអូ។', 'everything, with an album and drone.': 'គ្រប់យ៉ាង ជាមួយអាល់ប៊ុម និងដ្រូន។', 'extra hour': 'ម៉ោងបន្ថែម', 'extra photographer': 'អ្នកថតរូបបន្ថែម', 'rush delivery (3 days)': 'ប្រគល់ប្រញាប់ (៣ ថ្ងៃ)', 'printed album': 'អាល់ប៊ុមបោះពុម្ព', 'drone': 'ដ្រូន', 'full day': 'ពេញមួយថ្ងៃ', 'half day': 'កន្លះថ្ងៃ', 'camera kit': 'ឈុតកាមេរ៉ា', 'yes': 'មាន', 'no': 'គ្មាន', 'unlimited': 'មិនកំណត់' };
+  function pkKm(s) {
+    s = String(s == null ? '' : s).trim(); if (!(lang === 'km') || !/[a-z]/i.test(s) || /[\u1780-\u17ff]/.test(s)) return s;
+    if (PK_KM[s.toLowerCase()]) return PK_KM[s.toLowerCase()];
+    var o = s, n = '(\\d+(?:\\s?[-–]\\s?\\d+)?\\+?)';
+    [[n + '[- ]page album', 'អាល់ប៊ុម $1 ទំព័រ'], [n + ' (?:edited )?(?:photos?|pictures?)', '$1 រូប'], [n + ' prints?', 'បោះពុម្ព $1 រូប'], [n + '(?: short)? clips?', 'ឃ្លីប $1'], [n + ' albums?', 'អាល់ប៊ុម $1'], [n + ' photographers?', 'អ្នកថតរូប $1 នាក់'], [n + ' videographers?', 'អ្នកថតវីដេអូ $1 នាក់'],
+      ['same day', 'ក្នុងថ្ងៃតែមួយ'], ['full day', 'ពេញមួយថ្ងៃ'], ['half day', 'កន្លះថ្ងៃ'], [n + ' minutes?', '$1 នាទី'], [n + ' hours?', '$1 ម៉ោង'], [n + ' days?', '$1 ថ្ងៃ'], [n + ' weeks?', '$1 សប្ដាហ៍'], [n + ' months?', '$1 ខែ'], [n + ' years?', '$1 ឆ្នាំ'],
+      ['assistants?', 'ជំនួយការ'], ['light(?:ing|s)?', 'ភ្លើងបំភ្លឺ'], ['drone', 'ដ្រូន'], ['album', 'អាល់ប៊ុម'], ['camera', 'កាមេរ៉ា'], ['(?:with)?in', 'ក្នុង'], ['and', 'និង'], ['&', 'និង']
+    ].forEach(function (r) { o = o.replace(new RegExp(r[0] === '&' ? '&' : '(?:^|\\b)' + r[0] + '(?![a-z])', 'gi'), r[1]); });
+    return /[a-z]/i.test(o) ? s : o; // never half and half
+  }
+  function pkName(p) { return p.name || ''; } // package names (Silver, Gold…) stay the same in both languages
   function priceHtml(p) { return p.price == null ? '<span class="pk-ask">' + TB('onRequest') + '</span>' : '<b>$' + p.price.toLocaleString('en-US') + '</b> <span>' + TB('from') + '</span>'; }
   function tgUrl() { var t = String(B && B.telegram || '').trim().replace(/^@/, '').replace(/^https?:\/\/t\.me\//, ''); return t ? 'https://t.me/' + encodeURIComponent(t) : ''; }
   function contactBtns() {
@@ -834,25 +1012,89 @@
     var names = ['s1', 's2', 's3', 's4'];
     return '<ol class="bk-steps" aria-label="Steps">' + names.map(function (k, i) {
       return '<li class="' + (i + 1 === n ? 'cur' : i + 1 < n ? 'done' : '') + '"' + (i + 1 === n ? ' aria-current="step"' : '') + '><span class="n">0' + (i + 1) + '</span>' + (i + 1 === n ? '<span class="l">' + TB(k) + '</span>' : '<span class="sr">' + TB(k) + '</span>') + '</li>';
-    }).join('<li class="ln" aria-hidden="true"></li>') + '</ol><p class="bk-steps-cur" aria-hidden="true">0' + n + ' · ' + TB(names[n - 1]) + '</p>';
+    }).join('') + '</ol>';
   }
-  function bar(backTo, label, contLabel, extra) {
-    return '<div class="bk-bar">' + (backTo ? '<button type="button" class="btn ghost" data-go="' + backTo + '">← ' + TB('back') + '</button>' : '<span></span>') +
-      '<span class="bk-pick">' + (label || '') + '</span><button type="submit" class="btn primary">' + (contLabel || TB('cont')) + ' →</button></div>' + (extra || '');
+  function bar(n, backTo, label, contLabel) {
+    return '<div class="bk-nav' + (n === 1 ? ' one' : '') + '"><div class="bk-row">' +
+      (backTo ? '<button type="button" class="nb nb-back" data-back="1" aria-label="' + TB('back') + '">' + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>' + '<span>' + TB('back') + '</span></button>' : '<span class="nb-none"></span>') +
+      (n === 1 ? '<span class="bk-mid"></span>' : '<p class="bk-mid"><b>' + TB('s' + n) + '</b>' + (label ? '<span class="bk-pick">' + label + '</span>' : '') + '<span class="bk-n">' + n + ' / 4</span></p>') +
+      '<button type="submit" class="nb nb-go">' + (contLabel ? '<span class="b-last">' + contLabel + '</span><span class="b-next">' + TB('cont') + '</span>' : '<span>' + TB('cont') + '</span>') + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>' + '</button></div>' + steps(n) + '</div><div id="ferr" role="alert"></div>';
   }
+  // Phones show one small section at a time; bigger screens show the whole step.
+  function sec(n, title, body) { return '<div class="sec" data-sec="' + n + '">' + (title ? '<h2 class="sec-t">' + title + '</h2>' : '') + body + '</div>'; }
+  function onPhone() { return !!(window.matchMedia && matchMedia('(max-width: 599px)').matches); }
+  function secCount() { return main.querySelectorAll('.sec').length || 1; }
+  function applySec() {
+    var all = main.querySelectorAll('.sec'), n = all.length || 1; A.sub = Math.min(Math.max(Number(A.sub) || 1, 1), n);
+    all.forEach(function (x) { x.classList.toggle('on', Number(x.dataset.sec) === A.sub); });
+    var m = main.querySelector('.bk-main'), sp = main.querySelector('.bk-split'); if (m) { m.dataset.sub = A.sub; m.classList.toggle('sec-last', A.sub === n); m.style.setProperty('--part', Math.round(A.sub / n * 100) + '%'); } if (sp) sp.dataset.sub = A.sub;
+  }
+  var SCR = {}, HB = null;
+  function spot() { return A.step + '.' + (onPhone() ? A.sub || 1 : 0); }
+  function markSpot() { SCR[spot()] = window.scrollY; }
+  function landed(back) { window.scrollTo(0, back ? SCR[spot()] || 0 : 0); ready1(); }
+  function hist(first) { // one entry per screen in the browser history
+    try { var st = history.state || {}, o = { bk: first ? st.bk || 0 : (st.bk || 0) + 1, s: A.step, sub: A.sub || 1 }; if (first) history.replaceState(o, ''); else history.pushState(o, ''); } catch (e) { }
+  }
+  function goBack() {
+    var f0 = document.getElementById('bk'); if (f0) readForm(f0); markSpot();
+    var plain = function () { HB = null; if (onPhone() && A.sub > 1) setSec(A.sub - 1, true); else if (A.step > 1) go(A.step - 1, 99, true); hist(true); };
+    try { if (history.state && history.state.bk > 0) { HB = setTimeout(plain, 400); history.back(); return; } } catch (e) { }
+    plain();
+  }
+  window.addEventListener('popstate', function (ev) {
+    if (params.g || params.s || !document.body.classList.contains('is-book') || !B) return;
+    clearTimeout(HB); HB = null; var st = ev.state, x = document.querySelector('.evs [data-evx]');
+    if (x || document.querySelector('.psheet')) { if (x) x.click(); else closeSheet(); hist(); return; } // back closes an open panel first
+    if (!st || !st.s || A.sent) return;
+    var f = document.getElementById('bk'); if (f) readForm(f); markSpot();
+    A.step = st.s; A.sub = st.sub || 1; keep(); renderBook(); landed(true);
+  });
+  // page 1: the button turns solid when event, name and phone are all there
+  function ready1() {
+    var f = document.getElementById('bk'), b = f && f.querySelector('.nb-go'); if (!b) return;
+    b.classList.toggle('wait', f.dataset.step === '1' && !(A.event_id && (onPhone() && A.sub === 1 || f.elements.name.value.trim() && f.elements.phone.value.replace(/\D/g, '').length >= 6)));
+  }
+  function setSec(n, back) { if (!back) markSpot(); var was = A.sub; A.sub = n; keep(); applySec(); if (!back && was !== n) hist(); landed(back); var h = main.querySelector('.sec.on .sec-t'); if (h && onPhone()) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   function forLine(e) { return '<p class="bk-for">' + TB('for') + ' <b>' + esc(evName(e)) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button></p>'; }
   function img(id, size, alt, cls) { return '<img class="bimg' + (cls ? ' ' + cls : '') + '" data-bid="' + esc(id) + '" data-size="' + (size || 'thumb') + '" alt="' + esc(alt || '') + '"' + (IMG[(size || 'thumb') + id] ? ' src="' + IMG[(size || 'thumb') + id] + '"' : '') + ' />'; }
+  // ----- photo loader: nearest photos first, a few at a time, and kept in this browser so the next visit is instant -----
+  var PQ = [], PBUSY = 0, PDB = null, PINF = {};
+  function pdb() {
+    return PDB || (PDB = new Promise(function (res) { try { var q = indexedDB.open('phka-photos', 1); q.onupgradeneeded = function () { q.result.createObjectStore('p'); }; q.onsuccess = function () { res(q.result); }; q.onerror = q.onblocked = function () { res(null); }; } catch (e) { res(null); } }));
+  }
+  function pGet(k) { return pdb().then(function (d) { return !d ? null : new Promise(function (res) { try { var q = d.transaction('p').objectStore('p').get(k); q.onsuccess = function () { var x = q.result; res(x && x.t > Date.now() - 14 * 864e5 ? x.d : null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } }); }); }
+  function pPut(k, data) { pdb().then(function (d) { if (d && data) try { d.transaction('p', 'readwrite').objectStore('p').put({ d: data, t: Date.now() }, k); } catch (e) { } }); }
+  function pClear(start) { return pdb().then(function (d) { if (d) try { var q = d.transaction('p', 'readwrite').objectStore('p').openCursor(); q.onsuccess = function () { var c = q.result; if (!c) return; if (String(c.key).indexOf(start) === 0) c.delete(); c.continue(); }; } catch (e) { } }); }
+  function pRun() { while (PBUSY < 4 && PQ.length) { PBUSY++; PQ.shift()().catch(function () { }).then(function () { PBUSY--; pRun(); }); } }
+  function pJob(fn, first) { return new Promise(function (res, rej) { PQ[first ? 'unshift' : 'push'](function () { return fn().then(res, rej); }); pRun(); }); }
+  // sel: the empty <img>s · key(el) · ask(keys) -> { key: dataUrl } · store: name for the browser copy ('' = do not keep)
+  function lazyPhotos(els, key, ask, store, put, size) {
+    var bag = [], timer = null;
+    var flush = function () {
+      timer = null; var ids = bag.splice(0).filter(function (id) { return !PINF[store + id]; }); if (!ids.length) return;
+      ids.forEach(function (id) { PINF[store + id] = 1; }); var give = function (id, d) { delete PINF[store + id]; put(id, d); };
+      Promise.all(ids.map(function (id) { return pGet(store + id).then(function (d) { if (d) give(id, d); return d ? '' : id; }); })).then(function (l) {
+        l = l.filter(Boolean); for (var i = 0; i < l.length; i += size) (function (b) { pJob(function () { return ask(b); }).then(function (m) { b.forEach(function (id) { give(id, m[id] || ''); pPut(store + id, m[id]); }); }).catch(function () { b.forEach(function (id) { give(id, null); }); }); })(l.slice(i, i + size));
+      });
+    };
+    var want = function (el) { var id = key(el); if (bag.indexOf(id) < 0) bag.push(id); if (!timer) timer = setTimeout(flush, 30); };
+    if (!window.IntersectionObserver) { els.forEach(want); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); want(x.target); } }); }, { rootMargin: '700px 700px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
   function loadImgs() {
-    var want = { thumb: [], large: [] };
-    document.querySelectorAll('img.bimg:not([src])').forEach(function (el) { var s = el.dataset.size === 'large' ? 'large' : 'thumb', id = el.dataset.bid; if (want[s].indexOf(id) < 0 && IMG[s + id] === undefined) want[s].push(id); });
-    ['large', 'thumb'].forEach(function (s) {
-      var list = want[s], n = s === 'large' ? 2 : 12;
-      for (var i = 0; i < list.length; i += n) (function (batch) {
-        batch.forEach(function (id) { IMG[s + id] = IMG[s + id] || ''; });
-        call('getBookingPhotos', batch, s).then(function (m) {
-          Object.keys(m).forEach(function (id) { IMG[s + id] = m[id]; document.querySelectorAll('img.bimg[data-bid="' + id + '"][data-size="' + s + '"]').forEach(function (el) { if (m[id]) el.src = m[id]; }); });
-        }).catch(function () { batch.forEach(function (id) { delete IMG[s + id]; }); });
-      })(list.slice(i, i + n));
+    var pub = B && B.pub || {};
+    ['thumb', 'large'].forEach(function (s) {
+      var els = [].filter.call(document.querySelectorAll('img.bimg:not([src])'), function (el) { return (el.dataset.size === 'large' ? 'large' : 'thumb') === s && !el.dataset.asked; });
+      els = els.filter(function (el) { // already on the public portfolio: take it straight from Google in the size this screen needs
+        el.dataset.asked = '1'; var fid = pub[el.dataset.bid]; if (!fid) return true;
+        el.onerror = function () { el.onerror = null; el.removeAttribute('src'); delete pub[el.dataset.bid]; delete el.dataset.asked; loadImgs(); };
+        el.src = pfUrl(fid, pfWidth(el.clientWidth || (s === 'large' ? window.innerWidth : 300))); return false;
+      });
+      lazyPhotos(els, function (el) { return el.dataset.bid; }, function (ids) { return call('getBookingPhotos', ids, s); }, 'b:' + s + ':', function (id, d) {
+        if (d) IMG[s + id] = d; document.querySelectorAll('img.bimg[data-bid="' + id + '"][data-size="' + s + '"]').forEach(function (el) { if (d) el.src = d; else delete el.dataset.asked; });
+      }, s === 'large' ? 1 : 4);
     });
   }
   function pfThumbs(n) {
@@ -861,30 +1103,86 @@
   }
   function workBlock(cls) {
     if (!CFG.hasPf) return '';
-    return '<div class="bk-work ' + (cls || '') + '"><p class="eyebrow">' + TB('notSure') + '</p><p class="bk-work-t"><em>' + TB('seeWork') + '</em></p>' +
-      '<a class="btn ghost" href="' + esc(CFG.base || './') + '?page=portfolio" target="_top">' + TB('viewWork') + ' →</a>' + pfThumbs(4) + '<p class="fine">' + TB('kept') + '</p></div>';
+    return '<div class="bk-work ' + (cls || '') + '"><p class="eyebrow">' + TB('notSure') + '</p><p class="bk-work-t"><em>' + TB(cls === 'below' ? 'workT' : 'seeWork') + '</em></p>' +
+      '<a class="btn ghost" href="' + esc(CFG.base || './') + '?page=portfolio" target="_top">' + TB(cls === 'below' ? 'workAll' : 'viewWork') + ' →</a>' + pfThumbs(4) + '<p class="fine">' + TB('kept') + '</p></div>';
   }
   function field(label, kmLabel, html, req) { return '<label class="bk-f"><span class="bk-l">' + label + kmSpan('', kmLabel) + (req ? ' <small class="req">*</small>' : '') + '</span>' + html + '</label>'; }
   function v(k) { return esc(A[k] || ''); }
 
+  // ----- type of event: the big ones as tiles, everything else behind the last tile, "Another event" -----
+  var EV_IC = {
+    khmer: '<path d="M24 9c4 5 6 10 6 15s-2 9-6 12c-4-3-6-7-6-12s2-10 6-15z"/><path d="M18 18c-4-1-7-1-10 0 0 9 5 17 16 18M30 18c4-1 7-1 10 0 0 9-5 17-16 18"/><path d="M12 40c8 2 16 2 24 0"/>',
+    modern: '<circle cx="18" cy="29" r="10"/><circle cx="30" cy="29" r="10"/><path d="m18 19-4-5 2.500-4h5L24 14z"/><path d="M14 14h10"/>',
+    engage: '<path d="M13 25c0-8 5-12 11-17 6 5 11 9 11 17z"/><path d="M9 25h30c-1 5-6 8-15 8S10 30 9 25z"/><path d="M24 33v5M16 41c2-2 5-3 8-3s6 1 8 3z"/><path d="M24 8V5"/>',
+    pre: '<path d="M7 16h8l3-5h12l3 5h8v22H7z"/><path d="M24 34c-5-3.500-8-6-8-9.300 0-4 5.500-5.200 8-1.500 2.500-3.700 8-2.500 8 1.500 0 3.300-3 5.800-8 9.300z"/>',
+    grad: '<path d="M24 12 5 20l19 8 19-8z"/><path d="M13 24v9c3 3 7 4 11 4s8-1 11-4v-9"/><path d="M43 20v11M43 31l-1.500 5h3z"/>',
+    bday: '<path d="M9 40V28c0-2 1-3 3-3h24c2 0 3 1 3 3v12z"/><path d="M9 32c2.500 3 5 3 7.500 0 2.500 3 5 3 7.500 0 2.500 3 5 3 7.500 0 2.500 3 5 3 7.500 0"/><path d="M6 40h36M24 25v-8M24 13c-2-2-1.500-4 0-6 1.500 2 2 4 0 6z"/>',
+    family: '<circle cx="15" cy="13" r="5"/><circle cx="33" cy="13" r="5"/><circle cx="24" cy="25" r="3.800"/><path d="M6 40V29c0-5 4-8 9-8 2 0 4 .500 5.500 1.500M42 40V29c0-5-4-8-9-8-2 0-4 .500-5.500 1.500M16.500 40v-3c0-4 3-6 7.500-6s7.500 2 7.500 6v3"/>',
+    more: '<rect x="8" y="11" width="32" height="29" rx="3"/><path d="M8 19h32M16 7v8M32 7v8M24 24v11M18.500 29.500h11"/>'
+  };
+  var EV_TOP = [ // the names in your Events list, a short title, and the drawing
+    [['Traditional Khmer Wedding'], 'Khmer wedding', 'មង្គលការខ្មែរ', 'khmer'], [['Modern Wedding Ceremony'], 'Modern wedding', 'មង្គលការទំនើប', 'modern'],
+    [['Khmer Engagement Ceremony'], 'Engagement', 'ភ្ជាប់ពាក្យ', 'engage'], [['Pre-Wedding Photoshoot'], 'Pre-wedding', 'ថតមុនរៀបការ', 'pre'],
+    [['University Graduation Ceremony', 'Graduation', 'School Graduation Ceremony'], 'Graduation', 'បញ្ចប់ការសិក្សា', 'grad'], [['Birthday Party'], 'Birthday', 'ខួបកំណើត', 'bday'],
+    [['Family Portrait Session'], 'Family photos', 'រូបគ្រួសារ', 'family']
+  ];
+  function evTop() {
+    var by = {}; (B.events || []).forEach(function (e) { by[String(e.name).toLowerCase()] = e; });
+    return EV_TOP.map(function (t) { var e = t[0].map(function (n) { return by[n.toLowerCase()]; }).filter(Boolean)[0]; return e && { e: e, t: lang === 'km' ? t[2] : t[1], ic: EV_IC[t[3]] }; }).filter(Boolean);
+  }
+  function evOtherName() { return A.event_id === 'other' ? A.event_typed || TB('notListed') : evName(evById(A.event_id)); }
+  function evPicker() {
+    var top = evTop(), inTop = top.some(function (x) { return x.e.id === A.event_id; }), more = !!A.event_id && !inTop;
+    return '<fieldset class="ev-pick"><legend>' + TB('eventQ') + '</legend><div class="ev-grid">' + top.map(function (x) {
+      return '<label class="ev-t"><input type="radio" name="event_id" value="' + esc(x.e.id) + '"' + (A.event_id === x.e.id ? ' checked' : '') + ' /><svg viewBox="0 0 48 48" aria-hidden="true">' + x.ic + '</svg><span>' + esc(x.t) + '</span></label>';
+    }).join('') + '<button type="button" class="ev-t ev-o' + (more ? ' on' : '') + '" data-evmore="1" aria-haspopup="dialog"><svg viewBox="0 0 48 48" aria-hidden="true">' + EV_IC.more + '</svg><span>' + (more ? esc(evOtherName()) : TB('evOther')) + '</span>' + (more ? '<span class="sr">, ' + TB('change') + '</span>' : '') + '</button></div>' +
+      (more ? '<input type="hidden" name="event_id" value="' + esc(A.event_id) + '" />' : '') + '</fieldset>';
+  }
+  function openEvents() {
+    var fams = [], d = document.createElement('div'), release; d.className = 'evs'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', TB('eventQ'));
+    (B.events || []).forEach(function (e) { var f = (lang === 'km' && e.fam_km ? e.fam_km : e.fam) || TB('other'), g = fams.filter(function (x) { return x[0] === f; })[0]; if (!g) fams.push(g = [f, []]); g[1].push(e); });
+    d.innerHTML = '<section><header><h2>' + TB('eventAll') + '</h2><button type="button" class="ev-x" data-evx="1" aria-label="' + TB('evClose') + '">✕</button></header><input type="search" id="ev-q" placeholder="' + TB('evSearch') + '" aria-label="' + TB('evSearch') + '" autocomplete="off" /><div class="ev-list"></div></section>';
+    var q = d.querySelector('#ev-q'), box = d.querySelector('.ev-list'), low = function (x) { return String(x || '').toLowerCase(); };
+    var item = function (e) { return '<button type="button" class="ev-i" data-evid="' + esc(e.id) + '"' + (A.event_id === e.id ? ' aria-current="true"' : '') + '>' + esc(evName(e)) + '</button>'; };
+    var paint = function () {
+      var t = low(q.value).trim();
+      if (t) {
+        var hit = (B.events || []).filter(function (e) { return low(e.name + ' ' + e.km + ' ' + e.fam + ' ' + (e.fam_km || '')).indexOf(t) >= 0; });
+        box.innerHTML = hit.map(item).join('') + '<button type="button" class="ev-i ev-own" data-evid="other">' + TB('evUse') + ' “' + esc(q.value.trim()) + '”</button>'; return;
+      }
+      box.innerHTML = fams.map(function (g) { return '<details><summary>' + esc(g[0]) + '</summary>' + g[1].map(item).join('') + '</details>'; }).join('') + '<button type="button" class="ev-i ev-own" data-evid="other">' + TB('notListed') + '</button>';
+    };
+    var close = function () { release(); d.remove(); var b = document.querySelector('[data-evmore]'); if (b) b.focus({ preventScroll: true }); };
+    q.addEventListener('input', paint); q.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+    d.addEventListener('toggle', function (e) { if (e.target.open) d.querySelectorAll('details[open]').forEach(function (x) { if (x !== e.target) x.open = false; }); }, true);
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('[data-evx]')) { close(); return; }
+      var b = e.target.closest('[data-evid]'); if (!b) return;
+      var typed = b.dataset.evid === 'other' ? q.value.trim().slice(0, 80) : ''; pickEvent(b.dataset.evid, typed); close();
+    });
+    paint(); document.body.appendChild(d); release = trap(d, close); (window.matchMedia && matchMedia('(hover: hover)').matches ? q : d.querySelector('[data-evx]')).focus();
+  }
+  // the last check before sending: date, time and place as they were just typed
+  function fillWhen() {
+    var el = document.getElementById('chk-when'); if (!el) return; var d = A.shoot_date, w = [d ? new Date(d + 'T00:00').toLocaleDateString(lang === 'km' ? 'km-KH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : TB('nofix'), A.start_time].filter(Boolean).join(' · ');
+    var one = function (k, val) { return '<div><dt>' + k + '</dt><dd>' + esc(val || '—') + ' <button type="button" class="linkish" data-go="4" data-gosec="1" aria-label="' + TB('edit') + ' ' + k + '">' + TB('edit') + '</button></dd></div>'; };
+    el.innerHTML = one(TB('date'), w) + one(TB('where'), A.place);
+  }
+  function pickEvent(id, typed) {
+    var f = document.getElementById('bk'), y = window.scrollY; if (f) ['name', 'phone'].forEach(function (k) { if (f.elements[k]) A[k] = f.elements[k].value.trim(); });
+    if (A.event_id !== id) { A.package_id = ''; A.service = ''; } A.event_id = id; A.event_typed = typed || ''; keep(); renderBook(); window.scrollTo(0, y);
+    if (onPhone() && A.step === 1) setTimeout(function () { if (A.step === 1 && A.sub === 1) setSec(2); }, 260);
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-evmore]')) openEvents(); });
+
   // ----- screens -----
   function s1() {
-    var opts = '', fam = null;
-    (B.events || []).forEach(function (e) {
-      var f = lang === 'km' && e.fam_km ? e.fam_km : e.fam;
-      if (f !== fam) { opts += (fam !== null ? '</optgroup>' : '') + '<optgroup label="' + esc(f || '—') + '">'; fam = f; }
-      opts += '<option value="' + esc(e.id) + '"' + (A.event_id === e.id ? ' selected' : '') + '>' + esc(evName(e)) + '</option>';
-    });
-    if (fam !== null) opts += '</optgroup>';
-    var photo = B.booking_photo ? img(B.booking_photo, 'large', '', 'bk-hero-img') : '<div class="bk-hero-empty" aria-hidden="true"></div>';
-    return '<div class="bk-split"><aside class="bk-hero">' + photo + '<span class="bk-place">' + TB('place') + '</span>' + workBlock('on-photo') + '</aside>' +
-      '<section class="bk-main">' + steps(1) + '<form id="bk" data-step="1" novalidate><p class="eyebrow">' + TB('eyebrow') + '</p><h1 class="bk-t">' + TB('t1') + '</h1>' + (lang === 'en' ? '<p class="kmline big" lang="km">កក់ការថតរូប</p>' : '') +
-      '<p class="lede">' + esc(TB('lede1')) + '</p>' +
-      field(TB('name'), 'ឈ្មោះ', '<input name="name" required autocomplete="name" placeholder="' + TB('nameEg') + '" value="' + v('name') + '" />', 1) +
-      field(TB('phone'), 'ទូរស័ព្ទ', '<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="' + TB('phoneEg') + '" value="' + v('phone') + '" />', 1) +
-      field(TB('event'), 'ប្រភេទកម្មវិធី', '<select name="event_id" required><option value="">' + TB('pick') + '</option>' + opts + '<option value="other"' + (A.event_id === 'other' ? ' selected' : '') + '>' + TB('other') + '</option></select>', 1) +
-      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><div id="ferr" role="alert"></div>' +
-      bar('', '', TB('cont')) + '<p class="fine">' + TB('small1') + '</p></form>' + workBlock('below') + '</section></div>';
+    var photo = B.booking_photo ? (B.pub && B.pub[B.booking_photo] ? '' : img(B.booking_photo, 'thumb', '', 'bk-hero-img soft')) + img(B.booking_photo, 'large', '', 'bk-hero-img') : '<div class="bk-hero-empty" aria-hidden="true"></div>';
+    return '<div class="bk-split"><aside class="bk-hero">' + photo + '<span class="bk-place" lang="en">' + LB.en.place + '</span><p class="bk-cov" lang="en" aria-hidden="true">' + LB.en.t1 + '</p>' + workBlock('on-photo') + '</aside>' +
+      '<section class="bk-main bk-one' + (A.event_id ? ' has-ev' : '') + '"><form id="bk" data-step="1" novalidate>' + bar(1, 'sec', '') + '<p class="eyebrow">' + TB('eyebrow') + '</p><h1 class="bk-t">' + TB('t1') + '</h1>' + (lang === 'en' ? '<p class="kmline big" lang="km">កក់ការថតរូប</p>' : '') +
+      sec(1, '', evPicker()) + '<div class="sec" data-sec="2"><h2 class="sec-t">' + TB('aboutT') + '</h2>' + (A.event_id ? '<p class="bk-for sec-only">' + TB('for') + ' <b>' + esc(evOtherName()) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button></p>' : '') + '<p class="lede">' + esc(TB('lede1')) + '</p>' + '<div class="bk-two">' + field(TB('name'), 'ឈ្មោះ', '<input name="name" required autocomplete="name" placeholder="' + TB('nameEg') + '" value="' + v('name') + '" />', 1) +
+      field(TB('phone'), 'ទូរស័ព្ទ', '<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="' + TB('phoneEg') + '" value="' + v('phone') + '" />', 1) + '</div></div>' +
+      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' + '<p class="fine bk-long">' + TB('small1') + '</p><p class="fine bk-short">' + TB('small1s') + '</p></form>' + workBlock('below') + '</section></div>';
   }
   function s2(e) {
     var svcs = services(e);
@@ -897,67 +1195,63 @@
     var cards = '<div class="pk-grid" role="radiogroup">' + pks.map(function (p) {
       var sel = A.package_id === p.id;
       return '<label class="pk' + (sel ? ' sel' : '') + (p.rec ? ' rec' : '') + '">' + (p.rec ? '<span class="pk-tag">' + TB('rec') + '</span>' : '') + '<input type="radio" name="package_id" value="' + esc(p.id) + '"' + (sel ? ' checked' : '') + ' class="sr" />' +
-        '<span class="pk-svc">' + TB(p.service) + '</span><span class="pk-name">' + esc(pkName(p)) + '</span>' + (lang === 'en' && p.name_km ? '<span class="kmline" lang="km">' + esc(p.name_km) + '</span>' : '') +
-        '<span class="pk-desc">' + esc(lang === 'km' && p.desc_km ? p.desc_km : p.desc) + '</span><span class="pk-price">' + priceHtml(p) + '</span>' +
-        '<ul>' + keys.map(function (f) { var x = f.v[p.tier] || '—'; return '<li><span>' + esc(lang === 'km' && f.km ? f.km : f.f) + '</span><b>' + esc(x) + '</b></li>'; }).join('') + '</ul>' +
+        '<span class="pk-svc">' + TB(p.service) + '</span><span class="pk-name">' + esc(pkName(p)) + '</span>' +
+        '<span class="pk-desc">' + esc(lang === 'km' && p.desc_km ? p.desc_km : pkKm(p.desc)) + '</span><span class="pk-price">' + priceHtml(p) + '</span>' +
+        '<ul>' + keys.map(function (f) { var x = f.v[p.tier] || '—'; return '<li><span>' + esc(lang === 'km' && f.km ? f.km : pkKm(f.f)) + '</span><b>' + esc(pkKm(x)) + '</b></li>'; }).join('') + '</ul>' +
         '<span class="pk-btn">' + (sel ? '✓ ' + TB('selected') : TB('choose') + ' ' + esc(pkName(p))) + '</span></label>';
     }).join('') + '</div>';
     var table = feats.length ? '<details class="pk-compare"><summary>' + TB('compare') + '</summary><p class="fine narrow-only">' + TB('swipe') + '</p><div class="pk-scroll"><table><thead><tr><th></th>' + pks.map(function (p) { return '<th>' + esc(pkName(p)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      feats.map(function (f) { return '<tr><th>' + esc(lang === 'km' && f.km ? f.km : f.f) + '</th>' + pks.map(function (p) { return '<td>' + esc(f.v[p.tier] || '—') + '</td>'; }).join('') + '</tr>'; }).join('') +
+      feats.map(function (f) { return '<tr><th>' + esc(lang === 'km' && f.km ? f.km : pkKm(f.f)) + '</th>' + pks.map(function (p) { return '<td>' + esc(pkKm(f.v[p.tier] || '—')) + '</td>'; }).join('') + '</tr>'; }).join('') +
       '<tr class="pr"><th>' + TB('price') + '</th>' + pks.map(function (p) { return '<td>' + priceHtml(p) + '</td>'; }).join('') + '</tr></tbody></table></div></details>' : '';
     var cur = pks.filter(function (p) { return p.id === A.package_id; })[0];
     var help = '<label class="pk-help"><input type="radio" name="package_id" value="help"' + (A.package_id === 'help' ? ' checked' : '') + ' /> <span>' + TB('notSurePk') + '</span></label>';
-    return '<section class="bk-main wide">' + steps(2) + '<form id="bk" data-step="2"><p class="eyebrow">' + TB('e2') + (lang === 'en' ? ' · <span lang="km">កញ្ចប់សេវា</span>' : '') + '</p><h1 class="bk-t">' + TB('t2') + '</h1>' +
+    return '<section class="bk-main wide">' + '<form id="bk" data-step="2">' + bar(2, '1', cur ? esc(pkName(cur)) + ' · ' + TB(cur.service) : TB('help')) + '<p class="eyebrow">' + TB('e2') + (lang === 'en' ? ' · <span lang="km">កញ្ចប់សេវា</span>' : '') + '</p><h1 class="bk-t">' + TB('t2') + '</h1>' +
       '<p class="bk-for">' + TB('for') + ' <b>' + esc(evName(e)) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button> · ' + TB('guide') + '</p>' + tabs + cards + table + help +
-      bar('1', cur ? '<em>' + esc(pkName(cur)) + ' · ' + TB(cur.service) + '</em>' : '<em>' + TB('help') + '</em>') + '</form></section>';
+      '</form></section>';
   }
   function s2custom(e) {
     var needs = (A.needs || []);
-    return '<section class="bk-main">' + steps(2) + '<form id="bk" data-step="2c"><p class="eyebrow">' + TB('e2') + '</p><h1 class="bk-t">' + TB('t2c') + '</h1>' +
+    return '<section class="bk-main">' + '<form id="bk" data-step="2c">' + bar(2, '1', TB('custom')) + '<p class="eyebrow">' + TB('e2') + '</p><h1 class="bk-t">' + TB('t2c') + '</h1>' +
       '<p class="bk-for">' + TB('for') + ' <b>' + esc(e ? evName(e) : TB('other')) + '</b> · <button type="button" class="linkish" data-go="1">' + TB('change') + '</button>. ' + TB('quote') + '</p>' +
-      '<h2 class="bk-h">' + TB('matters') + '</h2><p class="fine">' + TB('mattersSub') + '</p><div class="pills">' + NEEDS.filter(function (n) { return !n[3] || B.video_on; }).map(function (n) {
+      '<div class="sec" data-sec="1"><h2 class="bk-h">' + TB('matters') + '</h2><p class="fine">' + TB('mattersSub') + '</p><div class="pills">' + NEEDS.filter(function (n) { return !n[3] || B.video_on; }).map(function (n) {
         return '<button type="button" class="pill" aria-pressed="' + (needs.indexOf(n[0]) >= 0) + '" data-need="' + n[0] + '">' + esc(L2([n[1], n[2]])) + '</button>';
-      }).join('') + '</div>' +
+      }).join('') + '</div></div><div class="sec" data-sec="2"><h2 class="sec-t">' + TB('moreT') + '</h2>' +
       '<div class="two">' + field(TB('howLong'), 'រយៈពេល', '<input name="duration" placeholder="' + TB('howLongEg') + '" value="' + v('duration') + '" />') + field(TB('anything'), 'ផ្សេងៗ', '<input name="extra" value="' + v('extra') + '" />') + '</div>' +
-      '<div class="bk-how"><p class="eyebrow">' + TB('how') + '</p><ol><li><b>01</b> ' + TB('how1') + '</li><li><b>02</b> ' + TB('how2') + '</li><li><b>03</b> ' + TB('how3') + '</li></ol></div>' +
-      bar('1', '<em>' + TB('custom') + '</em>') + '</form></section>';
+      '<div class="bk-how"><p class="eyebrow">' + TB('how') + '</p><ol><li><b>01</b> ' + TB('how1') + '</li><li><b>02</b> ' + TB('how2') + '</li><li><b>03</b> ' + TB('how3') + '</li></ol></div></div>' +
+      '</form></section>';
+  }
+  function posesText() { // '' = nothing picked, we suggest
+    var n = (A.poses || []).length, own = UP.length + (A.links ? 1 : 0);
+    return n || own ? n + ' ' + TB('ours') + (own ? ' · ' + own + ' ' + TB('yours') : '') : A.feeling ? '“' + A.feeling + '”' : '';
   }
   function s3(e) {
-    var stylesSel = A.styles || [], poses = A.poses || [];
-    var looks = B.looks && B.looks.clean ? '<h2 class="bk-h">' + TB('look') + kmSpan('', 'ពណ៌រូបថត') + '</h2><p class="fine">' + TB('lookSub') + '</p><div class="looks" role="radiogroup">' + LOOKS.map(function (l) {
+    var hasL = !!(B.looks && B.looks.clean), looks = !hasL ? '<h2 class="bk-h">' + TB('poses') + '</h2>' : '<h2 class="bk-h">' + TB('look') + kmSpan('', 'ពណ៌រូបថត') + '</h2><p class="fine">' + TB('lookSub') + '</p><div class="looks" role="radiogroup">' + LOOKS.map(function (l) {
       var sel = A.look === l[0];
       return '<button type="button" role="radio" aria-checked="' + sel + '" class="look' + (sel ? ' sel' : '') + (A.look && !sel ? ' dim' : '') + '" data-look="' + l[0] + '">' + img(B.looks[l[0]], 'thumb', l[1]) + '<span>' + esc(L2([l[1], l[2]])) + '</span></button>';
-    }).join('') + '</div>' + (A.look ? '<p class="look-q">“' + esc(L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(3))) + '”</p>' : '') : '';
-    var byId = {}; (B.poses || []).forEach(function (p) { byId[p.id] = p; });
-    var tray = poses.length ? '<div class="tray"><p class="eyebrow">' + TB('yourList') + '</p><div class="tray-list">' + poses.map(function (id) { var p = byId[id]; return p ? '<span class="tray-i">' + img(p.img, 'thumb', p.name) + '<button type="button" data-unpose="' + esc(id) + '" aria-label="' + TB('remove') + ' ' + esc(p.name) + '">×</button></span>' : ''; }).join('') +
-      '</div><p class="fine">' + poses.length + ' ' + TB('onList') + ' · ' + TB('upTo') + '</p></div>' : '';
-    var mine = poses.length || UP.length || A.links || A.feeling;
-    return '<section class="bk-main">' + steps(3) + '<form id="bk" data-step="3"><p class="eyebrow">' + TB('s3') + '</p><h1 class="bk-t">' + TB('t3') + '</h1>' + (e ? forLine(e) : '') +
+    }).join('') + '</div>' + (A.look ? '<p class="look-q">“' + esc(L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(3))) + '”</p>' : '');
+    // poses are one quiet line under the look; the picker still opens from it
+    var pick = posesText(), poseLine = '<p class="pose-line">' + (pick ? TB('poses') + ': <b>' + esc(pick) + '</b>' : TB('poseLine')) + ' <button type="button" class="linkish" data-poses="open">' + TB(pick ? 'edit' : 'poseOwn') + '</button></p>';
+    return '<section class="bk-main">' + '<form id="bk" data-step="3">' + bar(3, '2', '') + '<p class="eyebrow">' + TB('s3') + '</p><h1 class="bk-t">' + TB('t3') + '</h1>' + (e ? forLine(e) : '') +
       (e && e.new_for_us ? '<div class="bk-new"><p>' + TB('newFor') + '</p>' + (CFG.hasPf ? '<a href="' + esc(CFG.base || './') + '?page=portfolio" target="_top">' + TB('seeWork') + ' →</a>' : '') + '</div>' : '') +
-      '<h2 class="bk-h">' + TB('style') + ' <small>· ' + TB('pickAny') + '</small>' + kmSpan('', 'រចនាប័ទ្ម') + '</h2><div class="pills">' + STYLES.map(function (s) {
-        return '<button type="button" class="pill" aria-pressed="' + (stylesSel.indexOf(s[0]) >= 0) + '" data-style="' + s[0] + '">' + esc(L2([s[1], s[2]])) + '</button>';
-      }).join('') + '</div>' + looks +
-      '<h2 class="bk-h">' + TB('poses') + ' <small>· ' + TB('optional') + '</small>' + kmSpan('', 'ការតាំងខ្លួន') + '</h2><p class="fine">' + TB('posesSub') + '</p>' +
-      '<div class="pills"><button type="button" class="pill" aria-pressed="' + !mine + '" data-poses="suggest">' + TB('suggest') + '</button><button type="button" class="pill" aria-pressed="' + !!mine + '" data-poses="open">' + (poses.length ? TB('editMine') + ' (' + poses.length + ')' : TB('pickMine') + ' →') + '</button></div>' + tray +
-      bar('2', '') + '</form></section>';
+      '<div class="sec" data-sec="1">' + looks + poseLine + '</div>' +
+      '</form></section>';
   }
   function s4(e) {
     var pk = e && e.packages.filter(function (p) { return p.id === A.package_id; })[0];
     var lookName = A.look ? L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(1, 3)) : '—';
-    var styleNames = (A.styles || []).map(function (k) { var s = STYLES.filter(function (x) { return x[0] === k; })[0]; return s ? L2([s[1], s[2]]) : ''; }).join(', ') || '—';
-    var own = UP.length + (A.links ? 1 : 0);
-    var posesTxt = (A.poses || []).length || own ? (A.poses || []).length + ' ' + TB('ours') + (own ? ' · ' + own + ' ' + TB('yours') : '') : TB('suggest');
-    var row = function (k, val, go) { return '<div><dt>' + k + '</dt><dd>' + esc(val) + ' <button type="button" class="linkish" data-go="' + go + '">' + TB('edit') + '</button></dd></div>'; };
+    var posesTxt = posesText();
+    var row = function (k, val, go, sub) { return '<div><dt>' + k + '</dt><dd>' + esc(val) + ' <button type="button" class="linkish" data-go="' + go + '" data-gosec="' + (sub || 1) + '" aria-label="' + TB('edit') + ' ' + k + '">' + TB('edit') + '</button></dd></div>'; };
     var pkTxt = pk ? pkName(pk) + ' · ' + TB(pk.service) : A.package_id === 'help' ? TB('help') : TB('custom');
-    return '<div class="bk-two"><section class="bk-main">' + steps(4) + '<form id="bk" data-step="4" novalidate><p class="eyebrow">' + TB('s4') + '</p><h1 class="bk-t">' + TB('t4') + '</h1>' + (lang === 'en' ? '<p class="kmline big" lang="km">ពេលវេលា និងទីកន្លែង</p>' : '') + '<p class="lede">' + TB('sub4') + '</p>' +
-      '<div class="two">' + field(TB('date'), 'កាលបរិច្ឆេទ', '<input type="date" name="shoot_date" value="' + v('shoot_date') + '" />') + field(TB('time'), 'ម៉ោង', '<input name="start_time" placeholder="' + TB('timeEg') + '" value="' + v('start_time') + '" />') + '</div>' +
+    var hasL = !!(B.looks && B.looks.clean), rows = row(TB('event'), evOtherName() || TB('other'), 1) + row(TB('s2'), pkTxt, 2) + (hasL ? row(TB('look'), lookName, 3, 1) : '') + (posesTxt ? row(TB('poses'), posesTxt, 3, 1) : '');
+    return '<div class="bk-two"><section class="bk-main">' + '<form id="bk" data-step="4" novalidate>' + bar(4, '3', '', TB('send')) + '<p class="eyebrow">' + TB('s4') + '</p><h1 class="bk-t">' + TB('t4') + '</h1>' + (lang === 'en' ? '<p class="kmline big" lang="km">ពេលវេលា និងទីកន្លែង</p>' : '') + '<p class="lede">' + TB('sub4') + '</p>' +
+      '<div class="sec" data-sec="1"><div class="two">' + field(TB('date'), 'កាលបរិច្ឆេទ', '<input type="date" name="shoot_date" value="' + v('shoot_date') + '" />') + field(TB('time'), 'ម៉ោង', '<input name="start_time" placeholder="' + TB('timeEg') + '" value="' + v('start_time') + '" />') + '</div>' +
       '<label class="bk-check"><input type="checkbox" name="date_not_fixed" value="1"' + (A.date_not_fixed ? ' checked' : '') + ' /> ' + TB('nofix') + '</label>' +
-      '<div class="two">' + field(TB('where'), 'ទីកន្លែង', '<input name="place" placeholder="' + TB('whereEg') + '" value="' + v('place') + '" />') + field(TB('guests') + ' <small>(' + TB('optional') + ')</small>', 'ភ្ញៀវ', '<input name="guests" inputmode="numeric" value="' + v('guests') + '" />') + '</div>' +
-      field(TB('pay') + ' <small>(' + TB('optional') + ')</small>', 'ការបង់ប្រាក់', '<input name="payment_q" placeholder="' + TB('payEg') + '" value="' + v('payment_q') + '" />') +
-      field(TB('notes'), '', '<textarea name="notes" rows="3" placeholder="' + TB('notesEg') + '">' + v('notes') + '</textarea>') +
-      '<div id="ferr" role="alert"></div>' + bar('3', '', TB('send')) + '<p class="fine center">' + TB('small4') + '</p></form></section>' +
-      '<aside class="bk-sum"><p class="eyebrow">' + TB('summary') + '</p><dl>' + row(TB('event'), evName(e) || TB('other'), 1) + row(TB('s2'), pkTxt, 2) +
-      (A.package_id === 'custom' || !pk && A.package_id !== 'help' ? '' : '') + row(TB('look'), lookName, 3) + row(TB('style'), styleNames, 3) + row(TB('poses'), posesTxt, 3) + '</dl></aside></div>';
+      '<div class="two">' + field(TB('where'), 'ទីកន្លែង', '<input name="place" placeholder="' + TB('whereEg') + '" value="' + v('place') + '" />') + '</div></div><div class="sec" data-sec="2"><h2 class="sec-t">' + TB('moreT') + '</h2><div class="two two-more">' + field(TB('guests') + ' <small>(' + TB('optional') + ')</small>', 'ភ្ញៀវ', '<input name="guests" inputmode="numeric" value="' + v('guests') + '" />') +
+      field(TB('pay') + ' <small>(' + TB('optional') + ')</small>', 'ការបង់ប្រាក់', '<input name="payment_q" placeholder="' + TB('payEg') + '" value="' + v('payment_q') + '" />') + '</div>' +
+      field(TB('notes'), '', '<textarea name="notes" rows="3" placeholder="' + TB('notesEg') + '">' + v('notes') + '</textarea>') + '</div>' +
+      '<div class="sec sec-only" data-sec="3"><h2 class="sec-t">' + TB('checkT') + '</h2><dl class="bk-check-l">' + row(TB('name'), A.name || '—', 1, 2) + row(TB('phone'), A.phone || '—', 1, 2) + rows + '<div id="chk-when"></div></dl></div>' +
+      '<p class="fine center">' + TB('small4') + '</p></form></section>' +
+      '<aside class="bk-sum"><p class="eyebrow">' + TB('summary') + '</p><dl>' + rows + '</dl></aside></div>';
   }
   function sent() {
     return '<section class="bk-end"><span class="flower" aria-hidden="true"></span><p class="eyebrow">' + TB('sent') + (lang === 'en' ? ' · <span lang="km">បានផ្ញើរួចរាល់</span>' : '') + '</p>' +
@@ -976,12 +1270,13 @@
     if (A.sent) { main.innerHTML = sent(); return; }
     if (!B.booking_on) { main.innerHTML = paused(); return; }
     var e = evById(A.event_id);
-    if (A.step > 1 && !A.event_id) A.step = 1;
+    if (A.event_id && !e && A.event_id !== 'other') { A.event_id = ''; A.package_id = ''; } // that event was removed
+    if (A.step > 1 && !A.event_id) { A.step = 1; A.sub = 1; }
     main.innerHTML = A.step === 1 ? s1() : A.step === 2 ? s2(e) : A.step === 3 ? s3(e) : s4(e);
     if (SHEET) openSheet(true);
-    loadImgs();
+    applySec(); fillWhen(); loadImgs(); ready1();
   }
-  function go(n) { A.step = n; keep(); renderBook(); window.scrollTo(0, 0); var h = main.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  function go(n, sub, back) { if (!back) markSpot(); A.step = n; A.sub = sub || 1; keep(); renderBook(); if (!back) hist(); landed(back); var h = main.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   function readForm(f) { new FormData(f).forEach(function (val, k) { if (k !== 'website') A[k] = String(val).trim(); }); if (f.dataset.step === '4') A.date_not_fixed = !!f.querySelector('[name=date_not_fixed]:checked'); keep(); }
   function bad(f, el, msg) { el.setAttribute('aria-invalid', 'true'); f.querySelector('#ferr').innerHTML = '<p class="msg err">' + msg + '</p>'; el.focus(); return false; }
 
@@ -1024,13 +1319,12 @@
     var t = ev.target;
     if (t.id === 'bk-retry') { BERR = ''; renderBook(); loadBooking(); return; }
     if (t.id === 'again') { A = { step: 1, name: A.name, phone: A.phone }; UP = []; keep(); renderBook(); return; }
-    var gEl = t.closest('[data-go]'); if (gEl && document.body.classList.contains('is-book')) { var f = document.getElementById('bk'); if (f) readForm(f); go(Number(gEl.dataset.go)); return; }
+    if (t.closest('[data-back]')) { goBack(); return; }
+    var gEl = t.closest('[data-go]'); if (gEl && document.body.classList.contains('is-book')) { var f = document.getElementById('bk'); if (f) readForm(f); go(Number(gEl.dataset.go), Number(gEl.dataset.gosec) || 1); return; }
     var x = t.closest('[data-svc]'); if (x) { A.service = x.dataset.svc; A.package_id = ''; keep(); renderBook(); return; }
     x = t.closest('[data-need]'); if (x) { var nd = A.needs || []; var k = x.dataset.need, i = nd.indexOf(k); if (i >= 0) nd.splice(i, 1); else nd.push(k); A.needs = nd; x.setAttribute('aria-pressed', i < 0); keep(); return; }
-    x = t.closest('[data-style]'); if (x) { var st = A.styles || []; var k2 = x.dataset.style, j = st.indexOf(k2); if (j >= 0) st.splice(j, 1); else st.push(k2); A.styles = st; x.setAttribute('aria-pressed', j < 0); keep(); return; }
     x = t.closest('[data-look]'); if (x) { A.look = A.look === x.dataset.look ? '' : x.dataset.look; keep(); renderBook(); return; }
-    x = t.closest('[data-poses]'); if (x) { if (x.dataset.poses === 'suggest') { A.poses = []; A.links = ''; A.feeling = ''; UP = []; keep(); renderBook(); } else openSheet(); return; }
-    x = t.closest('[data-unpose]'); if (x) { A.poses = (A.poses || []).filter(function (id) { return id !== x.dataset.unpose; }); keep(); renderBook(); return; }
+    x = t.closest('[data-poses]'); if (x) { openSheet(); return; }
     x = t.closest('[data-sheet-g]'); if (x) { SHEET.g = x.dataset.sheetG; openSheet(true); return; }
     x = t.closest('[data-pose]'); if (x) {
       var ps = A.poses || [], id = x.dataset.pose, n = ps.indexOf(id);
@@ -1047,6 +1341,7 @@
       Promise.all(files.map(shrink)).then(function (list) { list.forEach(function (b) { if (b && UP.length < 3) UP.push(b); }); openSheet(true); });
       return;
     }
+    if (t.name === 'event_id' && t.form && t.form.id === 'bk') { pickEvent(t.value); var on = document.querySelector('.ev-t input:checked'); if (on) on.focus({ preventScroll: true }); return; }
     if (t.name === 'package_id' && t.form && t.form.id === 'bk') { A.package_id = t.value; keep(); renderBook(); }
   });
   document.addEventListener('submit', function (ev) {
@@ -1056,40 +1351,42 @@
     f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
     if (step === '1') {
       if (f.website && f.website.value) return;
-      var nm = f.elements.name, ph = f.elements.phone, evs = f.elements.event_id;
+      var nm = f.elements.name, ph = f.elements.phone, ev1 = f.querySelector('[name=event_id]:checked, [name=event_id][type=hidden]'), evv = ev1 ? ev1.value : '';
+      if (!evv) { var fp = f.querySelector('.ev-pick'); fp.classList.add('bad'); f.querySelector('#ferr').innerHTML = '<p class="msg err">' + TB('evPick') + '</p>'; (f.querySelector('[name=event_id]') || f.querySelector('[data-evmore]')).focus({ preventScroll: true }); fp.scrollIntoView({ block: 'center' }); return; }
+      if (onPhone() && A.sub === 1) { readForm(f); setSec(2); return; }
       if (!nm.value.trim()) return bad(f, nm, TB('fill'));
       if (ph.value.replace(/\D/g, '').length < 6) return bad(f, ph, TB('phoneBad'));
-      if (!evs.value) return bad(f, evs, TB('fill'));
-      if (A.event_id !== evs.value) { A.package_id = ''; A.service = ''; }
+      if (A.event_id !== evv) { A.package_id = ''; A.service = ''; }
       readForm(f); go(2); return;
     }
+    if (step !== '1' && onPhone() && A.sub < secCount()) { readForm(f); f.querySelector('#ferr') && (f.querySelector('#ferr').innerHTML = ''); setSec(A.sub + 1); fillWhen(); return; }
     if (step === '2' || step === '2c') { readForm(f); go(3); return; }
     if (step === '3') { go(4); return; }
     if (step === '4') {
       readForm(f);
       var e = evById(A.event_id), pk = e && e.packages.filter(function (p) { return p.id === A.package_id; })[0], b = f.querySelector('button[type=submit]');
       var o = {
-        lang: lang, name: A.name, phone: A.phone, event_id: e ? e.id : '', event_other: e ? '' : 'Other', package_id: pk ? pk.id : A.package_id === 'help' ? 'help' : '', service: pk ? pk.service : A.service || '',
+        lang: lang, name: A.name, phone: A.phone, event_id: e ? e.id : '', event_other: e ? '' : A.event_typed || 'Other', package_id: pk ? pk.id : A.package_id === 'help' ? 'help' : '', service: pk ? pk.service : A.service || '',
         needs: e && services(e).length ? '' : (A.needs || []).map(function (k) { var n = NEEDS.filter(function (x) { return x[0] === k; })[0]; return n ? n[1] : k; }).join(', '),
-        duration: A.duration || '', look: A.look || '', posing_styles: (A.styles || []).map(function (k) { var s = STYLES.filter(function (x) { return x[0] === k; })[0]; return s ? s[1] : k; }).join(', '),
+        duration: A.duration || '', look: A.look || '', posing_styles: '',
         pose_ids: (A.poses || []).join(','), own_pose_links: A.links || '', feeling: A.feeling || '', uploads: UP,
         shoot_date: A.shoot_date || '', start_time: A.start_time || '', place: A.place || '', guests: A.guests || '', payment_q: A.payment_q || '', date_not_fixed: A.date_not_fixed ? '1' : '',
         notes: [A.extra, A.notes].filter(Boolean).join('\n')
       };
-      b.disabled = true; b.textContent = TB('sending') + '…';
+      b.disabled = true; var bWas = b.innerHTML; b.textContent = TB('sending') + '…';
       call('submitEnquiry', o).then(function () {
         var copy = [evName(e) || TB('other'), pk ? pkName(pk) + ' · ' + TB(pk.service) : '', A.look ? L2(LOOKS.filter(function (l) { return l[0] === A.look; })[0].slice(1, 3)) : '', (A.poses || []).length ? (A.poses || []).length + ' ' + TB('poses').toLowerCase() : ''].filter(Boolean).join(' · ');
         A = { step: 1, sent: true, sentName: o.name, sentCopy: copy, name: o.name, phone: o.phone }; UP = []; keep(); renderBook(); window.scrollTo(0, 0);
-      }).catch(function (err) { b.disabled = false; b.textContent = TB('send') + ' →'; f.querySelector('#ferr').innerHTML = '<p class="msg err">' + esc(errText(err)) + '</p>'; });
+      }).catch(function (err) { b.disabled = false; b.innerHTML = bWas; f.querySelector('#ferr').innerHTML = '<p class="msg err">' + esc(errText(err)) + '</p>'; });
     }
   });
   // keep answers while typing, so a reload or a visit to the portfolio loses nothing
   document.addEventListener('input', function (ev) {
     var f = ev.target.form; if (!f || f.id !== 'bk' || !ev.target.name || ev.target.name === 'website' || ev.target.type === 'radio') return;
-    A[ev.target.name] = ev.target.type === 'checkbox' ? ev.target.checked : String(ev.target.value).trim(); keep();
+    A[ev.target.name] = ev.target.type === 'checkbox' ? ev.target.checked : String(ev.target.value).trim(); keep(); ready1();
   });
   function loadBooking() {
-    call('getBooking').then(function (d) { B = d || {}; renderBook(); }).catch(function () { BERR = '1'; renderBook(); });
+    call('getBooking').then(function (d) { B = d || {}; renderBook(); hist(true); try { history.scrollRestoration = 'manual'; } catch (e) { } }).catch(function () { BERR = '1'; renderBook(); });
   }
 
   // ---------- Client gallery (?g=token): open with phone → your photos ----------
@@ -1101,13 +1398,13 @@
       coffee: 'Buy me <em>a coffee</em>', coffeeMsg: 'I photographed this event for free. If you like the photos, you can buy me a coffee.', coffeeHow: 'Scan the QR with your bank app. On this phone? Save the QR, then open it in your bank app.', coffeeFree: 'The photos are free either way.', coffeeSave: 'Save QR', coffeeAlt: 'Bank QR code', open: 'Open my photos', opening: 'Opening',
       wrong: 'Not working? Message us on Telegram', yourDay: 'Your day', signout: 'Sign out', dlAll: 'Download all', openUntil: 'open until', ready: 'ready', readyBy: 'ready by', photos: 'photos',
       sneak: 'Sneak peek', full: 'Full gallery', video: 'Video', prints: 'Prints', originals: 'All original photos', pick: 'pick', picked: 'picked', favs: 'favourites',
-      noteSneak: 'Your sneak peek is ready to post today.', noteFav: 'Tap ♡ to keep favourites for your prints.', save: 'Save', questions: 'Questions about your photos?', msg: 'Message us on Telegram',
+      noteSneak: 'Your sneak peek is ready to post today.', noteFav: 'Tap ♡ to keep favourites for your prints.', save: 'Save', saveT: 'Save this photo', saveN: 'Normal', saveNs: 'Fast. Good for phone, Facebook and Telegram.', saveF: 'Full quality', saveFs: 'The biggest file. Best for printing.', getting: 'Getting it', noSave: 'Could not save. Please try again.', questions: 'Questions about your photos?', msg: 'Message us on Telegram',
       closed: 'This gallery has closed.', closedSub: 'Message us for a copy of your photos.', notYet: 'Not ready yet.', watch: 'Watch your video', origOpen: 'Open the folder', loading: 'Loading', fav: 'Favourite', close: 'Close', prev: 'Previous', next: 'Next', s1: "'s" },
     km: { yours: 'រូបថតរបស់អ្នក', welcome: 'សូមស្វាគមន៍ <em>រូបថតរបស់អ្នកនៅទីនេះ</em>', type: 'វាយលេខទូរស័ព្ទ ឬអ៊ីមែលដែលអ្នកបានប្រើពេលកក់។', phone: 'លេខទូរស័ព្ទ ឬអ៊ីមែល', back: 'ត្រឡប់ទៅរូបថត', mine: 'រូបទាំងនេះជារបស់អ្នកមែនទេ? ចូលដើម្បីជ្រើសរូបចូលចិត្ត',
       coffee: 'ជូនកាហ្វេខ្ញុំ <em>មួយកែវ</em>', coffeeMsg: 'ខ្ញុំបានថតកម្មវិធីនេះដោយឥតគិតថ្លៃ។ បើអ្នកចូលចិត្តរូប អ្នកអាចជូនកាហ្វេខ្ញុំមួយកែវបាន។', coffeeHow: 'ស្កេន QR ដោយកម្មវិធីធនាគាររបស់អ្នក។ កំពុងប្រើទូរស័ព្ទនេះ? រក្សាទុក QR រួចបើកវាក្នុងកម្មវិធីធនាគារ។', coffeeFree: 'រូបថតឥតគិតថ្លៃ ទោះអ្នកជូនឬអត់។', coffeeSave: 'រក្សាទុក QR', coffeeAlt: 'កូដ QR ធនាគារ', open: 'បើករូបថតរបស់ខ្ញុំ', opening: 'កំពុងបើក',
       wrong: 'បើកមិនបាន? ផ្ញើសារមកយើងតាម Telegram', yourDay: 'ថ្ងៃរបស់អ្នក', signout: 'ចាកចេញ', dlAll: 'ទាញយកទាំងអស់', openUntil: 'បើករហូតដល់', ready: 'រួចរាល់', readyBy: 'រួចនៅ', photos: 'រូប',
       sneak: 'រូបមើលមុន', full: 'វិចិត្រសាលពេញ', video: 'វីដេអូ', prints: 'រូបបោះពុម្ព', originals: 'រូបដើមទាំងអស់', pick: 'ជ្រើស', picked: 'បានជ្រើស', favs: 'រូបចូលចិត្ត',
-      noteSneak: 'រូបមើលមុនរបស់អ្នករួចរាល់ អាចបង្ហោះថ្ងៃនេះបាន។', noteFav: 'ចុច ♡ ដើម្បីរក្សារូបចូលចិត្តសម្រាប់បោះពុម្ព។', save: 'រក្សាទុក', questions: 'មានសំណួរអំពីរូបថត?', msg: 'ផ្ញើសារតាម Telegram',
+      noteSneak: 'រូបមើលមុនរបស់អ្នករួចរាល់ អាចបង្ហោះថ្ងៃនេះបាន។', noteFav: 'ចុច ♡ ដើម្បីរក្សារូបចូលចិត្តសម្រាប់បោះពុម្ព។', save: 'រក្សាទុក', saveT: 'រក្សាទុករូបនេះ', saveN: 'ធម្មតា', saveNs: 'លឿន។ ល្អសម្រាប់ទូរស័ព្ទ Facebook និង Telegram។', saveF: 'គុណភាពពេញ', saveFs: 'ឯកសារធំបំផុត។ ល្អបំផុតសម្រាប់បោះពុម្ព។', getting: 'កំពុងយក', noSave: 'រក្សាទុកមិនបាន។ សូមព្យាយាមម្ដងទៀត។', questions: 'មានសំណួរអំពីរូបថត?', msg: 'ផ្ញើសារតាម Telegram',
       closed: 'វិចិត្រសាលនេះបានបិទហើយ។', closedSub: 'ផ្ញើសារមកយើង ដើម្បីទទួលបានច្បាប់ចម្លង។', notYet: 'មិនទាន់រួចរាល់។', watch: 'មើលវីដេអូរបស់អ្នក', origOpen: 'បើកថត', loading: 'កំពុងផ្ទុក', fav: 'ចូលចិត្ត', close: 'បិទ', prev: 'មុន', next: 'បន្ទាប់', s1: '' }
   };
   function TG(k) { return (LG[lang] && LG[lang][k]) || LG.en[k] || k; }
@@ -1147,7 +1444,7 @@
     else if (cur && cur.key === 'originals') body = cur.link ? '<p><a class="btn primary" href="' + esc(cur.link) + '" target="_blank" rel="noopener">' + TG('origOpen') + ' →</a></p>' : '<p class="fine">' + TG('notYet') + '</p>';
     else body = ids.length ? '<div class="gal-grid">' + ids.map(function (id, i) {
       var on = favs.indexOf(id) >= 0;
-      return '<figure class="gal-ph"><button type="button" class="gal-open" data-gopen="' + i + '" aria-label="' + TG('photos') + ' ' + (i + 1) + '"><img class="gimg" data-gid="' + esc(id) + '" alt=""' + (GIMG['t' + id] ? ' src="' + GIMG['t' + id] + '"' : '') + ' /></button>' +
+      return '<figure class="gal-ph"><button type="button" class="gal-open"' + (G.ratios && G.ratios[id] ? ' style="aspect-ratio:' + Number(G.ratios[id]) + '"' : '') + ' data-gopen="' + i + '" aria-label="' + TG('photos') + ' ' + (i + 1) + '"><img class="gimg" data-gid="' + esc(id) + '" alt=""' + (GIMG['t' + id] ? ' src="' + GIMG['t' + id] + '"' : '') + ' /></button>' +
         (G.favs_on ? '<button type="button" class="gal-fav' + (on ? ' on' : '') + '" data-gfav="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + TG('fav') + '">' + (on ? '♥' : '♡') + '</button>' : '') +
         (G.downloads ? '<button type="button" class="gal-save" data-gsave="' + esc(id) + '">↓ ' + TG('save') + '</button>' : '') + '</figure>';
     }).join('') + '</div>' : '<p class="fine">' + TG('notYet') + (cur && cur.due ? ' ' + TG('readyBy') + ' ' + gDate(cur.due) : '') + '</p>';
@@ -1170,17 +1467,47 @@
     if (GQR) { put(GQR); return; }
     call('getCoffeeQr', gSession()).then(function (src) { GQR = src || ''; put(GQR); }).catch(function () { put(''); });
   }
+  function gStore(s) { return 'g:' + String(params.g || '').slice(0, 24) + ':' + s + ':'; }
   function loadGThumbs() {
-    var want = []; document.querySelectorAll('img.gimg:not([src])').forEach(function (el) { var id = el.dataset.gid; if (want.indexOf(id) < 0 && GIMG['t' + id] === undefined) want.push(id); });
-    for (var i = 0; i < want.length; i += 12) (function (batch) {
-      batch.forEach(function (id) { GIMG['t' + id] = ''; });
-      call('getGalleryPhotos', gSession(), batch, 'thumb').then(function (m) { Object.keys(m).forEach(function (id) { GIMG['t' + id] = m[id]; document.querySelectorAll('img.gimg[data-gid="' + id + '"]').forEach(function (el) { if (m[id]) el.src = m[id]; }); }); })
-        .catch(function () { batch.forEach(function (id) { delete GIMG['t' + id]; }); });
-    })(want.slice(i, i + 12));
+    var els = [].filter.call(document.querySelectorAll('img.gimg:not([src])'), function (el) { return !el.dataset.asked; }); els.forEach(function (el) { el.dataset.asked = '1'; });
+    lazyPhotos(els, function (el) { return el.dataset.gid; }, function (ids) { return call('getGalleryPhotos', gSession(), ids, 'thumb'); }, gStore('t'), function (id, d) {
+      if (d) GIMG['t' + id] = d; document.querySelectorAll('img.gimg[data-gid="' + id + '"]').forEach(function (el) { if (d) el.src = d; else delete el.dataset.asked; });
+    }, 6);
   }
-  function gLarge(id) { if (GIMG['l' + id]) return Promise.resolve(GIMG['l' + id]); return call('getGalleryPhotos', gSession(), [id], 'large').then(function (m) { if (m[id]) GIMG['l' + id] = m[id]; return m[id] || ''; }); }
-  function gSaveFile(id) {
-    gLarge(id).then(function (src) { if (!src) return; var a = document.createElement('a'); a.href = src; a.download = 'photo-' + id.slice(0, 8) + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); });
+
+  // the photo for the screen (about 2000 px), kept in this browser
+  function gLarge(id, first) {
+    if (GIMG['l' + id]) return Promise.resolve(GIMG['l' + id]);
+    if (GIMG['w' + id]) return GIMG['w' + id];
+    var done = function (d) { delete GIMG['w' + id]; if (d) GIMG['l' + id] = d; return d || ''; };
+    return GIMG['w' + id] = pGet(gStore('l') + id).then(function (d) {
+      return d || pJob(function () { return call('getGalleryPhotos', gSession(), [id], 'large'); }, first !== false).then(function (m) { return m[id] ? fitTo(m[id], 2048) : ''; }).then(function (x) { pPut(gStore('l') + id, x); return x; });
+    }).then(done, function () { return done(''); });
+  }
+  // older uploads can be very big: make the screen copy here, once
+  function fitTo(src, max) {
+    if (src.length < 2.2e6) return Promise.resolve(src);
+    return new Promise(function (res) {
+      var im = new Image(); im.onerror = function () { res(src); };
+      im.onload = function () { var s = max / Math.max(im.naturalWidth, im.naturalHeight); if (s >= 1) { res(src); return; } try { var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .85)); } catch (e) { res(src); } };
+      im.src = src;
+    });
+  }
+  function gSaveFile(id, full, b) {
+    var was = b && b.innerHTML; if (b) { b.disabled = true; b.querySelector('b').textContent = TG('getting') + '…'; }
+    var back = function () { if (b) { b.disabled = false; b.innerHTML = was; } };
+    return (full ? pJob(function () { return call('getGalleryPhotos', gSession(), [id], 'full'); }, true).then(function (m) { return m[id] || ''; }) : gLarge(id)).then(function (src) {
+      back(); if (!src) throw 0; var a = document.createElement('a'); a.href = src; a.download = 'photo-' + id.slice(0, 8) + (full ? '-full' : '') + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); return true;
+    }).catch(function () { back(); toast(TG('noSave')); return false; });
+  }
+  // two ways to save: normal, or full quality
+  function gSaveSheet(id) {
+    var d = document.createElement('div'); d.className = 'gsave'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', TG('saveT'));
+    d.innerHTML = '<section><header><h2>' + TG('saveT') + '</h2><button type="button" class="ev-x" data-gs="x" aria-label="' + TG('close') + '">×</button></header>' +
+      '<button type="button" class="gs-o" data-gs="n"><b>' + TG('saveN') + '</b><span>' + TG('saveNs') + '</span></button><button type="button" class="gs-o" data-gs="f"><b>' + TG('saveF') + '</b><span>' + TG('saveFs') + '</span></button></section>';
+    document.body.appendChild(d); var release = trap(d, function () { shut(); }), shut = function () { release(); d.remove(); };
+    d.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-gs]'); if (e.target === d || b && b.dataset.gs === 'x') { shut(); return; } if (b) gSaveFile(id, b.dataset.gs === 'f', b).then(function (ok) { if (ok) shut(); }); });
+    d.querySelector('[data-gs=n]').focus();
   }
   function gViewer(at) {
     var ids = GTAB === 'prints' ? (G.favs || []).slice() : (gStage() || { ids: [] }).ids;
@@ -1192,12 +1519,12 @@
     function show(n) {
       at = (n + ids.length) % ids.length; var id = ids[at]; img.src = GIMG['t' + id] || '';
       var f = v.querySelector('[data-gv=fav]'); if (f) { var on = (G.favs || []).indexOf(id) >= 0; f.textContent = (on ? '♥ ' : '♡ ') + TG('fav'); f.classList.toggle('primary', on); }
-      gLarge(id).then(function (src) { if (src && ids[at] === id) img.src = src; });
+      gLarge(id).then(function (src) { if (src && ids[at] === id) { img.src = src; [1, -1].forEach(function (n) { gLarge(ids[(at + n + ids.length) % ids.length], false); }); } }); // get the neighbours ready
     }
     function close() { release(); v.remove(); renderGallery(); }
     v.addEventListener('click', function (e) {
       var b = e.target.closest('[data-gv]'); if (!b) return;
-      var k = b.dataset.gv; if (k === 'close') close(); else if (k === 'prev') show(at - 1); else if (k === 'next') show(at + 1); else if (k === 'save') gSaveFile(ids[at]); else if (k === 'fav') gFav(ids[at]).then(function () { show(at); });
+      var k = b.dataset.gv; if (k === 'close') close(); else if (k === 'prev') show(at - 1); else if (k === 'next') show(at + 1); else if (k === 'save') gSaveSheet(ids[at]); else if (k === 'fav') gFav(ids[at]).then(function () { show(at); });
     });
     v.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
     var x0 = 0; v.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true }); v.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
@@ -1221,20 +1548,21 @@
   document.addEventListener('click', function (e) {
     if (!params.g) return;
     var t = e.target, x;
-    if (t.id === 'gal-out') { try { localStorage.removeItem(gKey()); } catch (y) { } G = null; GOPEN = ''; loadGallery(); return; }
+    if (t.id === 'gal-out') { pClear('g:'); GIMG = {}; try { localStorage.removeItem(gKey()); } catch (y) { } G = null; GOPEN = ''; loadGallery(); return; }
     if (t.id === 'gal-mine') { renderGalLogin(); window.scrollTo(0, 0); return; }
     if (t.id === 'gal-back') { loadGallery(); return; }
     if (t.id === 'gal-qrsave' && GQR) { var qa = document.createElement('a'); qa.href = GQR; qa.download = 'buy-me-a-coffee.jpg'; document.body.appendChild(qa); qa.click(); qa.remove(); return; }
     if (t.id === 'gal-tg') { e.preventDefault(); call('getBooking').then(function (d) { var u = String(d && d.telegram || '').replace(/^@/, ''); if (u) window.open('https://t.me/' + encodeURIComponent(u), '_blank'); }); return; }
     if ((x = t.closest('[data-gtab]'))) { GTAB = x.dataset.gtab; renderGallery(); return; }
     if ((x = t.closest('[data-gfav]'))) { var id = x.dataset.gfav; gFav(id).then(renderGallery); renderGallery(); return; }
-    if ((x = t.closest('[data-gsave]'))) { gSaveFile(x.dataset.gsave); return; }
+    if ((x = t.closest('[data-gsave]'))) { gSaveSheet(x.dataset.gsave); return; }
     if ((x = t.closest('[data-gopen]'))) { gViewer(Number(x.dataset.gopen)); return; }
   });
 
   // ---------- Portfolio (owner's own photos only) ----------
   var CFG = window.PF || {}, PFI = { filter: -1 };
   var isPf = function () { return CFG.page === 'portfolio' && CFG.pf && !params.s && !params.g; };
+  function pfWidth(css) { var n = css * Math.min(window.devicePixelRatio || 1, 2.5), l = [400, 640, 900, 1200, 1600, 2000]; return l.filter(function (x) { return x >= n; })[0] || 2000; }
   function pfUrl(id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; }
   function pfFallback(img) { if (img.dataset.fb) return; img.dataset.fb = '1'; img.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(img.dataset.id) + '&sz=w' + (img.dataset.w || 800); }
   function gName(g) { return (lang === 'km' && g.km ? g.km : g.en) || T('pfMore'); }
@@ -1293,7 +1621,7 @@
   function pfCols(k) { var w = window.innerWidth, n = Number(k.cols); return w < 600 ? 2 : w < 900 ? Math.min(n, 3) : n; }
   var SIZES = ['w2 h2', '', '', 'h2', '', 'w2', '', '', 'h2', 'w2 h2', '', '']; // mixed sizes: a repeating rhythm of big and small tiles
   function gridHtml(list, k, label) {
-    var n = pfCols(k), w = k.grid === 'single' ? 2000 : 1200;
+    var n = pfCols(k), w = pfWidth(k.grid === 'single' ? Math.min(window.innerWidth, 1200) : window.innerWidth / n * (k.grid === 'mixed' ? 1.4 : 1.1));
     var tile = function (x, i, cls) {
       return '<button type="button" class="pf-tile ' + (cls || '') + '" style="--r:' + (pfRatio(x.id) || 1.5) + '" data-pfo="' + i + '" aria-label="' + label + ' ' + (i + 1) + '"><img loading="' + (i < (k.grid === 'single' ? 2 : 6) ? 'eager' : 'lazy') + '" alt="" data-id="' + esc(x.id) + '" data-w="' + w + '" src="' + pfUrl(x.id, w) + '" /></button>';
     };
